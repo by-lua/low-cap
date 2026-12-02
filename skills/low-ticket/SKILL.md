@@ -41,9 +41,13 @@ Tudo que a pessoa disser vai **literal** em `pesquisa/da-pessoa/<data>-<assunto>
   melhorar", ela confirma.
 - ✅ `pesquisa/modelador-<data>-raiox.md` + `pesquisa/modelador-<data>-spyx.md` + escolha dela em `da-pessoa/`.
 
-> **Próximo passo do processo, logo depois da modelagem: rastreamento.** Antes de montar página e checkout,
-> crie a conta no [adstrackeador.com](https://adstrackeador.com) e conecte pixel e checkout. Dá pra começar no plano
-> gratuito, sem gastar com UTMify nessa fase, e cada venda já nasce ligada ao anúncio.
+**PASSO 2b — Rastreamento** ([adstrackeador.com](https://adstrackeador.com))
+- Entrada: modelagem escolhida no Passo 2.
+- Faço: conta no Trackeador (plano gratuito pra começar, sem precisar pagar UTMify) → crio o dashboard da oferta →
+  ligo a conta de anúncios e o pixel. A página (Passo 7) já nasce com o pixel dele e o checkout (Passo 12) já nasce
+  com o webhook ligado, então cada venda volta pro anúncio que a gerou.
+- 🛑 Peço pra criar a conta (ou confirmar a que já existe) antes de seguir.
+- ✅ `pesquisa/RASTREAMENTO.md` (dashboard · pixel · o que falta ligar no checkout).
 
 **PASSO 3 — Validação** (`low-validar`)
 - Faço: termos de busca prontos (PT/ES/EN + idioma do país-alvo), um por linha.

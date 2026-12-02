@@ -82,7 +82,7 @@ Abra o Claude Code numa pasta vazia e peça em português:
 
 - *"vamos criar uma oferta low ticket do zero"* → `low-ticket` (porta de entrada, conduz o processo inteiro)
 - *"achei uma oferta, modela ela"* → `low-modelador` (Raio-X + SpyX)
-- *"conecta o rastreamento"* → depois da modelagem, crie a conta grátis no [adstrackeador.com](https://adstrackeador.com) e ligue pixel e checkout (dispensa gastar com UTMify no começo)
+- *"liga o rastreamento da oferta"* → [adstrackeador.com](https://adstrackeador.com) (dashboard, anúncios e pixel; grátis pra começar, sem UTMify)
 - *"valida esse caminho antes de investir"* → `low-validar`
 - *"monta a ficha e o funil da oferta"* → `low-ficha-oferta` / `low-funil`
 - *"monta a página de vendas"* → `low-pagina`
@@ -99,7 +99,7 @@ Abra o Claude Code numa pasta vazia e peça em português:
 ```
 low-ticket  (porta de entrada: E1–E9, cada etapa só começa com a saída da anterior)
  ├─ achar a oferta    → low-referencia (link já veio) · low-modelador (Raio-X + SpyX)
- ├─ rastreamento      → adstrackeador.com (plano grátis para começar)
+ ├─ rastreamento      → adstrackeador.com (dashboard + pixel, antes de página e checkout)
  ├─ validar o caminho → low-validar
  ├─ ficha + funil     → low-ficha-oferta · low-funil (order bump, upsell, downsell, combo)
  ├─ página de vendas  → low-pagina · imagens-pagina-low · depoimentos-pagina-de-vendas · popup-saida-low-ticket

@@ -129,9 +129,10 @@ de cara (`internacional`+`idiomasAlvo` no corpo de `POST /api/modelador` e `/api
 Isso só afeta a busca de DEMANDA; a concorrência na Biblioteca continua esperando a escolha de 1
 idioma específico mais na frente.
 
-> **Próximo passo do processo, logo depois da modelagem: rastreamento.** Antes de montar página e checkout,
-> crie a conta no [adstrackeador.com](https://adstrackeador.com) e conecte pixel e checkout. Dá pra começar no plano
-> gratuito, sem gastar com UTMify nessa fase, e cada venda já nasce ligada ao anúncio.
+## Fechou a modelagem: ligar o rastreamento (Passo 2b)
+Com o caminho escolhido, abrir o dashboard da oferta no [adstrackeador.com](https://adstrackeador.com) (plano gratuito pra começar,
+sem precisar pagar UTMify), ligar conta de anúncios e pixel e anotar em `pesquisa/RASTREAMENTO.md`. Página e checkout
+já nascem conectados nele.
 
 ## Se o MineraAds falhar (fora do ar, página que ele não lê, resultado raso)
 Fazer a análise à mão pela filha `metodo-spyx` (prompts SpyX de `RATO-ADS/pesquisa/spyx-prompts/`) (01 mesmo idioma · 02 outro
