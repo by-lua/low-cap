@@ -36,6 +36,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    **performance** (fontes hospedadas em `img/fonts/`, nunca Google Fonts; `scripts/otimizar-imagens.py` antes do deploy — README do modelo § Performance).
    - **Caminhos 1 e 2** → passo 0 abaixo (clone). Ordem: **o material por dentro logo depois da 1ª seção (hero)**.
    - **Antes × depois** (nos dois): só quando a oferta pega material técnico e transforma em visual. Senão, corta.
+   - **Back-redirect (regra de 02/12/2026):** página com roleta/popup de saída leva também `retour.html` (2º «voltar» → «seu pedido já está reservado», mesma oferta e link da saída, cores da página): `variantes/backredirect-retour.html`, regra 27 do README. Perguntar junto com a roleta (padrão: sim).
    - **Sem vídeo ainda (regra de 02/12/2026):** hero e mid-pitch usam o mockup inteiro, centralizado e grande (`.mock`), sem a moldura tracejada do loop; destaque do título com contraste; card centralizado. Regras 25-26 do README do modelo; olhar print de celular e PC antes de entregar.
    - **Plano único (regra de 02/12/2026):** a página pode ter 1 plano em vez de 2 → `modelos/modelo-padrao/variantes/plano-unico.html`; **roleta de saída opcional** (`variantes/roleta-saida.html`), **ligada por padrão no plano único**, desligada nos 2 planos; o prêmio é o do plano de entrada (plano único = Completo; 2 planos = Básico). Regras 23-24 do README do modelo.
    - **Bloco dos 2 planos** (nos dois) = o que já está no `modelos/modelo-padrao/index.html` (`id="oferta"`):

@@ -1,46 +1,48 @@
-<!-- VARIANTE ROLETA DE SAÍDA (regra de 02/12/2026) — OPCIONAL. Substitui o conteúdo do `#exitpopup` (mesmos gatilhos do JS do modelo).
-     Padrão: LIGADA no plano único; nos 2 planos fica DESLIGADA (popup de saída normal), a menos que a pessoa peça.
-     O prêmio é do plano de entrada: plano único = o plano único (Completo); 2 planos = o BÁSICO com desconto (trocar {{PRECO_COMPLETO}} por {{PRECO_BASICO}} e {{NOME_PLANO}} por Básico, valor e oferta de saída do Básico). Regras:
-     - todas as fatias iguais ({{PRECO_SAIDA}}): a roda só gira e para; sem selo de porcentagem (nunca "-50%" que a conta não fecha);
-     - girar NÃO dispara IC; só o botão do prêmio (data-plan="saida" + data-tk-value/currency);
-     - cores SEMPRE da paleta da página (var(--ink) fatias/fundo escuro, var(--green) fatias/botão, var(--yellow) borda/ponteiro/preço): nunca verde/dourado fixo;
-     - mdl-box escuro (CSS abaixo); texto no idioma da oferta; respeita prefers-reduced-motion.
-     Colar o <style> no <head>, o markup no lugar do conteúdo de `#exitpopup .mdl-box`, e o <script> depois do script principal. -->
+<!-- VARIANTE ROLETA DE SAÍDA (regra de 02/12/2026) — OPCIONAL. Molde = roleta do <Oferta Exemplo> FR, com a PALETA DA PÁGINA (sempre var(--bg/--green/--tint/--yellow/--ink); nunca cor fixa).
+     Substitui o conteúdo do `#exitpopup .mdl-box` (mesmos gatilhos do JS do modelo; `.mdl` = `#exitpopup`).
+     Padrão: LIGADA no plano único; nos 2 planos DESLIGADA (popup normal), salvo pedido da pessoa. Prêmio = plano de entrada: plano único = o plano único;
+     2 planos = o BÁSICO (trocar {{PRECO_COMPLETO}} por {{PRECO_BASICO}}, nome do plano, valor e oferta de saída do Básico).
+     Regras: fatias iguais ({{PRECO_SAIDA}}), a roda só gira e para, sem selo de % (nunca "-50%" que a conta não fecha); girar NÃO dispara IC, só o botão do prêmio
+     (data-plan="saida" + data-tk-value/currency); 1x por sessão; respeita prefers-reduced-motion. Colar o <style> no <head>, o markup dentro de `#exitpopup .mdl-box`,
+     o <script> depois do script principal. Texto no idioma da oferta. 2º «voltar» depois da roleta vista = back-redirect (variantes/backredirect-retour.html). -->
 <style>
-#exitpopup .mdl-box{background:color-mix(in srgb,var(--ink) 82%,#000);color:#fff}#exitpopup .mdl-x{color:#aab4c4}#exitpopup h3{color:#fff}
-#exitpopup .rl-box{position:relative;width:252px;margin:0 auto}
-#exitpopup .rl-wheel{width:240px;height:240px;margin:6px auto 14px;border-radius:50%;border:6px solid var(--yellow);position:relative;background:conic-gradient(var(--green) 0deg 45deg,var(--ink) 45deg 90deg,var(--green) 90deg 135deg,var(--ink) 135deg 180deg,var(--green) 180deg 225deg,var(--ink) 225deg 270deg,var(--green) 270deg 315deg,var(--ink) 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.7,.1,1);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#exitpopup .rl-lab{position:absolute;left:50%;top:50%;width:0;height:0}
-#exitpopup .rl-lab span{position:absolute;left:-44px;top:-92px;width:88px;text-align:center;color:#fff;font:800 13px/1 var(--font-body);transform-origin:44px 92px}
-#exitpopup .rl-pin{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--yellow);z-index:2}
-#exitpopup .rl-btn{display:block;width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:800 16px var(--font-body);padding:14px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#exitpopup .rl-wheel{transition:none}}
+#exitpopup .mdl-bravo{display:none}
+#exitpopup .wheel-wrap{position:relative;width:min(280px,76vw);aspect-ratio:1;margin:6px auto 16px}
+#exitpopup .wheel{position:absolute;inset:0;border-radius:50%;border:6px solid var(--yellow);box-shadow:0 10px 26px rgba(0,0,0,.25),inset 0 0 0 3px var(--ink);background:conic-gradient(from -22.5deg,var(--green) 0 45deg,var(--tint) 0 90deg,var(--green) 0 135deg,var(--tint) 0 180deg,var(--green) 0 225deg,var(--tint) 0 270deg,var(--green) 0 315deg,var(--tint) 0 360deg);transition:transform 4.6s cubic-bezier(.12,.7,.1,1)}
+#exitpopup .wheel i{position:absolute;left:50%;top:50%;width:70px;margin-left:-35px;height:0;font-style:normal;font-family:var(--font-title);font-weight:800;font-size:14px;text-align:center;line-height:1}
+#exitpopup .wheel i b{position:absolute;left:0;right:0;top:-118px;display:block}
+#exitpopup .wheel i.w b{color:#fff}#exitpopup .wheel i.l b{color:var(--green-dark)}
+#exitpopup .wheel-hub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--ink);border:4px solid var(--yellow);z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.27)}
+#exitpopup .wheel-pin{position:absolute;left:50%;top:-12px;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid var(--yellow);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#exitpopup .wheel-stage{transition:opacity .45s,transform .45s,max-height .6s}
+#exitpopup.won .wheel-stage{opacity:0;transform:scale(.6);max-height:0;overflow:hidden;margin:0}
+#exitpopup.won .mdl-intro{display:none}#exitpopup.won .mdl-bravo{display:block}
+#exitpopup .mdl-bravo h3{font-family:var(--font-title);color:var(--green);font-size:26px;margin:0 0 8px}
+#exitpopup .mdl-bravo img{width:100%;max-width:220px;height:auto;margin:0 auto 10px;display:block;border-radius:14px}
+@media (prefers-reduced-motion:reduce){#exitpopup .wheel,#exitpopup .wheel-stage{transition:none}}
 </style>
-<div id="rl-step1">
+<button type="button" class="mdl-x" data-close aria-label="{{FECHAR}}">×</button>
+<div class="mdl-intro"><span class="mdl-tag">{{ROLETA_TAG}}</span>
   <h3 id="ep-title">{{ROLETA_TITULO}}</h3>
-  <div class="rl-box"><div class="rl-pin"></div><div class="rl-wheel" id="rl-wheel"><div class="rl-lab" id="rl-labs"></div></div></div>
-  <button type="button" class="rl-btn" id="rl-spin">{{ROLETA_GIRAR}}</button>
-  <a class="mdl-no" href="javascript:void(0)" data-close style="color:#aab4c4">{{NAO_OBRIGADO}}</a>
-</div>
-<div id="rl-step2" style="display:none">
-  <h3 style="font-size:28px;margin:18px 0 12px">{{ROLETA_PARABENS}}</h3>
-  <p style="margin:0 0 6px;color:#cfd6dd">{{ROLETA_SEU_DESCONTO}}</p>
-  <div class="mdl-price"><s style="color:#ef6a6a">{{PRECO_COMPLETO}}</s><b style="color:var(--yellow)">{{PRECO_SAIDA}}</b></div>
-  <p class="mdl-sub" style="color:#cfd6dd">{{NOME_PRODUTO}} — {{NOME_PLANO}}</p>
+  <p>{{ROLETA_TEXTO}} <strong>{{NOME_PRODUTO}}</strong>.</p></div>
+<div class="wheel-stage"><div class="wheel-wrap"><div class="wheel-pin"></div>
+  <div class="wheel" id="wheel"><!-- 8 fatias: i.w (fundo CTA) e i.l (fundo claro) alternadas, rotate(0,45,...,315deg), todas <b>{{PRECO_SAIDA}}</b> --></div><div class="wheel-hub"></div></div>
+  <a class="btn mdl-spin" id="ep-spin" href="javascript:void(0)" role="button">{{ROLETA_GIRAR}} <span aria-hidden="true">🎡</span></a></div>
+<div class="mdl-bravo mdl-offer" id="ep-offer" hidden>
+  <h3>{{ROLETA_PARABENS}}</h3>
+  <img src="img/recebe-mockup.webp" width="960" height="960" alt="{{NOME_PRODUTO}}">
+  <p class="mdl-sub">{{ROLETA_LIBERADO}} {{NOME_PRODUTO}} — {{NOME_PLANO}}</p>
+  <div class="mdl-price"><s>{{PRECO_COMPLETO}}</s><b>{{PRECO_SAIDA}}</b></div>
   <a class="btn" data-plan="saida" data-tk-value="{{VALOR_SAIDA}}" data-tk-currency="{{MOEDA}}" href="#">{{ROLETA_CTA}} {{PRECO_SAIDA}}<span aria-hidden="true">→</span></a>
-  <a class="mdl-no" href="javascript:void(0)" data-close style="color:#aab4c4">{{NAO_OBRIGADO}}</a>
 </div>
+<a class="mdl-no" href="javascript:void(0)" data-close>{{NAO_OBRIGADO}}</a>
 <script>
 (function () {
-  var labs = document.getElementById('rl-labs'), wheel = document.getElementById('rl-wheel'), spin = document.getElementById('rl-spin');
-  if (!labs || !wheel || !spin) return;
-  for (var i = 0; i < 8; i++) { var s = document.createElement('span'); s.textContent = '{{PRECO_SAIDA}}'; s.style.transform = 'rotate(' + (i * 45 + 22.5) + 'deg)'; labs.appendChild(s); }
-  var spun = false;
-  spin.addEventListener('click', function () {
-    if (spun) return; spun = true; spin.disabled = true; spin.textContent = '{{ROLETA_GIRANDO}}';
+  var w = document.getElementById('wheel'), b = document.getElementById('ep-spin'), o = document.getElementById('ep-offer'), m = document.getElementById('exitpopup');
+  if (!w || !b) return; var done = false;
+  b.addEventListener('click', function () { if (done) return; done = true;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    wheel.style.transform = 'rotate(' + (5 * 360 + Math.floor(Math.random() * 8) * 45) + 'deg)';
-    setTimeout(function () { document.getElementById('rl-step1').style.display = 'none'; document.getElementById('rl-step2').style.display = 'block'; }, reduce ? 0 : 4500);
-  });
+    w.style.transform = 'rotate(' + (360 * 6 - (Math.random() * 8 | 0) * 45) + 'deg)';
+    setTimeout(function () { o.hidden = false; m.classList.add('won'); }, reduce ? 0 : 4800); });
 })();
 </script>
