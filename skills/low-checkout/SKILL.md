@@ -40,13 +40,25 @@ nosso checkout **redireciona para um link da Hotmart**. Cada preço precisa exis
 1. **Na Hotmart:** uma oferta para **cada** produto/preço do nosso checkout que for redirecionar: front, saída, upsell
    **e as ofertas de membro**. Peça sem oferta na Hotmart não tem para onde redirecionar. Mesmo valor dos dois lados.
 2. **No nosso checkout:** ligar o link em cada produto (painel: Produto → Pagamento; é lá também que se desliga).
-   Conferir no checkout no ar, sem pagar: aviso da Hotmart aparece, o total continua certo. Os order bumps somem no
-   redirecionamento: avisar a pessoa.
+   Conferir no checkout no ar, sem pagar: aviso da Hotmart aparece, o total continua certo.
+   **Order bump no híbrido (regra de 02/12/2026):** a Hotmart não leva bump com MB WAY e não dá para « pausar » o pedido para
+   o cliente escolher depois. Solução: o bump é escolhido no **nosso checkout (checkout do Trackeador)** e, no clique em
+   pagar, o redirecionamento cai na **oferta da Hotmart que casa com a combinação marcada**. Por isso criar na Hotmart,
+   no produto da entrada, **uma oferta por combinação**: básico · básico + bump 1 · básico + bump 2 · básico + bump 1 + 2 ·
+   (e o mesmo para Completo/Saída/Upgrade quando existirem). Preço da oferta = soma exata dos dois lados; nome da oferta
+   traz a combinação (ex.: « Essencial + nicho + Kit Manuais »); tabela `combinação · oferta Hotmart · checkout próprio`
+   gravada no `STATUS.md`. O bump marcado tem de liberar na área exatamente o que a combinação inclui (passo 4) e
+   a conexão Trackeador tem de registrar front e bump em linhas separadas. Testar cada combinação sem pagar antes do tráfego.
+   **Peças de upsell não viram combinação de entrada:** o produto de upsell (ex.: nicho, Egípcio, combo) não é
+   criado como grupo de entrada; fica como produto/oferta própria para o funil de upsell e para a oferta de membro.
 3. **Webhooks (4 caminhos):** entrega e medição para o nosso checkout **e** para a Hotmart. Ligar o botão antes do
    webhook = venda sem acesso e sem registro. Conexão Hotmart no Trackeador: todos os eventos + hottok como segredo.
 4. **Área de membros:** a área que o comprador usa precisa **liberar pelos dois gateways**, cada peça com sua chave
    (código de oferta/produto → item). Comprar o Completo não libera peça vendida à parte. Com mais de uma área
    (clone, área externa), conferir para onde cada gateway entrega **antes** de pôr link de oferta no card bloqueado.
+   **Oferta Exemplo (regra de 02/12/2026):** a área de membros é a **da <SÓCIO>**, `https://<Oferta Exemplo>-pt.pages.dev/panel`,
+   e não a `<subdominio>.<seu-dominio>` usada antes; a Hotmart é a **da <SÓCIO>** (perfil `hotmart-<SÓCIO>`), nunca a do Sócio.
+   Webhooks de entrega e links de card apontam para esta área.
 5. **Cards bloqueados da área:** botão = link da oferta de membro no nosso checkout (preço pela `ESCADA-DE-PRECO.md` §5).
 6. **Venda sem webhook** (já ocorrida): registrar uma única vez com o ID de transação da Hotmart, para o aviso
    atrasado atualizar a mesma venda; envio ao Meta só com ordem.
