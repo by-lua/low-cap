@@ -75,6 +75,7 @@ Tudo que a pessoa disser vai **literal** em `pesquisa/da-pessoa/<data>-<assunto>
 - **Elenco do produto (14/11/2026):** definir quem é o EXPERT, o UGC e a voz de narração **deste produto neste
   idioma**, com referência e voz (nome/clone + amostra), e gravar no `ATIVOS.md` § 7 (`low-ficha-oferta` 2d). Sem
   elenco, nenhuma leva de criativo começa.
+- 🛑 **Pergunta fixa (regra de 02/12/2026): « Quantos planos (1 ou 2) e a saída será popup com desconto normal ou ROLETA? »** Sugestão padrão: **1 plano → roleta (prêmio = o plano único)**; **2 planos → popup de saída normal (Básico com desconto)**; roleta nos 2 planos só se ela pedir (prêmio = o Básico). Registrar a resposta em `OFERTA.md`/`FUNIL.md` (valor da saída incluso) e no plano da página. Variantes: `low-pagina/modelos/modelo-padrao/variantes/` (regras 23-24 do README).
 - 🛑 Mostro tudo por extenso e pergunto cada pendência (valores, checkout, garantia, bônus, título, elenco).
 - ✅ `OFERTA.md` + `FUNIL.md` com "aprovada em AAAA-MM-DD" + `ATIVOS.md` § 7 · `CLAUDE.md` + `STATUS.md` da oferta.
 

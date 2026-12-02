@@ -1,0 +1,27 @@
+<!-- VARIANTE PLANO ÚNICO (regra de 02/12/2026). Troca o bloco `.plans2` de 2 planos por este, e REMOVE o popup #downsell
+     e todo `data-upsell`. Placeholders = mesmos do README. Botão leva ao checkout: data-plan + data-tk-value (1 IC no clique).
+     CONFIG.checkoutUrl = { completo: "", saida: "" } (sem essentiel/upgrade). O observador de 45 s do popup de saída
+     continua usando `.plans2`. Barra de urgência: {{PRECO_COMPLETO}} · acesso imediato e vitalício · garantia. -->
+<style>
+.plans2{max-width:560px}.plans2 .pcard{flex:1 1 100%;max-width:560px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.plans2 .pcard .pkick,.plans2 .pcard .pall,.plans2 .pcard .pnote{text-align:center;width:100%}
+.plans2 .pcard .pmain,.plans2 .pcard ul{width:100%;max-width:400px;margin-left:auto;margin-right:auto;text-align:left}
+.plans2 .pcard .pprice{justify-content:center;width:100%}.plans2 .pcard .btn{width:100%;max-width:400px}
+.pmock img{max-width:360px;width:100%;height:auto;border-radius:16px;box-shadow:0 14px 30px rgba(15,42,82,.18)}
+</style>
+<div class="plans2">
+  <div class="pcard best">
+    <span class="ptag">★ {{TAG_PLANO}}</span>
+    <div class="pmock"><img src="img/recebe-mockup.webp" width="960" height="960" loading="lazy" alt="{{NOME_PRODUTO}} completo"></div>
+    <div class="pkick">{{NOME_PLANO}}</div>
+    <p class="pall">{{TEXTO_TODOS_OS_MATERIAIS}}</p>
+    <div class="pmain"><i>🎁</i><div><b>{{BONUS_1_NOME}}</b><small>{{BONUS_1_GANHO}}</small></div></div>
+    <ul>
+      <li><span class="ok">✓</span>{{ITEM_1}}</li><li><span class="ok">✓</span>{{ITEM_2}}</li><li><span class="ok">✓</span>{{ITEM_3}}</li>
+      <li class="pexcl"><p>{{BONUS_EXCLUSIVOS}}</p><span>🎁 {{BONUS_2_NOME}}</span><span>🎁 {{BONUS_3_NOME}}</span><span>🎁 {{BONUS_4_NOME}}</span></li>
+    </ul>
+    <div class="pprice"><span class="pold">{{PRECO_ANTERIOR}}</span><span>{{PRECO_COMPLETO}}</span></div>
+    <p class="pnote">{{NOTA_ACESSO}}</p>
+    <a class="btn" data-plan="completo" data-tk-value="{{VALOR_COMPLETO}}" data-tk-currency="{{MOEDA}}" href="#">{{CTA_COMPRA}} — {{PRECO_COMPLETO}}<span aria-hidden="true">→</span></a>
+  </div>
+</div>

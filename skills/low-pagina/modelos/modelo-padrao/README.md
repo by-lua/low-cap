@@ -197,3 +197,15 @@ Regra que não pode voltar a quebrar: mídia sai com `Range`/`206` **sem compres
 `content-range: bytes 0-1023/<total>`, `content-length: 1024`; e **play provado no domínio público**.
 O defeito antigo (206 comprimido → `ERR_CONTENT_DECODING_FAILED` / `MediaError 4`) está descrito em
 `references/LOOPS-E-CARGA-PROGRESSIVA.md` § 5.
+
+## Variantes de planos e roleta (regra de 02/12/2026)
+23. **A página tem 1 plano OU 2 planos.** Padrão legado = 2 planos (Básico + Completo, popup de upgrade, popup de saída com o básico).
+   **Plano único** = `variantes/plano-unico.html` no lugar do `.plans2`, sem `#downsell`, sem `data-upsell`, `CONFIG.checkoutUrl = { completo, saida }`.
+   Não existe mais de um modo no mesmo arquivo: escolher na hora de montar e apagar o que não usa.
+24. **Roleta de saída é OPCIONAL** (`variantes/roleta-saida.html`, no lugar do conteúdo do `#exitpopup`): **plano único = roleta LIGADA por padrão**;
+   2 planos = DESLIGADA (popup normal), salvo pedido da pessoa. **O prêmio é do plano de entrada: no plano único = o plano único (Completo); com 2 planos = o Básico** (regra de 02/12/2026: «com 2 planos é o Básico»), como no popup de saída legado. Todas as fatias
+   iguais ao preço de saída, a roda só gira e para (sem selo de %), girar não dispara IC, só o botão do prêmio. Mesmos gatilhos de saída do JS do modelo.
+   Preço de saída na Wiven/checkout = oferta própria, criada antes de publicar.
+25. **Sem vídeo ainda = mockup, não moldura (regra de 02/12/2026).** Enquanto o hero e o mid-pitch não têm take do Flow, NÃO usar `.loop-slot` (a moldura tracejada com listras e `object-fit:cover` corta o mockup). Usar `.hero-media.mock` / `.mid-pitch-media.mock`: imagem inteira (`object-fit:contain`), centralizada, em tamanho legal (hero `max-height:min(40vh,380px)`, mid-pitch largura total), sem borda. Mockup com fundo branco: `mix-blend-mode:multiply` no fundo claro; mockup com fundo cinza/escuro: moldura arredondada + sombra (`border-radius:16px`), nunca caixa chapada. Quando o vídeo existir, volta ao `.loop-slot` com `<video>` (regra 21). O `hero` ainda tem que caber na tela até o botão (QA, regra 13).
+26. **Contraste e alinhamento (QA visual obrigatório, pessoa 02/12/2026):** (a) destaque do título (`h1 em`) NUNCA da mesma cor do sublinhado/fundo — com paleta de amarelo vivo, destaque em `var(--green)` (cor do CTA), sem sublinhado amarelo; (b) card de plano único: tudo centralizado em coluna (kicker, "todos os materiais", nota, preço, botão) e lista/bônus em bloco de até 400px alinhado à esquerda DENTRO do centro (CSS em `variantes/plano-unico.html`); (c) olhar print de celular e de PC de cada seção antes de entregar, não só o `qa-layout.js`.
+

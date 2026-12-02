@@ -1,0 +1,46 @@
+<!-- VARIANTE ROLETA DE SAÍDA (regra de 02/12/2026) — OPCIONAL. Substitui o conteúdo do `#exitpopup` (mesmos gatilhos do JS do modelo).
+     Padrão: LIGADA no plano único; nos 2 planos fica DESLIGADA (popup de saída normal), a menos que a pessoa peça.
+     O prêmio é do plano de entrada: plano único = o plano único (Completo); 2 planos = o BÁSICO com desconto (trocar {{PRECO_COMPLETO}} por {{PRECO_BASICO}} e {{NOME_PLANO}} por Básico, valor e oferta de saída do Básico). Regras:
+     - todas as fatias iguais ({{PRECO_SAIDA}}): a roda só gira e para; sem selo de porcentagem (nunca "-50%" que a conta não fecha);
+     - girar NÃO dispara IC; só o botão do prêmio (data-plan="saida" + data-tk-value/currency);
+     - cores SEMPRE da paleta da página (var(--ink) fatias/fundo escuro, var(--green) fatias/botão, var(--yellow) borda/ponteiro/preço): nunca verde/dourado fixo;
+     - mdl-box escuro (CSS abaixo); texto no idioma da oferta; respeita prefers-reduced-motion.
+     Colar o <style> no <head>, o markup no lugar do conteúdo de `#exitpopup .mdl-box`, e o <script> depois do script principal. -->
+<style>
+#exitpopup .mdl-box{background:color-mix(in srgb,var(--ink) 82%,#000);color:#fff}#exitpopup .mdl-x{color:#aab4c4}#exitpopup h3{color:#fff}
+#exitpopup .rl-box{position:relative;width:252px;margin:0 auto}
+#exitpopup .rl-wheel{width:240px;height:240px;margin:6px auto 14px;border-radius:50%;border:6px solid var(--yellow);position:relative;background:conic-gradient(var(--green) 0deg 45deg,var(--ink) 45deg 90deg,var(--green) 90deg 135deg,var(--ink) 135deg 180deg,var(--green) 180deg 225deg,var(--ink) 225deg 270deg,var(--green) 270deg 315deg,var(--ink) 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.7,.1,1);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#exitpopup .rl-lab{position:absolute;left:50%;top:50%;width:0;height:0}
+#exitpopup .rl-lab span{position:absolute;left:-44px;top:-92px;width:88px;text-align:center;color:#fff;font:800 13px/1 var(--font-body);transform-origin:44px 92px}
+#exitpopup .rl-pin{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--yellow);z-index:2}
+#exitpopup .rl-btn{display:block;width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:800 16px var(--font-body);padding:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#exitpopup .rl-wheel{transition:none}}
+</style>
+<div id="rl-step1">
+  <h3 id="ep-title">{{ROLETA_TITULO}}</h3>
+  <div class="rl-box"><div class="rl-pin"></div><div class="rl-wheel" id="rl-wheel"><div class="rl-lab" id="rl-labs"></div></div></div>
+  <button type="button" class="rl-btn" id="rl-spin">{{ROLETA_GIRAR}}</button>
+  <a class="mdl-no" href="javascript:void(0)" data-close style="color:#aab4c4">{{NAO_OBRIGADO}}</a>
+</div>
+<div id="rl-step2" style="display:none">
+  <h3 style="font-size:28px;margin:18px 0 12px">{{ROLETA_PARABENS}}</h3>
+  <p style="margin:0 0 6px;color:#cfd6dd">{{ROLETA_SEU_DESCONTO}}</p>
+  <div class="mdl-price"><s style="color:#ef6a6a">{{PRECO_COMPLETO}}</s><b style="color:var(--yellow)">{{PRECO_SAIDA}}</b></div>
+  <p class="mdl-sub" style="color:#cfd6dd">{{NOME_PRODUTO}} — {{NOME_PLANO}}</p>
+  <a class="btn" data-plan="saida" data-tk-value="{{VALOR_SAIDA}}" data-tk-currency="{{MOEDA}}" href="#">{{ROLETA_CTA}} {{PRECO_SAIDA}}<span aria-hidden="true">→</span></a>
+  <a class="mdl-no" href="javascript:void(0)" data-close style="color:#aab4c4">{{NAO_OBRIGADO}}</a>
+</div>
+<script>
+(function () {
+  var labs = document.getElementById('rl-labs'), wheel = document.getElementById('rl-wheel'), spin = document.getElementById('rl-spin');
+  if (!labs || !wheel || !spin) return;
+  for (var i = 0; i < 8; i++) { var s = document.createElement('span'); s.textContent = '{{PRECO_SAIDA}}'; s.style.transform = 'rotate(' + (i * 45 + 22.5) + 'deg)'; labs.appendChild(s); }
+  var spun = false;
+  spin.addEventListener('click', function () {
+    if (spun) return; spun = true; spin.disabled = true; spin.textContent = '{{ROLETA_GIRANDO}}';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wheel.style.transform = 'rotate(' + (5 * 360 + Math.floor(Math.random() * 8) * 45) + 'deg)';
+    setTimeout(function () { document.getElementById('rl-step1').style.display = 'none'; document.getElementById('rl-step2').style.display = 'block'; }, reduce ? 0 : 4500);
+  });
+})();
+</script>

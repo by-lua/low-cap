@@ -3,8 +3,9 @@
 (() => {
   const W = innerWidth, H = innerHeight, out = { viewport: W + 'x' + H, problemas: [] };
   if (!document.querySelector('link[rel~="icon"]')) out.problemas.push('sem favicon (<link rel="icon">)');
-  if (!document.querySelector('#downsell')) out.problemas.push('sem popup de upgrade no clique do básico (#downsell)');
-  if (!document.querySelector('[data-upsell]')) out.problemas.push('botão do básico não abre o popup de upgrade (data-upsell)');
+  const doisPlanos = document.querySelectorAll('.pcard').length > 1; // plano único (02/12/2026): sem downsell/upsell
+  if (doisPlanos && !document.querySelector('#downsell')) out.problemas.push('sem popup de upgrade no clique do básico (#downsell)');
+  if (doisPlanos && !document.querySelector('[data-upsell]')) out.problemas.push('botão do básico não abre o popup de upgrade (data-upsell)');
   document.querySelectorAll('[data-upsell]').forEach(a => { const h = (a.getAttribute('href') || '').toLowerCase();
     if (a.hasAttribute('data-tk-value') || a.hasAttribute('data-tk-currency')) out.problemas.push('botão que só abre popup tem data-tk-* (conta InitiateCheckout sem ir ao checkout)');
     if (/hotmart|pay\.|checkout|mundpay|cakto|kirvano|wiven|ggcheckout/.test(h) || a.hasAttribute('data-plan')) out.problemas.push('botão que só abre popup tem href/data-plan de checkout (conta InitiateCheckout no clique)'); });

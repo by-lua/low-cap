@@ -24,6 +24,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      intermediário, pra quem é, o que recebe, passos de acesso…) e o que ela tem que o modelo não tem (ex.: sorteio).
    - Para cada bloco que falta: **sugiro acrescentar ou não, e por quê** (qual objeção/alavanca ele resolve).
    - Recomendação de caminho (1, 2 ou 3) com o motivo.
+   **Junto, perguntar (regra de 02/12/2026):** 1 plano ou 2? e a saída é popup com desconto ou roleta? Padrão: 1 plano + roleta; 2 planos + popup normal. Se a ficha (`OFERTA.md`) já responde, só confirmar.
    Depois, os 3 caminhos, escritos por extenso (**padrão = 3, o Modelo Padrão**):
    1. **Página da pessoa 100%** — clone fiel (passo 0), muda só idioma, oferta, preços e cores do visual aprovado.
    2. **Página da pessoa + adaptações do Modelo Padrão** — clone dela como base (visual e identidade dela) + os blocos
@@ -35,6 +36,8 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    **performance** (fontes hospedadas em `img/fonts/`, nunca Google Fonts; `scripts/otimizar-imagens.py` antes do deploy — README do modelo § Performance).
    - **Caminhos 1 e 2** → passo 0 abaixo (clone). Ordem: **o material por dentro logo depois da 1ª seção (hero)**.
    - **Antes × depois** (nos dois): só quando a oferta pega material técnico e transforma em visual. Senão, corta.
+   - **Sem vídeo ainda (regra de 02/12/2026):** hero e mid-pitch usam o mockup inteiro, centralizado e grande (`.mock`), sem a moldura tracejada do loop; destaque do título com contraste; card centralizado. Regras 25-26 do README do modelo; olhar print de celular e PC antes de entregar.
+   - **Plano único (regra de 02/12/2026):** a página pode ter 1 plano em vez de 2 → `modelos/modelo-padrao/variantes/plano-unico.html`; **roleta de saída opcional** (`variantes/roleta-saida.html`), **ligada por padrão no plano único**, desligada nos 2 planos; o prêmio é o do plano de entrada (plano único = Completo; 2 planos = Básico). Regras 23-24 do README do modelo.
    - **Bloco dos 2 planos** (nos dois) = o que já está no `modelos/modelo-padrao/index.html` (`id="oferta"`):
      - **Básico, SEM imagem:** só o que ele tem; o que fica de fora aparece **riscado com ✗**; preço; botão
        secundário; embaixo, **no celular**: « ATENÇÃO: temos uma oferta ainda melhor para você! Olha só abaixo » + ↓↓↓ animado.
