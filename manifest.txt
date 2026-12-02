@@ -1,0 +1,71 @@
+# Skills que entram no Low Cap (uma por linha). O sync copia de ~/.claude/skills.
+# Método e oferta
+low-ticket
+low-ticket-salvar
+low-pagina
+low-funil
+low-checkout
+low-entregavel
+low-ficha-oferta
+low-modelador
+low-referencia
+low-validar
+low-gates-no-ar
+organizar-projeto
+yt-transcricao
+# Página de vendas
+imagens-pagina-low
+depoimentos-pagina-de-vendas
+depoimentos-comentarios-social
+gerador-depoimentos-instagram-gpt
+popup-saida-low-ticket
+otimizacao-pagina-vendas
+traduzir-entregavel-imagem
+# Entregável e área de membros
+area-membros-netflix
+auditar-entregaveis-oferta
+# Checkout
+banner-checkout-gpt
+checkout-premium
+wiven-checkout
+mundpay
+ggcheckout-produto
+hotmart-produto-playwright
+cooud-checkout
+zenith-gateway
+cakto-checkout
+stripe-checkout
+signup-flow-cro
+publicos-meta-checkout
+# Criativo
+criativo
+ctv-copy
+ctv-edicao
+ctv-estudo-leva
+ctv-formatos
+ctv-imagem
+ctv-modelar-concorrente
+ctv-revisor
+ctv-video
+gpt-imagem-playwright
+flow-mcp
+flow-video-playwright
+depoimentos-video
+embedded-captions
+captions-overlay
+cut-the-curve
+talking-head-recut
+watch
+remotion-best-practices
+remotion-captions
+remotion-render
+hyperframes
+# Orgânico
+stories-diarias-ofertas
+modelar-perfil-social
+# Tráfego
+# Browser
+agent-browser
+browser-harness
+browser-cloudflare
+

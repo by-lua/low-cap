@@ -1,0 +1,50 @@
+# Oferta espelho de idioma — «é o mesmo produto, só em outro idioma» (regra de 01/12/2026)
+
+Vale quando a pessoa diz que a oferta nova é **o mesmo produto de uma oferta nossa** (a *origem*) em outro idioma/mercado
+(ex.: <Oferta Exemplo> FR → Oferta Exemplo E neutro, mundo todo). **A origem é a fonte de tudo.** Ajusta-se só o
+que o idioma, a moeda, o hemisfério e o fuso obrigam. Nada se reinventa, nada se «melhora», nada se reescreve a partir
+de outra versão.
+
+## Por que esta regra existe (caso real, Oferta Exemplo E, 01/12/2026)
+O Codex entregou texto, página e visual «prontos» que a pessoa reprovou inteiros. As revisões (6 rodadas) só checavam
+«espanhol neutro» e fatos astronômicos; **nenhuma comparava com a origem**. Erros que isso deixou passar:
+1. **Texto da edição Norte gerado a partir de outra versão** (AR/Sul, rodada 6 meses) em vez de traduzido do FR: rituais
+   de janeiro e julho trocados, flora de um só país (lapacho, cedrón, jacarandá, ruda), semana domingo-primeiro, sem
+   trânsitos/Mercúrio que a página prometia.
+2. **Página adaptada por script de troca de strings**: cortou contador e faixa de urgência da origem, reescreveu frases
+   em vez de traduzir, manteve toda a arte em francês, renomeou 4 imagens só no HTML (carrossel quebrado), deixou as
+   3 páginas legais em francês (Hotmart, euro, RGPD) **com o pixel de rastreio da oferta de origem**.
+3. **Decisões de produto tomadas sem a pessoa** (fuso UTC, escolha de hemisfério) e nunca registradas.
+
+## Regras
+1. **Fonte única = origem.** Cada arquivo do entregável e cada bloco da página tem um arquivo/bloco-irmão na origem.
+   Faça a tabela `item da origem → item novo` antes de escrever. Item sem irmão na origem = só com ordem.
+2. **Tradução fiel, mês a mês / bloco a bloco.** Conferência obrigatória por script ou leitura lado a lado: temas,
+   rituais, passos, correspondências, checklist, perguntas, bênçãos, ordem das seções, **contagem de itens**. Divergência
+   só é aceita se for (a) idioma/moeda, (b) hemisfério/estação, (c) segurança (vela, fogo, planta, eclipse), (d) fuso/UTC
+   — e fica anotada.
+3. **O que a origem promete na página tem que existir no produto novo** (e vice-versa). Tirar uma entrega por «falta de
+   fonte» obriga a tirar a promessa da página; o certo é achar a fonte (calcular, citar) e manter o produto igual.
+4. **Copy da página: diff contra a origem, seção por seção**, incluindo barras, contador, popups, rodapé, FAQ, meta.
+   Cortar ou acrescentar bloco exige ordem (ex.: depoimento da origem não vale no mercado novo: a faixa sai e o
+   motivo vai no STATUS). **Proibido adaptar por troca de strings sem diff final.**
+5. **Páginas legais, e-mails, termos e rodapé** são da oferta nova: idioma, moeda, gateway, entidade. Nunca herdam
+   pixel, ID de rastreio, gateway ou domínio da origem. `grep` por «pixel=», «hotmart», moeda e idioma antigo antes de
+   entregar.
+6. **Arte da origem = só referência de composição.** Imagem com texto no idioma antigo não vai ao ar (nem «provisória»).
+   Renomear arquivo = renomear no disco **e** na referência; rodar o verificador de referências do `site/`.
+7. **Duas edições (hemisfério, país, estação)**: a base é a edição da origem, traduzida; a outra é adaptação sazonal que
+   mantém a lógica do produto (ex.: ritual de ano novo em janeiro nas duas). Nunca gerar a edição-base rodando a outra.
+8. **Datas e fuso:** se a origem usava um fuso (ex.: Paris), o mercado novo precisa de regra própria. Se o mundo todo
+   usa a mesma peça, imprimir a hora base (UTC) **e** a data local onde o dia difere nas zonas do público; registrar a
+   regra e pedir a confirmação da pessoa. Recalcule o que dependia do fuso (nunca copie a data da origem).
+9. **Revisão por outro agente compara com a origem** (não só «está correto?»): o prompt do revisor lista a origem, a tabela
+   do item 1 e exige o relatório de divergências. Sem isso, a revisão não conta como gate.
+10. **Cada decisão que a pessoa não tomou** (fuso, escolha de edição, o que cortar da página) vai para `STATUS.md` como
+    «decidido pelo agente, aguarda confirmação».
+
+## Checklist de entrega (todos marcados, com prova)
+☐ tabela origem → novo · ☐ diff de texto sem divergência não justificada · ☐ diff da página (blocos, barras, popups, FAQ) ·
+☐ promessas da página × entrega · ☐ legais/termos/rodapé no idioma, sem gateway/pixel/moeda da origem · ☐ imagens sem
+texto no idioma antigo · ☐ referências do `site/` sem arquivo faltando · ☐ fuso/hemisfério registrados no `STATUS.md` ·
+☐ revisor comparou com a origem.

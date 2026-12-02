@@ -1,0 +1,154 @@
+---
+name: low-checkout
+description: Etapa E8 do sistema LOW-TICKET — cadastra a oferta e as peças do funil no gateway, com banner, capa, PDF de entrega, webhooks nos 2 destinos e registro do código. Use para "cria o checkout", "cadastra na Wiven/Mundpay", "banner do checkout", "webhook", "link de checkout", "checkout no Trackeador", "Checkout Global".
+---
+
+# low-checkout — E8, checkout
+
+**Entrada:** página (E3) · `FUNIL.md` (E7) · `OFERTA.md` (preços, mercado).
+**Saída:** produto + ofertas no gateway · link de checkout nos botões · linha em `_memoria/contas-e-codigos.md`.
+
+## Antes de tudo
+- **Produto novo = rodar `low-ticket/references/CHECKLIST-PRODUTO-NOVO.md`** (passo a passo com prova de cada peça:
+  escolha, preço, entregável, gateway + membro, servidor, área, funil, publicar, registrar). Este arquivo é o
+  detalhe do passo 4 (gateway); ele não substitui o checklist.
+- **Preço/deg e oferta de membro:** `low-ticket/references/ESCADA-DE-PRECO.md` (fonte única; piso internacional 2,90,
+  degraus ,90, membro 1 degrau abaixo do menor preço do item no funil, nunca sobe se já existe). Não inventar degrau nem piso.
+- **Fatos:** `_memoria/contas-e-codigos.md` (gateway, conta, código, perfil de browser). Nunca de cabeça.
+- **Gateway pelo mercado:** **Portugal → híbrido (nosso checkout + Hotmart), ver «Caso: checkout próprio + Hotmart»** · BR → `wiven-checkout` (conta em `_memoria/contas-e-codigos.md`) ·
+  EUR/USD → `mundpay` · global → `cooud-checkout` · LATAM → `zenith-gateway` · oferta-exemplo-f → `ggcheckout-produto` ·
+  Mercado Pago (Argentina/LATAM pelo nosso `checkout-premium`) → `mercadopago-checkout` · Leona Pay (MB WAY/Portugal, OXXO/SPEI, PSE/Nequi, pagamento local LATAM) → `leonapay-checkout` ·
+  Hotmart (quando a pessoa escolher) → `hotmart-produto-playwright`, seção "Rastreamento com o AdsTrackeador" obrigatória.
+- **Checkout é o do Trackeador (Checkout Global, `trackeador cg …`)?** Siga a seção «Caso: checkout próprio no Trackeador» abaixo. O CLI muda rápido: rode `trackeador update` antes de concluir que uma opção «não existe» (o pop-up de saída e a conexão Stripe de teste só apareceram em versões novas).
+- **Trackeador na organização certa (incidente 04-06/11/2026, oferta piloto):** a oferta foi criada na organização errada, e o funil ficou sem medir.
+  Antes de `trackeador init/checkout create/dashboard create`, confirme com a pessoa **de qual organização é a oferta**. Passe sempre `--org <org>` e `--dashboard <oferta>`.
+  Nunca crie dashboard só para destravar um comando. Relate tudo o que criou (dashboard, conexão, pixel, host).
+- **Gateway novo ou primeira vez nele? Leia a documentação OFICIAL antes de ligar** (regra de 06/11/2026). A Hotmart quebrou
+  porque o preset foi escrito sem a doc. Confirmar: onde vai o token (header/corpo), qual parâmetro do link volta no webhook
+  com o id da visita (e o limite de tamanho), os eventos e o comportamento do botão "testar". Divergiu do preset do
+  Trackeador → corrigir o preset (skill `trackeador`, § "Antes de ligar gateway/checkout"), nunca remendar só a oferta.
+- **Uma oferta = um dashboard + uma conexão + um pixel próprios.** Não reaproveite o pixel de outra oferta ou de outro mercado.
+- **Um perfil de browser por pane**, sempre headed.
+
+## Caso: checkout próprio + Hotmart ao mesmo tempo (híbrido, pessoa, 30/11/2026)
+> **★ PADRÃO PARA PRODUTO NOVO DE PORTUGAL e casos iguais (regra de 30/11/2026):** não perguntar se é híbrido; todo
+> produto novo PT já nasce assim (nosso checkout + MB WAY/Multibanco na Hotmart). « Casos iguais » = outro mercado
+> em que a pessoa mandar um método local pela Hotmart. Onde esta seção disser o contrário do «Gateway pelo mercado»
+> abaixo, **vale esta seção**. Já no passo 1 (produto + peças + membro), criar cada preço nos dois lados.
+A página vende pelo **nosso checkout**; no(s) método(s) que a pessoa mandar (ex.: MB WAY e Multibanco em Portugal) o
+nosso checkout **redireciona para um link da Hotmart**. Cada preço precisa existir **nos dois lados**.
+1. **Na Hotmart:** uma oferta para **cada** produto/preço do nosso checkout que for redirecionar: front, saída, upsell
+   **e as ofertas de membro**. Peça sem oferta na Hotmart não tem para onde redirecionar. Mesmo valor dos dois lados.
+2. **No nosso checkout:** ligar o link em cada produto (painel: Produto → Pagamento; é lá também que se desliga).
+   Conferir no checkout no ar, sem pagar: aviso da Hotmart aparece, o total continua certo. Os order bumps somem no
+   redirecionamento: avisar a pessoa.
+3. **Webhooks (4 caminhos):** entrega e medição para o nosso checkout **e** para a Hotmart. Ligar o botão antes do
+   webhook = venda sem acesso e sem registro. Conexão Hotmart no Trackeador: todos os eventos + hottok como segredo.
+4. **Área de membros:** a área que o comprador usa precisa **liberar pelos dois gateways**, cada peça com sua chave
+   (código de oferta/produto → item). Comprar o Completo não libera peça vendida à parte. Com mais de uma área
+   (clone, área externa), conferir para onde cada gateway entrega **antes** de pôr link de oferta no card bloqueado.
+5. **Cards bloqueados da área:** botão = link da oferta de membro no nosso checkout (preço pela `ESCADA-DE-PRECO.md` §5).
+6. **Venda sem webhook** (já ocorrida): registrar uma única vez com o ID de transação da Hotmart, para o aviso
+   atrasado atualizar a mesma venda; envio ao Meta só com ordem.
+7. **Prova:** por gateway, um evento real 2xx na entrega e na medição e o item abrindo na área. Nunca simular venda
+   paga em conexão com envio ao Meta ligado.
+
+## Caso: checkout próprio no Trackeador (Checkout Global) — procedimento (30/11/2026)
+Vale quando o checkout da oferta é o `pay.adstrackeador.com/<produto>/<oferta>` (ou domínio próprio). Skill do produto:
+`trackeador` (comandos `cg …`). Sem dado da empresa aqui: org, conta, ids e segredos moram em `_memoria/` e na pasta da oferta.
+0. **Perguntar, nunca assumir:** organização, dashboard (a oferta), conta de recebimento (`cg conta listar`), produtos e
+   preços, e **qual conta PayPal recebe** (a cada oferta). Conferir a conta antes de criar qualquer coisa.
+1. **Estrutura = uma tela de checkout por conjunto de bumps.** Produto do Básico (a oferta de **saída** é uma oferta
+   dele, `--papel upgrade`, com preço «de»: usa os mesmos bumps), produto do Completo, produto do Upgrade avulso.
+   `cg produtos criar --name … --titulo … --dashboard … --conta … --slug … --moeda EUR --modo-moeda tabela
+   --status rascunho --ambiente sandbox --modelo estilo_cakto --cartao na-pagina` e
+   `cg ofertas <produto> criar --code … --name … --preco … --de … --papel front|upgrade`.
+2. **Modelo:** estilo Cakto, cartão na própria página (Stripe Elements). No Checkout Global **nada abre sozinho**
+   (regra de 26/11, mais nova que o item 5b abaixo): a pessoa clica na forma e os campos aparecem. Sem temporizador.
+3. **Imagens no tamanho do slot, dentro da pasta da oferta** (`cg imagens` mostra a tabela): banner desktop 1600×900,
+   celular 1080×1350 (4:5; arte quadrada sobe com aviso, gerar a 4:5), capa 600×600, bump 400×400; JPG ≤ 400/200/150 KB.
+   **A imagem só carrega com o produto em status `ativo`** (rascunho dá 404 até no painel): pôr `ativo` mantendo
+   Sandbox e desligado; ele continua sem vender.
+4. **Order bumps:** cada bump nasce UMA vez na Biblioteca, com imagem (`cg biblioteca criar --tipo bump --dashboard …
+   --de …`). Preço diferente por tela = oferta do bump (`cg ofertas-de-bump criar --item … --tipo checkout --nome …
+   --preco … --de …`); ligar com `cg bumps <produto> add "<bump>" --oferta "<nome>" --ordem N`. Ordem do menor ao maior
+   preço, upgrade primeiro no empate. Fechar com `cg verificar-bumps`. Preços: matriz da oferta + `ESCADA-DE-PRECO.md`.
+5. **Pagamento (a armadilha):** o padrão da organização pode trazer contas de OUTRAS ofertas na frente da cadeia.
+   **Sempre definir a cadeia no produto:** `cg pagamento definir '*' card|apple_pay|google_pay --cadeia "<conta da
+   oferta>" --produto <p>`, PayPal só com a conta que a pessoa confirmou, cripto desligado, e provar com
+   `cg pagamento simular <p> --pais <país> --valor <v>`. Formas locais de outros países vindas do padrão: perguntar se
+   desliga. Conferir na Stripe (CLI/MCP, **só leitura**) que cartão, Apple Pay e Google Pay estão ligados; PayPal não
+   existe na Stripe de conta brasileira (vem da conta PayPal separada). Detalhe: `stripe-checkout`.
+6. **Sandbox nunca cobra com conta real.** Compra e conta de teste são opcionais (CLI ≥ 1.26.2). PayPal de teste:
+   `cg gateway criar paypal` + `cg gateway credencial … --mode sandbox` (webhook sandbox com a URL do app, não o endereço
+   que o CLI imprimir se vier `0.0.0.0`). Stripe de teste exige chave de teste no servidor da instância (administrador).
+7. **Pop-up de saída:** a oferta de saída vale o MESMO valor na página de vendas e no checkout. No checkout:
+   `cg produtos editar <p> --popup-saida <oferta> --popup-texto "…"` (CLI ≥ 1.26.0). No site, o botão do pop-up aponta
+   para o link dessa oferta.
+8. **Entrega do acesso (o Trackeador não entrega sozinho):** a área de membros precisa de uma rota que receba o
+   webhook de SAÍDA: `POST <área>/painel/api/webhooks/trackeador`, header `X-Trackeador-Signature: t=<unix>,v1=<hex>`
+   com HMAC-SHA256 de `t.<corpo cru>` (tolerância 5 min), segredo na variável `TRACKEADOR_WEBHOOK_SECRET` (sem ela,
+   503); ignora `test:true`; lê `event_type`, `transaction_id`, `buyer_email` e `data.items[{code,name}]`; um
+   `purchase.approved` já traz bumps e upsell; reembolso/chargeback/cancelamento revogam só o que aquela transação
+   acrescentou; idempotente por transação. Depois: `trackeador webhooks criar … --url … --eventos … --produtos …
+   --desligado`, guardar o segredo (aparece uma vez) em arquivo `chmod 600` fora do projeto, colocar na variável do
+   servidor (quem administra), ligar o webhook, `trackeador webhooks testar` (200 «ignorado: teste») e
+   `cg produtos status <p> --entrega webhook`. Código de referência: o servidor de uma oferta que já tem o receptor
+   (`server/trackeador-webhook.mjs` + testes).
+9. **Subir produção:** `cg produtos status <p> --entrega webhook|link` sem pendência; produção só com
+   `--ambiente producao --confirmo` + `--ligar`, e só com a ordem. Trocar os botões do site **só do domínio que
+   ela indicar** e manter a Hotmart até ela aprovar. Rollback: `--desligar` e `pages-proxy`.
+10. **Registrar no mesmo dia** (`_memoria/contas-e-codigos.md` + doc da oferta): produtos, links, webhook de saída (id,
+    nunca o segredo), pendências.
+
+## Passos
+1. Produto principal + ofertas (planos) + cada peça do funil (bump, upsell, downsell, upgrade, combo).
+   **Toda peça nasce com a oferta de membro SEPARADA no mesmo ato** (nunca a oferta do funil como « membro »),
+   preço pela `ESCADA-DE-PRECO.md` §5, nome `<item> - Área de Membros`, redirect `/painel`. Registrar a tabela
+   `peça | produto | oferta funil | oferta membro | checkout | preço` num arquivo da oferta (passo 4 do checklist).
+   **REGRA FIXA (14/11/2026): todo order bump sai SEMPRE com imagem do produto** (capa ou mockup que já
+   existe na pasta da oferta; sem ele, gerar no GPT no visual do produto e no idioma do mercado).
+   Nunca bump só de texto — sem imagem ele some na lista do checkout.
+2. **Banner** desktop + mobile e **imagem do produto** (mockup 3D do entregável): `banner-checkout-gpt`.
+   Leves: banner ≤ ~400 KB, foto ≤ ~250 KB (redimensionar + JPEG).
+3. **PDF de entrega** (Wiven: Entregas → Arquivos, só no principal): nome = nome do produto, tudo clicável
+   (botão + endereço + e-mail) — gerador em `MODELOS/PDF-DE-ENTREGA/`.
+4. **Os 2 webhooks, todo produto** (principal, bump, upsell, downsell, upgrade, combo, membro):
+   área de membros (`<site>/painel/api/webhooks/<gateway>`) **e** Trackeador (webhook de venda da conexão da
+   oferta — endereço em `_memoria/contas-e-codigos.md`), "todos os produtos" OFF. **E no servidor** o offer
+   code entra no mapeamento (`OFFERS`/`COMPLETO_OFFERS`/`MUNDPAY_NAME_SKUS`) — fora dele o comprador fica sem
+   acesso com HTTP 200. Produto criado depois do webhook não entra sozinho.
+   Nunca disparar venda de teste no webhook de produção do Trackeador (manda Purchase real pro Meta): usar o
+   modo teste oficial ("Simular venda").
+   **Webhook de medição = TODOS os eventos do gateway, sempre (regra de 09/11 e 12/11/2026):** inclui recusa, expirada, pendente/boleto, atrasada, abandono, reembolso e chargeback. Conferir com `trackeador checkout eventos <conexão>`: « faltam N » = checkout não está pronto.
+   **Segredo do webhook igual nos 2 destinos e lido de onde o gateway manda.** Na Hotmart é o hottok, no HEADER
+   `X-Hotmart-Hottok`. Servidor da área de membros que lê o token do corpo devolve 401 (oferta piloto, 06/11/2026).
+   Prova obrigatória: um evento real com resposta 2xx nos dois destinos. No Trackeador: último aviso OK, sem
+   `secret_invalido`. Sem essa prova, o checkout NÃO está pronto.
+   **Link de checkout leva a sessão:** o botão sai com `utm_*` e o id da visita no campo que o gateway devolve
+   (Hotmart: `sck`, até 30 caracteres, sem `_`; Wiven: `utm_medium`; Mundpay: `_tkid`). Confira no navegador.
+4b. **Bump e upsell separados no tracker (regra de 19/11/2026):** conferir na matriz de `low-ticket/references/CHECKOUT-BUMP-UPSELL.md` como ESTE gateway entrega bump e upsell (mesmo pagamento com itens, ou pagamento separado com pai) e se o preset do Trackeador lê isso. Gateway com lacuna na matriz (Mercado Pago, premium internacional, Mundpay, Kirvano, Cooud): avisar a pessoa antes de subir tráfego. Prova: compra de teste com bump e upsell, e `trackeador --org <org> bumps --dashboard "<oferta>"` mostrando front, bump e upsell com valores próprios.
+5. **Pedido só no clique em comprar:** a cobrança/pedido no gateway ou API é criado UMA vez, no botão de compra; escolher forma de pagamento ou marcar bump não cria nada. Detalhe em `checkout-premium`. Modelo: `modelos/checkout-base/index.html`.
+5b. **Padrão do checkout próprio (regra de 26/11/2026) — vale em todo preset nosso** (premium nacional, estilo Cakto,
+   Hotmart internacional e qualquer modelo novo; não se aplica ao checkout hospedado de terceiro): (1) seletor de
+   país com **bandeiras + busca**, igual no celular e no PC; (2) formas de pagamento em **blocos lado a lado**, com o
+   **cartão aberto embaixo** nos presets Cakto e Hotmart, sempre no **elemento seguro do gateway** (nunca input
+   nosso de número/validade/CVV); (3) **forma padrão do país já marcada** ao carregar, com os campos dela abertos;
+   (4) **nome, e-mail e telefone no começo**, telefone com **bandeira + DDI** acompanhando o país; (5) formas de pagamento
+   e textos mudam com o país. Regras, código e **checklist de QA celular/desktop**: `checkout-premium/references/PADRAO-CG-APROVADO.md`.
+6. **Sem temporizador por padrão (regra, 20/11/2026):** todo checkout novo nasce **sem contador/timer**, em qualquer gateway (Hotmart, Cakto, Wiven, Mundpay, Cooud, premium). Não inserir bloco de contagem; se o gateway/template já vier com ele, remover e provar no checkout público (desktop e celular). Só ligar se a pessoa pedir **explicitamente** para aquela oferta — e aí é regressivo e **sem memória** (10:00 → 00:00, reinicia a cada entrada/recarga), nunca prazo fixo/absoluto. Caminho por gateway: `hotmart-produto-playwright` › Layout padrão do checkout · `cakto-checkout` › Layout do checkout pela API.
+6b. **Popup de saída em TODO checkout (regra de 14/11/2026):** todo gateway que tenha popup de saída
+   no checkout sai com o popup **ATIVO** — Cakto, Wiven, Mundpay, Cooud, Hotmart ou qualquer outro.
+   Regra: **30% de desconto sobre o produto principal**, sem order bump, urgência («oferta válida só
+   agora») e textos no idioma do mercado. A arte tem que mostrar o preço riscado e o novo preço; o
+   texto do popup (título/descrição/botão) vai no config do gateway, no idioma — nunca deixar o
+   placeholder em português. Prova obrigatória: abrir o checkout no ar, simular a saída e printar.
+   Como fazer na Cakto: `cakto-checkout` › Popup de saída pela API.
+7. Suporte no checkout: e-mail e WhatsApp de `_memoria/empresa.md`; reembolso = menor prazo do gateway.
+8. **Pós-cadastro Hotmart:** recuperação de carrinho: ver skill `hotmart-produto-playwright` › «Pós-cadastro: recuperação de carrinho (padrão em todo produto)» (Reply-To de suporte em `_memoria/empresa.md`). Vale para todo produto Hotmart, não só esta oferta.
+8. Links de checkout nos botões da página e do popup (preço igual ao botão).
+9. **Registrar no mesmo dia** em `_memoria/contas-e-codigos.md`: gateway · conta · código de cada item · perfil.
+
+**Visual "estilo Cakto" (16/11/2026):** modelo `modelos/checkout-estilo-cakto/` (bumps sempre na prévia; tiles de pagamento) — detalhe em `checkout-premium`.
+
+Prova (preço, banner, sem contador, webhooks): `low-gates-no-ar`.

@@ -1,0 +1,190 @@
+# ESCADA DE PREÇO — fonte única (internacional e Brasil)
+
+**Criado em:** 23/11/2026, por ordem. **Esta é a única fonte** de preço de degrau, piso e oferta de
+membro. Onde outra skill citar preço de piso/degrau, ela aponta pra cá — não repete número.
+**Regra de dado:** aqui só há preço genérico e a lógica. Valor real de oferta mora na pasta da oferta
+(`OFERTAS/<slug>/` + `_memoria/`). Nada de marca, domínio, e-mail ou ID de gateway neste arquivo.
+
+> **Palavras da pessoa (23/11/2026):** os valores de referência da casa são do Brasil; precisamos de uma
+> **equivalência internacional lógica**. No gateway internacional ainda pagamos IVA/VAT e taxa, então o
+> **piso é 2,90** (na moeda forte: €/US$/£). A escada sobe **2,90 → 3,90 → 4,90 → 5,90 → 7,90 → 9,90 → 12,90…**
+> **Correção da pessoa (23/11/2026, v2 — substitui a regra de desconto por percentual):** a oferta de membro é
+> **1 degrau abaixo do MENOR preço do item no funil, nunca abaixo de 2,90**, e **nunca se sobe** uma oferta de
+> membro que já existe. Regra completa e exemplos em §5.
+
+---
+
+## 1 · Os degraus (moeda forte)
+
+Os degraus são fixos e terminam sempre em **,90**. Não se inventa degrau fora da lista.
+
+| # | Degrau (EUR / USD / GBP) |
+|---|---|
+| 1 | **2,90** ← piso internacional |
+| 2 | **3,90** |
+| 3 | **4,90** |
+| 4 | **5,90** |
+| 5 | **7,90** |
+| 6 | **9,90** |
+| 7 | **12,90** |
+| 8 | 14,90 · 19,90 · 24,90 · 29,90… (mesma lógica, só quando o ticket subir) |
+
+- **Piso internacional = 2,90.** Abaixo disso o IVA/VAT + a taxa do gateway comem a ponta e a peça deixa de
+  pagar a mídia. Nenhuma peça, oferta de membro ou downsell internacional sai abaixo de 2,90.
+- **Brasil não usa esta escada em moeda forte:** continua a tabela BR (`CONSTRUCAO.md` › PREÇO PADRÃO BR —
+  básico/completo/saída/bumps/upsell/downsell, piso de membro **R$ 9,90**). Quando a oferta for vendida em R$,
+  vale a tabela BR; quando for em moeda forte, vale esta escada.
+
+## 2 · Moeda local (ARS, MXN, COP, CLP…): como DERIVAR (não inventar câmbio)
+
+Não se converte por cotação de mercado. A moeda local herda **a posição do degrau**, medida no que o gateway
+**cobra de verdade**:
+
+1. **Âncora = o preço local do front, medido no checkout real** (não na cotação do dia). Abrir o checkout no
+   país e ler o valor cobrado. É esse número que manda.
+2. **Degraus locais = os valores da convenção local mais próximos da âncora**, mantendo a mesma proporção entre
+   degraus da tabela de moeda forte. Convenção de final por moeda: ARS/CLP terminam em **900** (7.900, 14.900…);
+   MXN/COP em **90/900**. Nunca usar valor "quebrado" tipo 7.837.
+3. **Piso local = o degrau local equivalente a 2,90** (o primeiro degrau acima do custo de IVA + taxa).
+4. **Oferta de membro local = 1 degrau local abaixo do MENOR preço do item no funil, nunca abaixo do piso local,
+   e nunca sobe se já existe.** Ex.: referência local 4.900 → degrau local abaixo = 3.900.
+5. Preço na página continua na **moeda da oferta + aviso cinza** de conversão no checkout
+   (`PRECO-MOEDA-LOCAL.md`). Não existe conversor automático na página.
+
+> Em dúvida sobre o valor local, medir no checkout do gateway do país — nunca estimar por câmbio.
+
+### Argentina (ARS) — escada explícita das peças do funil (regra de 23/11/2026)
+
+Para ARS a escada das **peças do funil** (order bump, upsell, downsell, oferta final e oferta de membro) é
+fixa, não derivada da âncora:
+
+| # | Degrau (ARS) |
+|---|---|
+| 1 | **2.900** ← piso ARS |
+| 2 | **3.900** ← alvo das peças do funil |
+| 3 | **4.900** |
+| 4 | **5.900** ← teto das peças do funil |
+
+- **Piso ARS = 2.900.** Nada abaixo disso numa peça de funil ou oferta de membro (fica barato demais e não
+  paga a mídia).
+- **Peças do funil AR: alvo 3.900, teto 5.900, piso 2.900.** As peças ficam em torno de 3.900 e não passam de
+  4.900–5.900.
+- **Oferta de membro AR:** mesma lógica da escada em euro — **1 degrau ARS abaixo do MENOR preço do item no
+  funil, piso 2.900**; cálculo e regra de « nunca subir » em §5.
+- **Front/oferta principal AR não muda:** continua o preço local medido no checkout (§2.1). A escada acima vale
+  só para as peças do funil; acima de 5.900 a convenção local segue terminando em 900 (7.900, 9.900, 14.900…).
+
+## 3 · Equivalência Brasil → internacional (por POSIÇÃO na escada, não por câmbio)
+
+A troca é por **poder de compra + posição na escada**, não por câmbio direto. Por isso R$ 19,90 vira 4,90–5,90,
+e não o número que a cotação daria.
+
+| Preço BR (referência da casa) | Degrau internacional (EUR/USD/GBP) |
+|---|---|
+| R$ 9,90 – 10,00 | **2,90 – 3,90** |
+| R$ 17,90 – 19,90 | **4,90 – 5,90** |
+| R$ 27,00 – 37,00 | **7,90** |
+| R$ 47,00 | **9,90 – 12,90** |
+
+- **Por que o piso é 2,90 e não mais baixo:** no Brasil o R$ 9,90 é o degrau de entrada; fora, o mesmo degrau de
+  entrada é **2,90**, porque IVA/VAT (Europa) e a taxa do gateway são descontados da ponta de baixo. Um front de
+  2,90 fora equivale a ~R$ 9,90 no Brasil em esforço de compra.
+- **Nunca converter linha a linha por cotação.** A coluna da direita é faixa de degrau; escolhe-se o degrau que
+  preserva a posição da peça na escada da oferta.
+
+## 4 · Papel de cada peça na escada
+
+| Peça | Preço | Quem vê / onde |
+|---|---|---|
+| **Front** | âncora da escada (o preço de entrada) | todos, no checkout de entrada |
+| **Order bump** | **na escada, ~40–60 % do front**; pode repetir ou encostar num degrau | no checkout, desmarcado |
+| **Upgrade (Essencial → Completo)** | **1º order bump**, só nas ofertas básicas/saída; na escada, abaixo do Completo cheio | no checkout do básico |
+| **Upsell 1 (U1)** | **ABAIXO do front** (o mais barato da escada pós-compra). Testar subindo degrau a degrau: **3,90 → 5,90 → 7,90** | quem pagou o front |
+| **Downsell do U1** | **1 degrau abaixo do U1** (nunca abaixo de 2,90) | quem recusou o U1 |
+| **Upsell 2 (U2)** | **acima do U1** (passo seguinte) | quem comprou o U1 |
+| **Oferta final** | **no piso (2,90)**, diferenciada por **escopo** | todos que recusaram algo |
+| **App / assinatura** | **fora do grafo** da escada; preço próprio na moeda, validado organicamente | área de membros + orgânico |
+| **Oferta de membro** | **1 degrau abaixo do MENOR preço do item no funil, piso 2,90; nunca sobe se já existe** (§5) | área de membros, pra quem já comprou |
+
+Regras que acompanham a escada:
+- **U1 no piso = sem espaço pro downsell.** Começar o U1 um degrau acima do piso.
+- **Piso e oferta final podem empatar em preço**; o que diferencia é **escopo**, nunca desconto.
+- **App/assinatura não é degrau:** não ocupa U1 nem U2 (regra Escada, `PECAS-DO-FUNIL.md` §0.3).
+
+## 4b · Preços de order bump (regra de 27/11/2026)
+
+| Order bump | Básico e Saída do Básico | Checkout Upgrade | Completo |
+|---|---:|---:|---:|
+| Upgrade para o Completo | **€2,90** | — | — |
+| Individual | €2,90 | €2,90 | €3,90 |
+| Kit | €2,90 | €3,90 | €4,90 |
+| App vitalício | €3,90 | €4,90 | €5,90 |
+
+- Em USD e GBP, use os mesmos degraus nominais da tabela na moeda do checkout. Nas demais moedas, use os degraus equivalentes da escada local, pela posição e pelo poder de compra (§2–3).
+- O bump de upgrade aparece somente no Básico e na Saída que entrega o Básico. Ele fica primeiro e desmarcado. Checkouts que já entregam o Completo ficam sem esse bump. Nunca o inclua no Completo por engano. Confira cada checkout e cada versão publicada (desktop e celular): Básico, Saída, Upgrade e Completo. Confirme que o Completo não contém o bump de Upgrade e que preços e ordem batem com a coluna correspondente.
+- Exiba os bumps elegíveis do menor ao maior preço, conforme a coluna do checkout.
+- Preço-âncora e descrição seguem a skill `low-funil`.
+
+## 5 · Oferta de membro — a regra do degrau abaixo, o teto e o « nunca subir »
+
+**Cálculo:** `membro = 1 degrau abaixo do MENOR preço a que o MESMO item é vendido no funil`, na escada
+**2,90 → 3,90 → 4,90 → 5,90 → 7,90 → 9,90 → 12,90**; **nunca abaixo de 2,90**. Ex.: item a 4,90 → membro **3,90**;
+item a 3,90 → membro **2,90**. (Substitui a regra de desconto por percentual — vale desde 23/11/2026, v2.)
+
+**"Preço de referência" = o MENOR preço a que o MESMO item é vendido em qualquer lugar do funil** (front, bump,
+upgrade, upsell, downsell, oferta final). Se o item aparece em mais de um lugar, usa-se o mais barato.
+
+> **REGRA DURA (d): oferta de membro NUNCA é igual ou maior que o preço do mesmo item em qualquer outro ponto
+> do funil (bump incluso). Ela é SEMPRE a mais barata — nunca empata.**
+
+**Nunca subir uma oferta de membro que já existe.** Se o membro atual já está **mais barato** que o resultado da
+regra, mantém-se o atual — não se sobe o preço. Só se **baixa** quando o membro atual está mais caro que a regra.
+Em conta: `novo membro = o MENOR entre o membro atual e o degrau abaixo da referência` (respeitando o piso).
+
+Consequências:
+- Item a 7,90 cujo membro hoje é 3,90 → a regra daria 5,90, mas o membro **fica 3,90** (nunca sobe).
+- Item vendido a 7,90 avulso **e** a 3,90 como bump → referência = **3,90** → membro = **2,90**.
+- Cálculo que cairia abaixo do piso → **vale o piso** (2,90), não volta ao preço cheio.
+- Item cujo MENOR preço no funil já é o piso (2,90) → não há degrau abaixo que respeite o piso; **não se cria
+  oferta de membro mais barata** (a peça fica sem oferta de membro, nunca empatando com o funil).
+- Brasil: continua pela tabela BR fixa da casa (`CONSTRUCAO.md` › PREÇO PADRÃO BR), piso de membro **R$ 9,90**.
+
+Exemplos (moeda forte):
+| Menor preço do item no funil | 1 degrau abaixo | Membro pela regra |
+|---|---|---|
+| 3,90 | 2,90 | **2,90** |
+| 4,90 | 3,90 | **3,90** |
+| 5,90 | 4,90 | **4,90** |
+| 7,90 | 5,90 | **5,90** |
+| 9,90 | 7,90 | **7,90** |
+| 12,90 | 9,90 | **9,90** |
+
+**Aplicação com « nunca subir »** (membro atual × regra → ação):
+
+| Menor preço no funil | Membro hoje | Regra daria | Ação |
+|---|---|---|---|
+| 3,90 | 2,90 | 2,90 | mantém |
+| 4,90 | 2,90 | 3,90 | mantém (já está abaixo; nunca sobe) |
+| 3,90 | 3,90 | 2,90 | **baixa para 2,90** |
+| 7,90 | 3,90 | 5,90 | mantém (já está abaixo; nunca sobe) |
+| 5,90 | 3,90 | 4,90 | mantém (já está abaixo; nunca sobe) |
+| 4,90 | 3,90 | 3,90 | mantém (empata com a regra, não sobe) |
+
+## 6 · Checklist antes de criar oferta em QUALQUER gateway
+
+Rodar antes de cadastrar preço em Hotmart, Cakto, Stripe, GG, Wiven, Mundpay, Cooud, Zenith ou checkout próprio:
+
+- [ ] **Moeda e piso:** a oferta é em moeda forte (piso **2,90**) ou em R$ (tabela BR, piso de membro R$ 9,90)?
+- [ ] **Front na escada:** o preço de entrada está num degrau ,90 (ou no valor BR da tabela)?
+- [ ] **Cada peça no seu degrau:** bump ~40–60 % do front · U1 abaixo do front · downsell 1 degrau abaixo do U1 ·
+      U2 acima do U1 · oferta final no piso. Nenhum nó fora da escada.
+- [ ] **Referência da oferta de membro = o MENOR preço do item no funil** (bump incluso), não o preço avulso.
+- [ ] **Membro = 1 degrau abaixo do MENOR preço do item no funil, ≥ 2,90**, e **estritamente abaixo** de todo
+      outro preço do mesmo item (regra d). Oferta de membro que já existe **nunca sobe**: fica no menor valor.
+- [ ] **Nada abaixo do piso** em lugar nenhum (produto, bump, upsell, downsell, membro).
+- [ ] **Moeda local:** derivada do que o gateway **cobra de verdade** (§2), não de câmbio de mercado.
+- [ ] **Gateway primeiro, painel depois:** preço novo no checkout e conferido no ar **antes** de publicar no painel.
+- [ ] **Prova no ar:** abrir o checkout público e ver o preço/deg seu; nada de preço só no papel.
+
+> **Produto/peça nova do começo ao fim (todos os passos, com a prova de cada um):**
+> `_skills/low-ticket/references/CHECKLIST-PRODUTO-NOVO.md`. Aqui é só o preço (passo 2 do checklist).

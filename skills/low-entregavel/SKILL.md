@@ -1,0 +1,72 @@
+---
+name: low-entregavel
+description: Etapa E4 do sistema LOW-TICKET — escreve e gera o entregável (produto principal, bônus, bumps) em páginas-imagem A4 com a referência visual da página original. Use para "faz o entregável", "MVP", "gera as páginas do produto", "completa a entrega", exercício, pôster, folha de atividade.
+---
+
+# low-entregavel — E4, entregável
+
+> **No produto novo inteiro:** `low-ticket/references/CHECKLIST-PRODUTO-NOVO.md` (passo 3 = este entregável, com a
+> prova que fecha o passo). Peça de funil (bump/upsell/downsell/final/app) segue as mesmas regras abaixo.
+
+## ⛔ Regras fixas (valem em toda página)
+- **Nunca HTML, SVG, Pillow, código ou PDF cru.** Toda página é **imagem gerada no GPT, A4**, com a mesma cara
+  visual (referência + paleta da oferta).
+- **Ordem obrigatória: TEXTO primeiro, depois TODA página vira imagem.** Escrever o texto de cada página e só
+  então gerar as imagens no GPT — **nem uma página** pode sair em HTML/composição/PDF montado. Quem delega
+  (orquestrador, pane, worker) **cita esta regra no prompt** do ajudante; ajudante que monta texto em HTML refaz.
+- **Item de fazer/imprimir = página própria:** exercício, pôster, folha, checklist, mapa, tabela de preencher.
+  A explicação numa página, a folha na **página seguinte**. Nunca só a explicação.
+- **Fundo de tela (wallpaper) = imagem de CELULAR para baixar, nunca PDF** (regra de 08/11/2026: "tem que ser imagens,
+  não PDF, e do tamanho de celular"). Exceção ao A4: vertical **1080×1920** (9:16), JPG/PNG. No painel: cada imagem
+  com botão de baixar + botão "baixar todas (ZIP)" + instrução curta de como salvar como fundo e como abrir o ZIP
+  (iPhone e Android). O módulo de fundos não gera PDF.
+- Scripts de "gerar folha por código" (`gera-worksheet.py`, `gera-printables.py`…) não se usam nem se copiam.
+
+- **Todo produto/bump/upsell que entra na área de membros nasce com oferta de membro** (pessoa, regra 10/11/2026) → `area-membros-netflix` › REGRA FIXA 10/11/2026.
+- Peça de upsell/downsell/final: escolha PDF × webapp pelo `low-upsell-app/references/PLAYBOOK-FUNIL-Escada.md` §2.3 (PDF sempre em imagem, como acima).
+
+**Entrada:** `OFERTA.md` · página da E3 · `pesquisa/referencia/imagens-origem/` · `DESIGN-SYSTEM.md`.
+**Saída:** `produto/MANIFESTO-ENTREGAVEIS.md` · `produto/texto/` · imagens em `produto/ENTREGA/` · registro vivo
+`produto/ENTREGAVEIS.yaml` (skill `auditar-entregaveis-oferta`).
+
+## Passos
+1. **Manifesto:** o que a página promete, item por item (principal, bônus, bumps) = o que tem que existir.
+2. **Texto inteiro primeiro** em `produto/texto/`: todas as páginas, com cada exercício/pôster descrito
+   (conteúdo exato + como fica na folha + gabarito). Sem texto, o GPT gera aleatório.
+   **Método obrigatório: `references/ESCRITA-ENTREGAVEL.md`.** Ordem: `ESPECIALISTA.md` (pensar como o
+   especialista ANTES de tudo: quem é, o que ensinaria, erros de iniciante, o que um profissional conferiria,
+   perguntas a pesquisar) → `FONTES.md` (pesquisa web obrigatória, fontes reais + glossário +
+   tabela de dados + ficha de profundidade do nicho) → texto no molde → `REVISAO-TECNICA.md` por OUTRO pane
+   (especialista). Nenhuma imagem antes de revisão aprovada (zero ERRADO, zero SEM FONTE). Fato técnico nunca
+   de memória; página sem número/passo físico = rasa, reescreve.
+3. **Primeiras páginas = imagens "por dentro" da página original** refeitas pra nossa oferta (mesma composição,
+   nosso conteúdo e idioma; cor só muda se a paleta mudou) → **mostrar à pessoa** → ela aprova → viram a
+   referência travada.
+4. **MVP 40%** do principal com as aprovadas de referência → depois completo → bônus → bumps. Um item por vez.
+5. **Como gerar** (mecânica, não repetir aqui): `imagens-pagina-low` § "ENTREGÁVEL — primeiras páginas" e
+   "Pipeline canônico" · `gpt-imagem-playwright` § "Páginas de ENTREGÁVEL" (lote no Work mode, teste de 2) e
+   § "Páginas de ATIVIDADE" (folha de imprimir: 1 por mensagem). Carta de nicho/nicho = scan real colado.
+6. **Revisar cada página de imprimir:** legível impressa, espaço pra escrever, acento certo no idioma, instrução
+   bate com a folha, nada cortado na margem. Contact sheet no fim.
+   Diagrama técnico (mapa de pontos, molde, posição) conferido contra a tabela de dados do `FONTES.md`
+   (`ESCRITA-ENTREGAVEL.md` § 7-8).
+6b. **Página gerada com ref de outro idioma/país:** texto de moldura (faixa, subtítulo, nome do produto) vai por extenso no prompt,
+   só a grafia certa (nunca citar a errada). Confira cada bloco de texto em crop full-res. Lições: `gpt-imagem-playwright` § "Página de entregável com ref FR".
+7. Outro idioma de uma entrega existente → `traduzir-entregavel-imagem`.
+
+Próximo: E5 (`imagens-pagina-low` — imagens da página com o MVP de referência) e E6 (área de membros:
+`area-membros-netflix`, conferida com `auditar-entregaveis-oferta --registrar`).
+
+## Gate de PÁGINA GERADA no GPT (lições do Oferta Exemplo E, 01/12/2026)
+Cada página sai só depois de passar estes 5 pontos, **olhando a imagem em tamanho real** (não pela miniatura):
+1. **Contar as seções numeradas** da imagem × as do texto (agenda mensal = 8). Faltou uma = reprova. Causa real: prompt longo
+   com texto extra (aviso de segurança, «como saber que terminou») empurrou a seção 6 para fora e o GPT a omitiu em silêncio.
+   Prevenção no prompt: abrir com «a página tem EXATAMENTE N caixas numeradas, nesta ordem, nenhuma omitida» e dizer em que
+   linha cada caixa fica; texto que não existe na origem vai em corpo pequeno e **nunca antes** de uma seção da origem.
+2. **Texto da imagem = texto aprovado, palavra por palavra.** O gerador de prompts **não trunca** (nada de `[:2]` em frases);
+   se não cabe, o texto é encurtado no `texto/` e reaprovado, não cortado só na imagem.
+3. **Rótulo de unidade/fuso** (UTC, hora local) presente onde o texto exige.
+4. **Hemisfério:** ícone que depende de onde se olha (fase da Lua em quarto crescente/minguante) sai **espelhado** na edição Sul.
+5. **Origem-mãe:** a página nova mantém moldura, ornamento e posição das seções da origem (comparar lado a lado).
+Versão reprovada vai para `bruto/_descartado/` com o motivo no nome; nunca fica solta na pasta de uso.
+Gerador de prompts por oferta mora em `produto/lote-imagens/<lote>/gerar_prompts.py`, com caminho relativo ao arquivo (pasta com espaço).
