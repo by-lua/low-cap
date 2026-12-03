@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="img/fonts/dmsans-v2.woff2" crossorigin>
 <!-- VARIANTE BACK-REDIRECT (regra de 02/12/2026). Fica em site/retour.html (liberar na allowlist do Dockerfile/pages-proxy).
-     Fluxo: 1º "voltar" da página de vendas = abre a ROLETA; 2º "voltar" (roleta já mostrada NESTA visita, sem cookie/storage e sem tempo; nova entrada recomeça do zero) = vem pra cá.
+     Fluxo: 1º "voltar" da página de vendas = abre a ROLETA; qualquer NOVA tentativa de sair com a roleta já mostrada NESTA visita (mouse saindo de novo, rolagem rápida pra cima, voltar de outro app ou o botão voltar; sem cookie/storage e sem tempo; nova entrada recomeça do zero) = vem pra cá. JS: `intent()`/`go()` no index.html do modelo.
      Mesma oferta e MESMO link da oferta de saída (preço de saída); IC só no clique do botão (data-tk-*).
      Cores = paleta da página (troque os 4 valores do :root). Fonte hospedada, sem Google Fonts. Referência: <Oferta Exemplo> FR (offre-app/retour.html). -->
 <script src="{{URL_PIXEL}}" async></script>

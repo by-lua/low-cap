@@ -125,6 +125,22 @@ Regras que acompanham a escada:
 - Exiba os bumps elegíveis do menor ao maior preço, conforme a coluna do checkout.
 - Preço-âncora e descrição seguem a skill `low-funil`.
 
+## 4c · Oferta de saída POR NÍVEL DE CHECKOUT (regra de 03/12/2026)
+
+Vale para QUALQUER saída, seja **popup do checkout externo ou do nosso**, **oferta de saída**, **roleta** e **back-redirect** (`retour.html`): a saída **baixa um nível a partir do checkout em que a pessoa está**.
+
+| Checkout em que a pessoa está | Para onde a saída leva | Preço (moeda forte) |
+|---|---|---|
+| **Completo** | oferta de **Upgrade** | **7,90** |
+| **Upgrade** | oferta de **saída do Básico** | **4,90** |
+| **Básico** | oferta de **saída do Básico** | **4,90** |
+
+- A regra é a mesma na **roleta/popup de saída** e no **back-redirect**: as duas levam ao mesmo destino do nível do checkout.
+- Os números 7,90 e 4,90 são degraus da escada em moeda forte (§1). Moeda local: derivar pela §2; Brasil: equivalente por posição na escada (§3), nunca por câmbio.
+- Oferta de saída é **oferta própria no gateway** (nunca reaproveitar a do funil), criada antes de publicar; o link do `retour.html` e da roleta aponta para ela.
+- Palavras da pessoa: «a nível de checkout, seja popup do checkout externo ou do nosso, a oferta de saída ou da roleta: no Completo vai pra de upgrade, que seria 7,90; no Upgrade vai pra de 4,90, a de saída do Básico; e no Básico vai pra 4,90; todas, em caso de back redirect e essa de saída, assim baixa a nível de checkout».
+- **A confirmar com a pessoa:** como isso convive com oferta de plano único (ex.: Oferta Exemplo D, R$ 37,90 com saída R$ 19,90 por roleta, onde não há Básico/Upgrade): plano único segue a decisão da própria oferta.
+
 ## 5 · Oferta de membro — a regra do degrau abaixo, o teto e o « nunca subir »
 
 **Cálculo:** `membro = 1 degrau abaixo do MENOR preço a que o MESMO item é vendido no funil`, na escada

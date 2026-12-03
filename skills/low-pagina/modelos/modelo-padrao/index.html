@@ -575,14 +575,17 @@ const CONFIG = { checkoutUrl: { essentiel: "", upgrade: "", complet: "", saida: 
   $$('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); open('downsell'); }, true));
   // Saída SEM cookie/storage e SEM tempo de permanência (regra, 03/12/2026): só vale a INTENÇÃO de sair (PC: mouse sai pelo topo; celular: botão voltar). Estado só nesta carga da página: 1ª intenção = roleta/popup; voltar de novo com a saída já mostrada = retour.html; entrou de novo (ou voltou do checkout) = recomeça do zero. Nada de sessionStorage/localStorage/cookie e nada de «X segundos parado».
   (() => {
-    let checkout = false, guard = 0, shown = false, armed = false;
-    const show = () => { if (shown || checkout || document.querySelector('#downsell.on')) return; shown = true; open('exitpopup'); arm(); };
+    let checkout = false, guard = 0, shown = false, shownAt = 0, armed = false;
+    const show = () => { if (shown || checkout || document.querySelector('#downsell.on')) return; shown = true; shownAt = Date.now(); open('exitpopup'); arm(); };
+    const go = () => { location.href = 'retour.html' + location.search; };
+    // intenção de sair: 1ª = roleta; qualquer nova tentativa (mouse saindo de novo ou voltar) com a roleta já mostrada = retour (regra de 03/12/2026)
+    const intent = () => { if (checkout || document.querySelector('#downsell.on')) return; if (!shown) show(); else if (Date.now() - shownAt > 1500) go(); };
     document.addEventListener('click', e => { if (e.target.closest('[data-plan]')) checkout = true; guard = Date.now() + 1200; }, true);
     addEventListener('pageshow', e => { if (e.persisted) { checkout = false; shown = false; close('exitpopup'); } });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches)
-      document.addEventListener('mouseleave', e => { if (Date.now() > guard && e.clientY <= 0) show(); });
+      document.addEventListener('mouseleave', e => { if (Date.now() > guard && e.clientY <= 0) intent(); });
     const arm = () => { if (armed) return; armed = true; try { history.pushState({pageExit: 1}, '');
-      addEventListener('popstate', ev => { if (ev.state && ev.state.pageExit) return; if (Date.now() < guard || checkout) return; if (shown) { location.href = 'retour.html' + location.search; return; } show(); try { history.pushState({pageExit: 1}, ''); } catch (e) {} }); } catch (e) {} };
+      addEventListener('popstate', ev => { if (ev.state && ev.state.pageExit) return; if (Date.now() < guard || checkout) return; if (shown) { go(); return; } show(); try { history.pushState({pageExit: 1}, ''); } catch (e) {} }); } catch (e) {} };
     ['touchstart', 'click'].forEach(n => document.addEventListener(n, arm, {once: true, passive: true}));
   })();
 })();
