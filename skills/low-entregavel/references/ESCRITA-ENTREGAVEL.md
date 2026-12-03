@@ -94,6 +94,11 @@ Escreva como o especialista do `ESPECIALISTA.md` explicaria ao vivo para aquele 
 fundamentos do passo 0, cubra os erros de iniciante e os riscos listados lá. Cada fato técnico vem da tabela
 do `FONTES.md`.
 
+## 3b. Tamanho da página: dito desde a primeira linha do texto (regra de 03/12/2026)
+- **Todo arquivo de texto do entregável abre, logo abaixo do título, com a linha de formato** (no idioma do texto): «FORMATO DE LA IMAGEN: A4 vertical exacto, 1240×1754 px (210×297 mm, proporción 1:1,414). La ilustración llena todo el lienzo, de borde a borde, sin franja ni margen blanco». Fundo de tela: «teléfono vertical 9:16 exacto, 1080×1920 px». Escrever essa linha ANTES do texto das páginas, não depois.
+- **Todo prompt de página repete o tamanho, em inglês, no fim do prompt:** «IMAGE SIZE: create the image at exact A4 portrait size, 1240x1754 px (210x297 mm, ratio 1:1.414). The artwork fills the whole canvas edge to edge: no white margin, no white strip and no empty band on any side.» (fundo de tela: «exact 9:16 phone size, 1080x1920 px»).
+- **Revisor do texto confere** que a linha de formato existe e está certa em cada arquivo, e que o prompt a carrega. Faltou = volta para o autor.
+- Página gerada com faixa/margem branca na borda ou fora do tamanho **é refeita no GPT**; nunca cortada ou redimensionada depois.
 ## 4. Molde de página técnica
 
 1. **Objetivo:** o que o leitor consegue fazer ao terminar a página.

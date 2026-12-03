@@ -11,6 +11,7 @@ description: Etapa E4 do sistema LOW-TICKET — escreve e gera o entregável (pr
 ## ⛔ Regras fixas (valem em toda página)
 - **Nunca HTML, SVG, Pillow, código ou PDF cru.** Toda página é **imagem gerada no GPT, A4**, com a mesma cara
   visual (referência + paleta da oferta).
+- **A4 EXATO desde o prompt (regra de 03/12/2026):** o tamanho A4 vertical (210×297 mm, **1240×1754 px**, proporção 1:1,414) vai **dito ao GPT no próprio prompt de cada página**, desde o começo. Todo prompt de página leva: «Create the image at exact A4 portrait size, 1240×1754 px (210×297 mm, ratio 1:1.414). The artwork fills the whole canvas edge to edge: no white margin, no white strip, no border outside the design». **Não se normaliza, corta nem redimensiona depois.** Página que sair em outro tamanho ou com faixa branca é refeita no GPT. **O tamanho entra desde a escrita do texto:** o arquivo de texto abre com a linha de formato e o prompt a repete (molde em `references/ESCRITA-ENTREGAVEL.md` § 3b); o revisor confere os dois. Vale para as páginas geradas de agora em diante, em oferta nova; página já gerada e aprovada não se regera só por isso.
 - **Ordem obrigatória: TEXTO primeiro, depois TODA página vira imagem.** Escrever o texto de cada página e só
   então gerar as imagens no GPT — **nem uma página** pode sair em HTML/composição/PDF montado. Quem delega
   (orquestrador, pane, worker) **cita esta regra no prompt** do ajudante; ajudante que monta texto em HTML refaz.
