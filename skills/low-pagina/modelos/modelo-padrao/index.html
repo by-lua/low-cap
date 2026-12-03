@@ -573,22 +573,17 @@ const CONFIG = { checkoutUrl: { essentiel: "", upgrade: "", complet: "", saida: 
   addEventListener('keydown', e => { if (e.key === 'Escape') $$('.mdl.on').forEach(m => close(m.id)); });
   // Básico → popup de upgrade (antes do checkout)
   $$('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); open('downsell'); }, true));
-  // Saída: 1x por sessão; PC = mouse sai pelo topo; celular = botão voltar (depois de interação) ou 45s parada após ver os planos
+  // Saída SEM cookie/storage e SEM tempo de permanência (regra, 03/12/2026): só vale a INTENÇÃO de sair (PC: mouse sai pelo topo; celular: botão voltar). Estado só nesta carga da página: 1ª intenção = roleta/popup; voltar de novo com a saída já mostrada = retour.html; entrou de novo (ou voltou do checkout) = recomeça do zero. Nada de sessionStorage/localStorage/cookie e nada de «X segundos parado».
   (() => {
-    const KEY = 'page_exit_shown', START = Date.now(); let checkout = false, guard = 0;
-    const can = () => { try { if (sessionStorage.getItem(KEY) === '1') return false; } catch (e) {}
-      return !checkout && Date.now() - START > 8000 && !document.querySelector('#downsell.on'); };
-    const show = () => { if (!can()) return; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} open('exitpopup'); };
+    let checkout = false, guard = 0, shown = false, armed = false;
+    const show = () => { if (shown || checkout || document.querySelector('#downsell.on')) return; shown = true; open('exitpopup'); arm(); };
     document.addEventListener('click', e => { if (e.target.closest('[data-plan]')) checkout = true; guard = Date.now() + 1200; }, true);
+    addEventListener('pageshow', e => { if (e.persisted) { checkout = false; shown = false; close('exitpopup'); } });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches)
       document.addEventListener('mouseleave', e => { if (Date.now() > guard && e.clientY <= 0) show(); });
-    let armed = false;
     const arm = () => { if (armed) return; armed = true; try { history.pushState({pageExit: 1}, '');
-      addEventListener('popstate', ev => { if (ev.state && ev.state.pageExit) return; if (Date.now() < guard) return; show(); try { history.pushState({pageExit: 1}, ''); } catch (e) {} }); } catch (e) {} };
+      addEventListener('popstate', ev => { if (ev.state && ev.state.pageExit) return; if (Date.now() < guard || checkout) return; if (shown) { location.href = 'retour.html' + location.search; return; } show(); try { history.pushState({pageExit: 1}, ''); } catch (e) {} }); } catch (e) {} };
     ['touchstart', 'click'].forEach(n => document.addEventListener(n, arm, {once: true, passive: true}));
-    const plans = document.querySelector('.plans2');
-    if (plans && 'IntersectionObserver' in window) { let t; const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.disconnect();
-      const reset = () => { clearTimeout(t); t = setTimeout(show, 45000); }; ['scroll', 'touchstart', 'click'].forEach(n => addEventListener(n, reset, {passive: true})); reset(); } })); io.observe(plans); }
   })();
 })();
 </script>

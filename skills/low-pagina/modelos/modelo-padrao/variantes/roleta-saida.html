@@ -3,7 +3,7 @@
      Padrão: LIGADA no plano único; nos 2 planos DESLIGADA (popup normal), salvo pedido da pessoa. Prêmio = plano de entrada: plano único = o plano único;
      2 planos = o BÁSICO (trocar {{PRECO_COMPLETO}} por {{PRECO_BASICO}}, nome do plano, valor e oferta de saída do Básico).
      Regras: fatias com PERCENTUAIS de desconto sobre a âncora (regra de 02/12/2026): mínimo -65%, variados (-65/-70/-75/-80/-85), mas a roda SEMPRE para numa fatia -X% que dê exatamente {{PRECO_SAIDA}} (a conta tem que fechar: âncora × (1-X%) ≈ preço de saída; as fatias de parada ficam em array `alvos`); girar NÃO dispara IC, só o botão do prêmio
-     (data-plan="saida" + data-tk-value/currency); 1x por sessão; respeita prefers-reduced-motion. Colar o <style> no <head>, o markup dentro de `#exitpopup .mdl-box`,
+     (data-plan="saida" + data-tk-value/currency); 1x por visita (estado só na carga da página, sem cookie/storage, sem gatilho por tempo); respeita prefers-reduced-motion. Colar o <style> no <head>, o markup dentro de `#exitpopup .mdl-box`,
      o <script> depois do script principal. Texto no idioma da oferta. 2º «voltar» depois da roleta vista = back-redirect (variantes/backredirect-retour.html). -->
 <style>
 #exitpopup .mdl-bravo{display:none}
