@@ -242,7 +242,7 @@ fbq('track','PageView');
       if(!img||!img.isConnected||img.__progSrc==null)continue;
       active++; if(active>(P.activeMax||0))P.activeMax=active;
       (function(im,src){
-        var done=function(){if(active>0)active--;pump();};
+        var done=function(){if(active>0)active--;im.setAttribute('loading','lazy');pump();};
         im.addEventListener('load',done,{once:true});
         im.addEventListener('error',done,{once:true});
         im.setAttribute('loading','eager');
