@@ -140,6 +140,7 @@ Regras:
   escada → entregável em imagem → **gateway com a oferta de membro separada no mesmo ato** + links registrados →
   servidor/Dockerfile/download por SKU → card da área → funil pós-compra → publicar com OK e prova no ar → registrar.
   Produto que já existe e falta peça: usar o mesmo checklist como lista do que falta (`auditar-entregaveis-oferta`).
+- **Domínio de oferta nova (regra de 03/12/2026): sempre `.online`; nome internacional é PREFERÊNCIA (não obrigação); outro idioma = subdomínio.** Dar preferência a nome que funcione em PT/ES/EN (ex.: Oferta Exemplo I), sem acento nem idioma no nome, mas se não der pra ser internacional sem perder clareza, vale o nome local (a pessoa aceita, 03/12/2026); versão em outro país vai em `es.<dominio>.online`, `en.…`, `fr.…`, nunca domínio novo por país. Compra na **<provedor-de-e-mail> da <ORGANIZAÇÃO>** (oferta <ORGANIZAÇÃO>) e DNS na **Cloudflare da <SÓCIO>**; **só se compra com aprovação EXPLÍCITA da pessoa do nome e do preço** (dizer 1º ano e renovação). Passo a passo: skill `low-<provedor-de-e-mail>`; dados de registro e domínios comprados: `_memoria/<ORGANIZAÇÃO>-registro-dominio.md`; preferência: `_memoria/preferencias.md`.
 - **Fatos antes de cadastrar:** gateway, conta, código, webhook, domínio e **organização do Trackeador** — conferir no
   índice (seção Fatos). Nunca de cabeça. Todo comando `trackeador` que cria algo leva `--org` explícito.
   Incidente <Oferta Exemplo> (04-06/11/2026): a oferta nasceu na organização errada, e a venda chegou órfã.
