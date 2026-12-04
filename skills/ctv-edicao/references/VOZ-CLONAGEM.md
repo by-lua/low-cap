@@ -1,4 +1,5 @@
 # Voz do criativo — clonar e narrar (principal: KikiVoice) — decisão da pessoa, 13/11/2026
+> **Escopo (regra de 04/12/2026): este fluxo (KikiVoice + voz da expert salva no Kiki) vale só no SETUP CLÁSSICO (GPT Playwright + Flow + KikiVoice). No setup KIE a voz é ElevenLabs: `criativo/references/SETUP-GERACAO.md`.**
 
 ## Regra de voz (atualizada 14/11/2026)
 Cada vídeo usa UMA voz do começo ao fim: a voz do clipe de abertura gerado no Flow (a pessoa falando o gancho) é clonada e narra o resto.

@@ -1,4 +1,5 @@
-# VOZ COM ELEVENLABS NO LUGAR DO KIKIVOICE — em TESTE (regra de 04/12/2026)
+# VOZ COM ELEVENLABS — PRINCIPAL NO SETUP KIE (aprovado pela pessoa em 04/12/2026, CTV 4 ES)
+> **Modelo de voz padrão: `eleven_v4_turbo` (regra de 04/12/2026).** Aprovado no CTV 4 ES: clone da voz do clipe do Grok + narração + EQ de presença. Processo: `criativo/references/PROCESSO-KIE-VIDEO-FALADO.md`; scripts `criativo/scripts/voz-elevenlabs.py`. KikiVoice só no setup clássico (`criativo/references/SETUP-GERACAO.md`).
 A pessoa quer **testar o ElevenLabs no lugar do KikiVoice** e vai comprar o acesso (API/conta). Até o teste ser aprovado por ela, o KikiVoice (`VOZ-CLONAGEM.md`) continua como reserva; depois do «aprovado» o ElevenLabs vira o padrão de voz e o Kiki sai.
 
 ## O que já dá para testar sem comprar nada: ElevenLabs dentro do KIE (créditos do KIE)

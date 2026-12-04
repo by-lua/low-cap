@@ -4,6 +4,7 @@ description: Regras de edição de vídeo de anúncio do sistema LOW-TICKET — 
 ---
 
 # ctv-edicao — edição (fonte única)
+> **Setup de geração (regra de 04/12/2026): padrão = KIE (imagem KIE, vídeo KIE, voz ElevenLabs); clássico = GPT Playwright + Flow + KikiVoice.** Regra, pergunta na 1ª instalação e custo do ElevenLabs: `criativo/references/SETUP-GERACAO.md` · vídeo com expert falando: `criativo/references/PROCESSO-KIE-VIDEO-FALADO.md`. **Trechos abaixo sobre Flow/KikiVoice/voz salva no Kiki valem só no setup clássico.**
 
 **Vale pra TODO vídeo, de qualquer tipo** — inclusive o cru/orgânico ("feio" de celular): legenda, áudio,
 fecho com card CTA e QA sempre entram; o que muda por formato é só o layout e o texto do topo.
