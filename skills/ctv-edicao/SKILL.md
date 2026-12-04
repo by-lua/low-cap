@@ -81,3 +81,5 @@ o piloto. Blocos 1-10 continuam valendo inteiros (legenda, áudio, produto cedo,
   render final → QA do bloco 10 (assistir inteiro).
 
 Regra nova de edição → entra aqui (e no `references/EDICAO-PADRAO.md`), em nenhum outro lugar.
+
+> **Voz (regra de 04/12/2026): ElevenLabs em TESTE no lugar do KikiVoice** (já há TTS ElevenLabs no KIE; clone/troca de voz quando a conta/API dela chegar). Kiki fica como reserva até ela aprovar. `ctv-edicao/references/VOZ-ELEVENLABS.md`.

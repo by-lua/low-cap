@@ -319,3 +319,5 @@ Depois de gerar: conferir **primeiro o QUADRO** (o 1º quadro do clipe tem de se
 Quando a pessoa disser quais criativos foram validados, anotar na hora em `OFERTAS/<slug>/criativos-validados.md` e partir dele para a próxima leva. Regra completa: `low-ticket` § 3.
 
 - **🔒 Troca de voz do clipe do Flow: o áudio novo entra NO MESMO INSTANTE da boca (regra de 22/11/2026).** O conversor do Kiki corta o silêncio do começo e a voz entrava 0,14–0,52 s cedo. `ctv-edicao/scripts/trocar-voz-flow.sh` já devolve o silêncio inicial (`sync-onset-voz.py`); toda peça com troca de voz confere `onset(original) ≈ onset(trocado)` antes da montagem. Detalhe e números: `ctv-edicao/references/VOZ-CLONAGEM.md` § «Voz trocada tem que entrar junto com a boca».
+
+> **Voz (regra de 04/12/2026): ElevenLabs em TESTE no lugar do KikiVoice** (já há TTS ElevenLabs no KIE; clone/troca de voz quando a conta/API dela chegar). Kiki fica como reserva até ela aprovar. `ctv-edicao/references/VOZ-ELEVENLABS.md`.

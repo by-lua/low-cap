@@ -272,7 +272,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    botão do hero acima da dobra, sem rolagem lateral, nenhum texto vazando da caixa, nenhum texto estourando botão,
    todo botão aguentando texto +45% (tradução automática do navegador — a compradora pode traduzir a página),
    nenhuma imagem coberta ou cortada por outro elemento ou caixa (precisa sobrar espaço embaixo), e favicon presente.
-   Depois, olhar print do hero (celular e PC) e do bloco de planos.
+   Sem `agent-browser`/perfil à mão: `node scripts/qa-layout-playwright.cjs scripts/qa-layout.js <url>` roda os 5 tamanhos com playwright-core. Depois, olhar print do hero (celular e PC) e do bloco de planos. **Texto traduzido de outro idioma (ex.: FR→ES) costuma ser mais longo: barras de uma linha (`white-space:nowrap`) estouram no 360 px; deixe quebrar.**
    **Selo de garantia e capas de bônus com fundo transparente** (alfa real, sem caixa branca/creme atrás) —
    conferir com `magick identify -format "%A"`; receita no item 18a do README do Modelo Padrão.
 9c. **QA de performance antes de liberar tráfego (obrigatório, qualquer página: nossa, clonada ou otimizada de modelo):**
@@ -280,7 +280,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    Reprova (exit 1) se: FCP > 2 s · LCP > 2,5 s · CLS > 0,1 · > 1,5 MB até o load · Google Fonts em uso · fonte fora do
    domínio ou com content-type ≠ `font/woff2` · mais de 3 `<img>` sem lazy · pixel Meta ausente/placeholder/id errado ·
    sem `PageView` · sem loader do Trackeador. Avisa: imagem > 250 KB, sem cache longo, sem width/height, hero sem preload.
-   **Cole o RESULTADO no `STATUS.md`.** Reprovou → corrigir e rodar de novo; nunca "depois a gente vê".
+   **Cole o RESULTADO no `STATUS.md`.** Prévia local sem pixel/Trackeador reprova só no bloco « Rastreamento »: normal, registre e refaça quando ligar. Reprovou → corrigir e rodar de novo; nunca "depois a gente vê".
    Aprendido na oferta piloto (06/11/2026): fonte do Google bloqueia render no navegador interno do Instagram; webp sem
    recomprimir pesa +30%; cache de 1 ano no Cloudflare prende erro de content-type (corrigir = nome novo do arquivo).
    Página clonada/otimizada de modelo de terceiro também passa por aqui antes de subir (costuma vir com fonte externa,

@@ -31,7 +31,7 @@ def quebra(d, txt, f, w):
         if d.textlength((cur + " " + pal).strip(), font=f) <= w: cur = (cur + " " + pal).strip()
         else: ls.append(cur); cur = pal
     return ls + ([cur] if cur else [])
-TAXA = spec.get("taxa", 4.5)  # creditos por segundo (Grok 720p)
+TAXA = spec.get("taxa", 5.5)  # creditos por segundo (Grok 720p, taxa REAL medida em 04/12/2026; a tabela diz 4,5)
 cenas = spec["cenas"]
 for c in cenas:
     if c["tipo"] == "novo" and "dur" in c: c["creditos"] = round(c["dur"] * TAXA, 1); c["tempo"] = "%g s" % c["dur"]

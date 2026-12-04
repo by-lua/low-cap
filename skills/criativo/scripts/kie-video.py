@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Gera 1 clipe no KIE (Grok Imagine Video 1.5, image-to-video). Uso:
   kie-video.py <prompt.txt> <imagem-inicial> <saida.mp4> <duracao-s 1-15> [resolucao 720p] [aspecto 9:16]
-Chave: KIE_API_KEY no ambiente. Custo = duracao x taxa (720p = 4,5 cr/s); passa --max-credits com folga. Audio desligado (criativo e loop mudos).
+Chave: KIE_API_KEY no ambiente. Custo = duracao x taxa (720p ~5,5 cr/s real; tabela diz 4,5); passa --max-credits com folga. Audio desligado (criativo e loop mudos).
 Caminhos entram por argumento (pasta com espaco ok)."""
 import sys, os, json, base64, subprocess, urllib.request
 pf, img, out, dur = sys.argv[1:5]; res = sys.argv[5] if len(sys.argv) > 5 else "720p"; asp = sys.argv[6] if len(sys.argv) > 6 else "9:16"
-key = os.environ["KIE_API_KEY"]; taxa = {"480p": 2.4, "720p": 4.5, "1080p": 8}[res]
+key = os.environ["KIE_API_KEY"]; taxa = {"480p": 2.4, "720p": 5.5, "1080p": 8}[res]
 mime = "image/png" if img.lower().endswith(".png") else "image/jpeg"
 b64 = "data:%s;base64,%s" % (mime, base64.b64encode(open(img, "rb").read()).decode())
 req = urllib.request.Request("https://kieai.redpandaai.co/api/file-base64-upload", data=json.dumps({"base64Data": b64, "uploadPath": "images/user-uploads", "fileName": os.path.basename(img)}).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "curl/8"})

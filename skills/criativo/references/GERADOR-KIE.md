@@ -4,15 +4,15 @@
 **Atualizar sempre:** antes de gerar uma leva, rode `kie-cli.mjs list --q "<modelo>"` e `kie-cli.mjs price "<modelo>"`; se o modelo, o id ou o preço mudou, **corrija este arquivo na hora**.
 
 ## Ordem de gerador (regra de 03/12/2026)
-1. **KIE com o CLI** (este arquivo).
-2. Depois, o mais barato: **GPT via Playwright** (`gpt-imagem-playwright`, imagem) e **Flow** (`flow-mcp`, vídeo).
+1. **KIE com o CLI (este arquivo) é o PADRÃO SEMPRE (regra de 04/12/2026: «por padrão eu sempre vou usar KIE agora»).** Entregável, criativo-imagem e criativo-vídeo saem do KIE; o plano de custo/tempo/prancha de `PLANO-E-PRANCHA-KIE.md` vale para tudo.
+2. Só se o KIE **não tiver o modelo** ou falhar, e **avisando a pessoa antes**, a reserva: o mais barato: **GPT via Playwright** (`gpt-imagem-playwright`, imagem) e **Flow** (`flow-mcp`, vídeo).
 
 ## Modelo por tipo de peça (regra de 03/12/2026)
 | Peça | Modelo (id) | Resolução | Observação |
 |---|---|---|---|
 | **Criativo — imagem** (anúncio, cena, tela) | GPT Image 2.5 (`gpt-image-2-5-flare-image-to-image` com referência; `-text-to-image` sem). `sunburst` é a variante irmã, mesmo preço; Flare é o padrão | **sempre 1K** | referência em `input_urls` (até 16) |
 | **Entregável** (página A4, mapa mental, folha de imprimir) | GPT Image 2 (`gpt-image-2-image-to-image`) | **sempre 2K; 4K só em página densa de texto; nunca 1K** | opção **em teste**; padrão segue GPT Playwright até a pessoa aprovar. Ver § Tamanho para impressão A4 |
-| **Criativo — vídeo / cena** | Grok Imagine Video 1.5 Image-to-Video (`grok-imagine-video-1-5-preview`) | **sempre 720p** (a API usa 480p se não mandar) | **duração = tempo que a cena fica na tela (regra de 04/12/2026)**: o KIE cobra **por segundo** (720p = 4,5 créditos/s = US$ 0,0225/s), aceita `"duration"` de 1 a 15 e **não tem o teto de 8 s do Flow**; ver `PLANO-E-PRANCHA-KIE.md` § 4. Imagem inicial em `first_frame_url`; também `image_urls` citadas no prompt como `@image1`. **Só depois do storyboard aprovado** (ver abaixo) |
+| **Criativo — vídeo / cena** | Grok Imagine Video 1.5 Image-to-Video (`grok-imagine-video-1-5-preview`) | **sempre 720p** (a API usa 480p se não mandar) | **duração = tempo que a cena fica na tela (regra de 04/12/2026)**: o KIE cobra **por segundo** (720p: tabela 4,5 cr/s, **cobrado de fato ~5,5 cr/s = US$ 0,0275/s**, medido em 8 clipes em 04/12/2026), aceita `"duration"` de 1 a 15 e **não tem o teto de 8 s do Flow**; ver `PLANO-E-PRANCHA-KIE.md` § 4. Imagem inicial em `first_frame_url`; também `image_urls` citadas no prompt como `@image1`. **Só depois do storyboard aprovado** (ver abaixo) |
 | **Coisa mais fácil** (fundo de tela, peça simples sem texto crítico) | Flux 3 Klein (`flux-3/klein-edit-image` com referência, até 10 em `image_urls`; `flux-3/klein-text-to-image` sem). 1K US$ 0,008 · 2K US$ 0,0125 · 4K US$ 0,0325 | 2K para wallpaper 9:16 | **teste com 1 peça antes de qualquer lote.** Aceita `width`+`height` em pixel (256–4096) além de `aspect_ratio`; mandar `"enhance_prompt":false` para ele não reescrever o prompt. **Testado em 04/12/2026 com o fundo de tela #3 (roda dos sabbats, ref. AR 1080×1920): 2,5 créditos, saiu 1536×2736. Layout, cores e ornamentos fiéis à referência, mas o TEXTO saiu errado** («Rueda del Sue», «Maboa», «Imhalc», «Beltare», «(22 di)»). **Usar só em peça SEM texto legível** (fundo liso, ornamento, cena); peça com texto/acento/data vai no GPT Image. Na 1ª tentativa deu 401 «not authorized» e na 2ª funcionou: se der 401, tentar de novo. O `--max-credits` falha neste modelo (sem preço verificado no catálogo): rodar sem a flag, com o custo dito antes |
 
 ## Processo obrigatório antes de gerar (regra de 03/12/2026)
@@ -78,3 +78,6 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 - **Duração:** entregável 4 a 6 s (padrão 5 s), ver `PLANO-E-PRANCHA-KIE.md` § 4; para saber o uso real dos takes da oferta-mãe: `scripts/medir-uso-takes.py <pasta-criativos>`.
 - **Loop de página (hero/mid-pitch)** sai da montagem desses takes (ffmpeg, 0 crédito), nunca de geração própria.
 - **Mostrar à pessoa:** folha de contato e storyboard com `xdg-open` (ela não vê o que só aparece na minha ferramenta) + caminho do arquivo.
+
+## Voz (ElevenLabs no KIE, 04/12/2026)
+TTS ElevenLabs está no KIE (v4 11,2 cr/1000 car.; v4-turbo 5,6; multilingual v2 12; turbo 2.5 6; dialogue v3 14). Em teste no lugar do KikiVoice: `ctv-edicao/references/VOZ-ELEVENLABS.md`.

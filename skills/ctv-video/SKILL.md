@@ -114,3 +114,5 @@ capa) direto no Flow pra "recriar" a cena — ruído, composer travou. Imagem é
 
 ## 🔒 Material em cena = caderno espiral físico (regra de 22/11/2026 — padrão geral de toda oferta, sem registro por oferta)
 Toda cena da expert, ou em que o material aparece, mostra o material como **objeto físico encadernado em espiral** (regra geral; exceção só em cena muito específica declarada na ficha, ex.: várias páginas espalhadas) (regra completa e erro real: `criativo/SKILL.md` § 4). Prompt: `a physical spiral-bound notebook with a metal coil binding along the edge, real thickness, the real pages inside; NOT loose sheets of paper, NOT a single printed page`. Takes de material: reaproveitar os que a oferta já tem; gerar só cena nova da expert segurando o material e no máximo 1 cena com gravação de tela.
+
+> **Voz (regra de 04/12/2026): ElevenLabs em TESTE no lugar do KikiVoice** (já há TTS ElevenLabs no KIE; clone/troca de voz quando a conta/API dela chegar). Kiki fica como reserva até ela aprovar. `ctv-edicao/references/VOZ-ELEVENLABS.md`.
