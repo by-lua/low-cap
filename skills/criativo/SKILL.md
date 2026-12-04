@@ -11,6 +11,9 @@ Só a ordem e quem chamar. Regra de execução mora na filha. Raiz: `.../LOW-TIC
 Abrir antes: `python3 "<RAIZ>/_skills/low-ticket/scripts/abrir.py" "<oferta>" criativo` → RECIBO à pessoa.
 Métodos (Mentor, Mentor, SpyX, Escalados): só os com **Ativo = sim** em `_memoria/METODOS-ATIVOS.md`.
 
+## REGRA (repetida em 04/12/2026, vale para TODO prompt de modelo: imagem, vídeo, voz): dizer o que o modelo DEVE fazer, nunca só o que ele não deve
+Proibição não funciona tão bem quanto a instrução exata. Escreva o resultado desejado de forma afirmativa e completa: «a espiral única fica no meio da dupla», não «sem espiral no topo»; «pronuncia cada palavra inteira e clara, cada sílaba articulada», não «não erre a pronúncia»; «a mão direita segura a borda direita», não «sem mão inventada»; «o quadro só mostra a imagem, limpo», não «sem legenda». Antes de enviar qualquer prompt, procurar por «no», «not», «never», «sem», «nunca», «não» e reescrever cada um como a ação ou o estado certo. Vale também para o prompt de clipe falado (Grok) e de imagem (GPT Image 2).
+
 ## REGRA (04/12/2026, vale para QUALQUER vídeo, inclusive só de material): imagens antes do vídeo
 Antes de produzir um vídeo, **sempre** mostrar à pessoa as imagens: as iniciais geradas e os frames das cenas/takes que vão entrar. Leva grande: gerar as imagens **em loop** e mostrar **uma grade com todas de uma vez** (`xdg-open` na hora, dizer o caminho). Só depois do OK dela vai para clipe, voz final, legenda e montagem. Peça só de material: o script monta em duas fases (`_lote-es/montar-material-es.py ... a` = voz + cenas + grade; `... b` = legenda + final, só depois do OK).
 
