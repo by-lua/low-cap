@@ -17,6 +17,22 @@ Conferir `kie-cli.mjs list --q eleven`, `price`, `doc <modelo>` antes de usar (c
 3. Aprovou → ElevenLabs padrão; reprovou → Kiki segue e registra o motivo aqui.
 
 ## Voz clonada e troca de voz do clipe (o que o Kiki fazia)
-- **Clone de voz da expert e conversão do áudio do clipe** dependem da **conta/API própria do ElevenLabs** que a pessoa vai comprar. Quando ela entregar a chave: gravar em `<COFRE-DE-CREDENCIAIS>` como `ELEVENLABS_API_KEY` (nunca o valor aqui nem em skill), registrar o ID de cada voz em `ATIVOS.md` § 7 da oferta (elenco) e criar o script de conversão (ElevenLabs *Voice Changer*/clone) nesta pasta.
+- **Clone de voz da expert e conversão do áudio do clipe** dependem da **conta/API própria do ElevenLabs** que a pessoa vai comprar. Chave entregue em 04/12/2026 (já gravada). Próximo: gravar em `<COFRE-DE-CREDENCIAIS>` como `ELEVENLABS_API_KEY` (nunca o valor aqui nem em skill), registrar o ID de cada voz em `ATIVOS.md` § 7 da oferta (elenco) e criar o script de conversão (ElevenLabs *Voice Changer*/clone) nesta pasta.
 - Regras do fluxo antigo que continuam valendo: converter o clipe **inteiro**, devolver o áudio ao vídeo sem esticar nem cortar, só depois recortar; conferir a transcrição e a boca; guardar o clipe original; idioma, sotaque e gênero sempre explícitos (nunca automático).
 - Dado de conta, e-mail e chave só em `_memoria/` local e no `<COFRE-DE-CREDENCIAIS>`.
+
+## Duas formas de usar o ElevenLabs direto (chave própria entregue em 04/12/2026) — qual é a melhor
+Instalados em 04/12/2026: CLI `elevenlabs` (global, `npm i -g @elevenlabs/cli`), chave em `ELEVENLABS_API_KEY` no `<COFRE-DE-CREDENCIAIS>` (`set -a; source <COFRE-DE-CREDENCIAIS>; set +a`), plugin `elevenlabs@elevenlabs` do Claude Code (skills + servidor MCP; o login do MCP é no navegador pela pessoa: `claude mcp login plugin:elevenlabs:elevenlabs`, depois `/reload-plugins`).
+
+| | API / CLI (padrão da casa) | MCP (plugin) |
+|---|---|---|
+| Para quê | **narração de criativo e de entregável, em lote**; clone e troca de voz de clipe; reproduzível | testar voz ou frase solta, explorar a biblioteca de vozes, **dentro da conversa** |
+| Como | script em `_skills/` lê o texto, chama a API ou `elevenlabs text-to-speech ...` (conferir `--help`) e salva o `.mp3` na pasta do projeto | ferramentas `mcp__plugin_elevenlabs_*` na sessão (só depois do login e do reload) |
+| Plano de custo e tempo | sai ANTES de gerar (caracteres × tarifa, saldo antes/depois), como no KIE | menos claro; confira o saldo antes |
+| Roda em script/lote | sim | não |
+| Precisa de login no navegador | não (chave) | sim |
+
+**Qual é melhor: API/CLI para produzir; MCP só como atalho de teste.** Um áudio que entra em criativo ou no entregável sai sempre de script na pasta do projeto, para poder repetir e auditar. O MCP não substitui o script.
+
+**Escolha entre ElevenLabs direto × ElevenLabs dentro do KIE:** o teste de 2 frases (acima) pode sair pelo KIE (sem tocar na cota própria) ou direto; **clone e troca de voz exigem o ElevenLabs direto** (o KIE só tem texto para voz). Conferir saldo de caracteres da conta (`GET /v1/user/subscription`) antes de lote.
+
