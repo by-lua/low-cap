@@ -35,7 +35,9 @@ Todo prompt de cena com o material aberto leva o bloco de encadernação por ext
 - Dizer onde a espiral está e como são as outras bordas, sempre como afirmação. Nunca «sem argolas no topo».
 - Conferir no resultado (ampliar as bordas de cima e de baixo): argola fora do lugar descrito = regerar antes de animar.
 
-## 5. MOLDE APROVADO (04/12/2026): imagem de expert segurando o material aberto, GPT Image 2 em 1K
+## 5. MOLDE APROVADO (04/12/2026): imagem de expert segurando o material aberto, GPT Image 2 em 1K **pela API do KIE**
+**ISTO É PARA O KIE (API/CLI `kie-gerar.py`), NÃO PARA O CHAT DO GPT (Playwright).** O chat do ChatGPT é a reserva (`gpt-imagem-playwright`), usa outro modelo, não tem campo de resolução nem custo em créditos; o molde de prompt vale lá também, mas a qualidade e o tamanho são os do chat e o teste de 04/12/2026 não foi feito nele.
+
 **Modelo e comando:** `kie-gerar.py <prompt.txt> "<rosto>,<pagina-esquerda>,<pagina-direita>" <saida.png> 9:16 1K 8 criativo` → GPT Image 2 (`gpt-image-2-image-to-image`), 1K, 6 créditos (US$ 0,03), ~3,5 min. Teste que fixou o padrão (CTV 21 ES, mesmo prompt, 3 referências): GPT Image 2 1K = texto das 2 páginas legível, calendário certo, espiral única no centro, uma só mão; o 2.5 Flare 1K, o 2.6 Flare `high` (~18 cr), o 2.6 Economy, o Seedream 5.5 e o Nano Banana (edit e 2.1) ficaram iguais ou piores (texto deformado, rosto diferente ou páginas misturadas). Comparativo completo e custos: `GERADOR-KIE.md` (rodadas 1 e 2).
 
 **Qual receita usar (decisão):**
