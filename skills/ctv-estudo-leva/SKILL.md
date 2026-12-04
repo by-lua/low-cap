@@ -41,3 +41,6 @@ Depois: produzir (`ctv-imagem` / `ctv-video`) → revisar (`ctv-revisor`).
 
 ## Campos extras da ficha quando a leva modela um anunciante (12/11/2026)
 Além da linha padrão, cada peça informa: **original modelado (id)** · **quem fala (homem/mulher/só mãos) e o que segura** · **cena de abertura** (nova ou do original) · **takes internos** (banco de referência, gravação de tela, Flow) · **páginas reais usadas** · **o que cortar do original** · **formato: vídeo 9:16 / imagem 4:5** · **duração-alvo** (história ≈ 60 s) · **prova social liberada** (número e frase). Listar também os proibidos de cena e a forma física do material (`ATIVOS.md` seção 5).
+
+## Antes de gerar a leva no KIE (regra de 04/12/2026)
+**PLANO + imagens juntas + storyboard (regra de 04/12/2026): antes de gerar QUALQUER imagem ou vídeo no KIE, passar o plano (o que gera, o que não gera, créditos × US$, saldo, tempo); imagens ANTES do vídeo, mostradas juntas numa folha de contato aberta na tela dela (com o caminho) para aprovar; criativo em vídeo = storyboard por criativo, cena a cena, imagem em cima e embaixo «VAI GERAR» / «JÁ EXISTE, NÃO REGENERA» / «MOTION». Regra: `criativo/references/PLANO-E-PRANCHA-KIE.md`.** A ficha da leva aprovada NÃO libera a geração: depois dela vem o plano de custo, as imagens juntas e o storyboard de cada criativo.
