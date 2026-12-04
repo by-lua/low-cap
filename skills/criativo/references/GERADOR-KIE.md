@@ -17,7 +17,7 @@
 
 ## Processo obrigatório antes de gerar (regra de 03/12/2026)
 1. **Referência visual aprovada primeiro, quando for o caso.** Antes de um lote, gerar **1 peça de teste** com a referência visual e mostrar à pessoa; só gerar o lote depois do «aprovado». Modelo novo ou peça nova sempre precisa desse teste.
-2. **Dizer o custo e o tempo ANTES de começar**, e esperar o sinal: nº de peças × créditos por peça = créditos e US$, saldo atual (`balance`), tempo estimado (imagem ≈ 4 min por peça em fila; vídeo: medir no 1º clipe), modelo e resolução. Depois do lote, registrar o gasto real.
+2. **Dizer o custo e o tempo ANTES de começar — SEMPRE, em todo lote de entregável E de criativo (regra de 04/12/2026), mesmo que o gerador do dia seja o GPT Playwright/Flow (aí mostrar o preço que seria no KIE ao lado, para ela comparar)**, e esperar o sinal: nº de peças × créditos por peça = créditos e US$, saldo atual (`balance`), tempo estimado (imagem ≈ 4 min por peça em fila; vídeo: medir no 1º clipe), modelo e resolução. Depois do lote, registrar o gasto real.
 3. **Vídeo: storyboard em imagem ANTES de gerar o vídeo.** Gerar com GPT Image 2.5 (1K) **uma imagem por take** da cena (ex.: a mulher da cena), **take 1 = abertura com o tema/gancho, take 2 = a sequência**, e montar **as imagens lado a lado numa prancha só** (um take ao lado do outro, com o número do take e a fala embaixo), para a pessoa ver o criativo inteiro de uma vez. Só vídeo depois da prancha aprovada. Cada imagem aprovada vira o `first_frame_url` do seu take.
 
 ## Tamanho para impressão A4 (medido em 03/12/2026, proporção 3:4)

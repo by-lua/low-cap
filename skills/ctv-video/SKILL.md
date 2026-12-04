@@ -4,7 +4,7 @@ description: Produz criativo de vídeo do sistema LOW-TICKET a partir da ficha d
 ---
 
 # ctv-video — vídeo
-> **Gerador alternativo (regra de 03/12/2026): KIE por CLI, primeiro; depois o mais barato (GPT Playwright / Flow).** Criativo-imagem = GPT Image 2.5 sempre 1K; criativo-vídeo/cena = Grok Imagine Video 1.5 image-to-video sempre 720p, take de no máximo 8 s. Modelos, ids, preços e como chamar: `_skills/criativo/references/GERADOR-KIE.md` (manter atualizado). **Vídeo só depois do storyboard em imagem (um take ao lado do outro, prancha única) aprovado; take de cena até 8 s.**
+> **Gerador alternativo (regra de 03/12/2026): KIE por CLI, primeiro; depois o mais barato (GPT Playwright / Flow).** Criativo-imagem = GPT Image 2.5 sempre 1K; criativo-vídeo/cena = Grok Imagine Video 1.5 image-to-video sempre 720p, take de no máximo 8 s. Modelos, ids, preços e como chamar: `_skills/criativo/references/GERADOR-KIE.md` (manter atualizado). **Vídeo só depois do storyboard em imagem (um take ao lado do outro, prancha única) aprovado; take de cena até 8 s. SEMPRE dizer custo no KIE (clipes × créditos = US$, saldo) e tempo antes de gerar.**
 
 > **Regra (09/11/2026) — adaptar = refazer cena a cena com o NOSSO material:** cada cena/take do original vira referência de composição e é refeita com o nosso produto oficial do mercado (ATIVOS.md) e texto no idioma do mercado; vídeo = imagem do take no GPT → clipe no Flow com o mesmo movimento; fala, legenda e anuncio.md adaptados; pessoa = elenco do produto+idioma de destino (`ATIVOS.md` § 7) — se ainda não existir, criar e registrar; nunca puxar pessoa/expert/voz de outro produto. Nunca reaproveitar cena com produto/texto de outro idioma ou oferta. Texto completo: skill `criativo` § 3.
 

@@ -4,7 +4,7 @@ description: Porta de entrada e orquestradora de criativo de anúncio (Meta/TikT
 ---
 
 # criativo — orquestradora (índice)
-> **Gerador alternativo (regra de 03/12/2026): KIE por CLI, primeiro; depois o mais barato (GPT Playwright / Flow).** Criativo-imagem = GPT Image 2.5 sempre 1K; criativo-vídeo/cena = Grok Imagine Video 1.5 image-to-video sempre 720p, take de no máximo 8 s. Modelos, ids, preços e como chamar: `_skills/criativo/references/GERADOR-KIE.md` (manter atualizado). **Antes de lote: 1 peça de teste aprovada e custo/tempo ditos à pessoa. Vídeo só depois da prancha de storyboard (imagem de cada take lado a lado) aprovada.**
+> **Gerador alternativo (regra de 03/12/2026): KIE por CLI, primeiro; depois o mais barato (GPT Playwright / Flow).** Criativo-imagem = GPT Image 2.5 sempre 1K; criativo-vídeo/cena = Grok Imagine Video 1.5 image-to-video sempre 720p, take de no máximo 8 s. Modelos, ids, preços e como chamar: `_skills/criativo/references/GERADOR-KIE.md` (manter atualizado). **Antes de lote: 1 peça de teste aprovada e, SEMPRE ao começar a gerar criativo, custo no KIE (peças × créditos = US$, saldo), tempo e modelo ditos à pessoa (esperar o sinal). Vídeo só depois da prancha de storyboard (imagem de cada take lado a lado) aprovada.**
 
 Só a ordem e quem chamar. Regra de execução mora na filha. Raiz: `.../LOW-TICKET` (fonte: `_skills/criativo/`).
 Abrir antes: `python3 "<RAIZ>/_skills/low-ticket/scripts/abrir.py" "<oferta>" criativo` → RECIBO à pessoa.
