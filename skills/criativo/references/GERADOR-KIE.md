@@ -81,3 +81,10 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 
 ## Voz (ElevenLabs no KIE, 04/12/2026)
 TTS ElevenLabs está no KIE (v4 11,2 cr/1000 car.; v4-turbo 5,6; multilingual v2 12; turbo 2.5 6; dialogue v3 14). Em teste no lugar do KikiVoice: `ctv-edicao/references/VOZ-ELEVENLABS.md`.
+
+
+## Lição CTV 21 ES (04/12/2026): imagem com pessoa segurando caderno aberto
+- `criativo` 1K deixou as páginas ilegíveis; **2K (`kie-gerar.py ... 2K 12 entregavel`, 10 créditos) deixou calendário e agenda legíveis.** Imagem que mostra página/texto legível = 2K.
+- 4 referências (composição, rosto, 2 páginas) funcionaram em 2K quando o prompt trouxe o **mapa de mãos mão por mão**; sem ele o modelo inventou a mão de baixo. Regra e molde: `MAOS-E-REFERENCIA-EM-OUTRO-IDIOMA.md`.
+- Quadro-mãe com páginas em outro idioma anexado como composição faz layout e dias vazarem (calendário de 6 semanas, dias «33»/«39»): ver § 2 do mesmo arquivo.
+- **Teste aprovado (04/12/2026): imagem com pessoa e caderno aberto = prompt que descreve a cena, a espiral e o mapa de mãos, 2K (`entregavel`), anexando só rosto + páginas.** Espiral sempre descrita (meio em dupla, direita em página única).

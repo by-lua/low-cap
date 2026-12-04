@@ -41,6 +41,7 @@ Fecho: tudo da leva pronto → `ctv-revisor`.
 
 
 ## Mãos, caneta e marcas à mão — erro real e regra (12/11/2026)
+**Selfie e espiral (04/12/2026): mapa de mãos mão por mão e posição da espiral escritos no prompt, e referência com texto em outro idioma descrita em vez de anexada: `criativo/references/MAOS-E-REFERENCIA-EM-OUTRO-IDIOMA.md`.**
 **Erro:** prompt com «a man's hands … one hand holds a pen … a tick already drawn» saiu com duas mãos esquerdas (ambas com relógio, "hands" no plural) e o tick azul com cara de IA. **Causa no prompt:** (1) "hands" no plural convida o gerador a pôr as duas mãos em quadro; (2) não dizia qual mão; (3) "wristwatch" valeu para os dois pulsos; (4) "tick" sem cor/instrumento caiu no azul digital padrão.
 **Regra em todo prompt de take com mão:** «exactly ONE hand is visible holding the pen or pointing (the right hand entering from the lower right), the other hand is NOT in the frame; anatomically correct, five fingers, natural pen grip, no extra or duplicated hands»; relógio/anel só nessa mão (se aparecer a outra, só uma delas leva); marca à mão = «thin black ballpoint pen, small, slightly imperfect, handwritten, never a blue digital-looking tick». Conferir sempre a folha de contato antes de mostrar: duas mãos esquerdas, dedos a mais, relógio duplicado, tick azul = regerar.
 
