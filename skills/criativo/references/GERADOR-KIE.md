@@ -71,3 +71,10 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 - **Voseo/erro pode voltar mesmo com «tú» no prompt** (`tenés` no título de uma página): conferir cada página e refazer só a que falhou, **sem** acrescentar «nunca use X» ao prompt.
 - **Capa/arte com fundo recortável:** pedir fundo magenta chapado e recortar com `_skills/low-entregavel/scripts/recortar-magenta.py`; para qualquer 1:1 a 2K saem 2048×2048.
 - **Armadilha de shell:** `for p in $lista` não separa palavras em zsh; use array ou `${=lista}` (um lote inteiro rodou como 1 item).
+
+## Take de entregável derivado de outra oferta (ES a partir do AR, 04/12/2026)
+- **Receita da imagem inicial:** `kie-gerar.py prompt.txt "<take-da-oferta-mae.png>,<pagina-nossa.png>[,<outra.png>]" saida.png 9:16 2K 12` (várias referências separadas por vírgula, 10 créditos). O prompt abre com «mantém a 1ª imagem exatamente: mesma mesa, objetos, mãos, luz, enquadramento» e diz **só o que muda**: «a página impressa é exatamente a 2ª imagem anexada (mês X, em espanhol)» / «a capa diz exatamente '...' e a fita '...'». Funcionou em 9 de 9 takes de material (calendário, agenda, capa, duas pranchetas), com a página real do entregável legível.
+- **Quais takes reaproveitar:** os de **material** (sem pessoa) da oferta-mãe; take com pessoa só se a expert da nova oferta já existe. Sem referência a país/hemisfério na capa («Rueda del Sur»).
+- **Duração:** entregável 4 a 6 s (padrão 5 s), ver `PLANO-E-PRANCHA-KIE.md` § 4; para saber o uso real dos takes da oferta-mãe: `scripts/medir-uso-takes.py <pasta-criativos>`.
+- **Loop de página (hero/mid-pitch)** sai da montagem desses takes (ffmpeg, 0 crédito), nunca de geração própria.
+- **Mostrar à pessoa:** folha de contato e storyboard com `xdg-open` (ela não vê o que só aparece na minha ferramenta) + caminho do arquivo.
