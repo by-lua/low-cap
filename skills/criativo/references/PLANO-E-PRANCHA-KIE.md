@@ -1,6 +1,19 @@
 # PLANO, PRANCHA DE IMAGENS E STORYBOARD ANTES DE GERAR NO KIE (regra de 04/12/2026)
 Vale para **toda** geração no KIE (imagem OU vídeo), de entregável ou de criativo, lote grande ou 1 peça. Quem delega cola esta regra no prompt do ajudante. Sem os 3 passos abaixo, não gera.
 
+## 0. MODELO CERTO POR PEÇA — conferir ANTES de escrever o plano (erro real 04/12/2026)
+Causa do erro: o plano do CTV 4 ES pôs a imagem da expert em GPT Image 2 / 2K (modelo do **entregável**, 10 cr) quando imagem de criativo é GPT Image 2.5 Flare / 1K (6 cr); o `kie-gerar.py` antigo usava o modelo do entregável para tudo. Agora o script escolhe pelo `tipo` e recusa resolução errada.
+| Peça | Modelo | Resolução | Créditos (tabela) | Script |
+|---|---|---|---|---|
+| Imagem de criativo: estático, cena, **imagem inicial de take de vídeo**, expert | GPT Image 2.5 Flare (`gpt-image-2-5-flare-image-to-image`) | **1K** | 6 | `kie-gerar.py ... criativo` |
+| Página de entregável, mapa, folha de imprimir | GPT Image 2 (`gpt-image-2-image-to-image`) | **2K** (4K só página densa) | 10 (16) | `kie-gerar.py ... entregavel` |
+| Clipe mudo (mão, produto, b-roll, loop) | Grok Imagine Video 1.5 | **720p** | tabela 4,5/s; real medido ~5,5/s | `kie-video.py ... sem` |
+| Clipe **falado** (a expert fala; o Grok gera a voz) | Grok Imagine Video 1.5, **áudio ligado** | 720p | idem; conferir no 1º clipe | `kie-video.py ... com` |
+| Narração em off / voz clonada | ElevenLabs (`ctv-edicao/references/VOZ-ELEVENLABS.md`) | — | por caractere | — |
+| Fundo de tela, peça simples sem texto crítico | Flux 3 Klein | 2K | ~0,25 | teste com 1 antes |
+**Regra de conferência (obrigatória, no plano):** cada linha do plano escreve **modelo + resolução + créditos por unidade**, tirados desta tabela e do `kie-cli.mjs price <modelo>`; conferir também a tabela de `GERADOR-KIE.md`. Linha sem modelo, ou com modelo/resolução fora desta tabela, **o plano está errado: corrigir antes de mostrar à pessoa**. Em dúvida entre 2 modelos, o mais barato que a tabela permite para aquele tipo, e testar com 1 peça. Modelo novo no KIE (ex.: GPT Image 2.6) **não substitui** o da tabela sem a pessoa aprovar um teste.
+Preço de vídeo: a tabela do KIE (card do modelo) diz 4,5 cr/s no Grok 720p; o medido nos 8 clipes de 04/12 foi ~5,5 cr/s. No plano, mostrar o valor da tabela e o medido (faixa), e **conferir o saldo antes e depois do 1º clipe** para fixar o valor real. **Medido em 04/12/2026 (CTV 4 ES):** imagem Flare 1K = 6 cr (45 s); clipe Grok 8 s, 720p, **áudio ligado** = **36 cr = 4,5/s, igual à tabela** (49 s). Os ~5,5/s medidos antes foram em clipes com `enable_audio:false`: possível sobretaxa do clipe mudo, **a confirmar no próximo clipe mudo** (saldo antes/depois).
+
 ## 1. PLANO primeiro (mensagem à pessoa, espera o sinal)
 Antes de qualquer chamada ao KIE, escrever o plano com:
 - **O que vai gerar**: lista peça a peça (nome, imagem ou vídeo, modelo, resolução, proporção, de qual referência parte).
@@ -12,7 +25,7 @@ Só depois do sinal da pessoa chama o KIE. Depois do lote, registra o gasto real
 
 ## 2. IMAGENS PRIMEIRO, TODAS JUNTAS, ANTES DE QUALQUER VÍDEO
 - Gerar **todas as imagens** do lote (páginas, capas, quadros iniciais dos vídeos) **antes** de gerar vídeo.
-- **Apresentar todas juntas** numa folha de contato (lado a lado, numeradas, rótulo = nome da peça), **abrir na tela da pessoa** (`xdg-open` ou navegador do Overclock) **e dizer o caminho do arquivo**: o que a pessoa não vê na tela dela não foi mostrado. Antes disso, eu mesma olho cada imagem em tamanho real (texto, acento, voseo, mão, cena, capa errada) e digo o que achei.
+- **Apresentar todas juntas** numa folha de contato (lado a lado, numeradas, rótulo = nome da peça), **abrir na tela da pessoa NA HORA, sem perguntar se pode** (regra de 04/12/2026: «sempre pergunta se pode abrir, abre direto»; o `storyboard-kie.py` já abre sozinho; folha de imagens e qualquer prancha: `xdg-open <arquivo>` assim que sair) **e dizer o caminho do arquivo**: o que a pessoa não vê na tela dela não foi mostrado. Antes disso, eu mesma olho cada imagem em tamanho real (texto, acento, voseo, mão, cena, capa errada) e digo o que achei.
 - Só gera vídeo **depois do «aprovado»** da pessoa sobre a folha. Imagem com erro: refaz só ela e mostra de novo.
 
 ## 3. CRIATIVO EM VÍDEO = STORYBOARD POR CRIATIVO (sempre)

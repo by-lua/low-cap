@@ -36,3 +36,10 @@ Instalados em 04/12/2026: CLI `elevenlabs` (global, `npm i -g @elevenlabs/cli`),
 
 **Escolha entre ElevenLabs direto × ElevenLabs dentro do KIE:** o teste de 2 frases (acima) pode sair pelo KIE (sem tocar na cota própria) ou direto; **clone e troca de voz exigem o ElevenLabs direto** (o KIE só tem texto para voz). Conferir saldo de caracteres da conta (`GET /v1/user/subscription`) antes de lote.
 
+## Caso à parte: clipe falado gerado no KIE (regra de 04/12/2026)
+**O fluxo de voz não muda** (`VOZ-CLONAGEM.md`: o clipe falado é gerado, passa pela troca para a voz clonada da personagem, e só depois entra na montagem). Só muda a ferramenta, e só neste caso:
+- **Gerador do clipe:** KIE (Grok Imagine, com a fala em espanhol no prompt e o áudio ligado) no lugar do Flow.
+- **Troca de voz:** ElevenLabs Voice Changer (modelo `eleven_multilingual_sts_v2`) no lugar do KikiVoice, com a voz clonada da expert (clone instantâneo). Extrair o áudio do clipe, trocar, devolver ao vídeo **sem esticar nem cortar**, só depois recortar.
+- Clipe **sem boca** (mão, produto, tela, b-roll) continua mudo, com narração em off.
+- **Ainda sem teste:** custo da troca por minuto (a API não informa) e sotaque que o clipe herda da fala original. Testar 1 clipe de 5 s e registrar aqui antes de usar em lote. Reserva se não servir: `kling/ai-avatar` ou `volcengine/video-to-video-lip-sync` (preço não lido).
+

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prancha de storyboard de UM criativo de vídeo (regra de 04/12/2026, references/PLANO-E-PRANCHA-KIE.md).
-Uso: storyboard-kie.py <spec.json> <saida.jpg>
+Uso: storyboard-kie.py <spec.json> <saida.jpg> [--nao-abrir]   (abre a prancha sozinho na tela da pessoa; nao pergunta antes)
 spec.json = {"titulo": "...", "cenas": [{"img": "caminho.png|jpg|mp4", "tipo": "novo|existente|motion|tela",
   "dur": 8, "fala": "texto/legenda da cena", "nota": "movimento em 1 linha ou arquivo do take existente", "dur": 8 (segundos do clipe; credito = dur x taxa)}]}
 - Cada cena = 1 coluna, na ordem de montagem: IMAGEM da cena em cima; embaixo a faixa colorida com o que acontece:
@@ -48,3 +48,7 @@ for k, c in enumerate(cenas):
 n = [c for c in cenas if c["tipo"] == "novo"]; cr = sum(c.get("creditos", 0) for c in n)
 tot = "TOTAL: %d cena(s) nova(s) = %g creditos (US$ %.2f) | %g s de video | %d ja existente(s) | %d motion | %d tela" % (len(n), cr, cr * 0.005, sum(c.get("dur", 0) for c in n), sum(c["tipo"] == "existente" for c in cenas), sum(c["tipo"] == "motion" for c in cenas), sum(c["tipo"] == "tela" for c in cenas))
 d.text((M, 60 + H + FT + 14), tot, fill="black", font=f1); folha.save(out, quality=90); print(out)
+# Abre SEMPRE na tela da pessoa, sem perguntar (regra 04/12/2026). Nao abrir so com --nao-abrir.
+if "--nao-abrir" not in sys.argv:
+    try: subprocess.Popen(["xdg-open", out], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception as e: print("xdg-open falhou:", e)
