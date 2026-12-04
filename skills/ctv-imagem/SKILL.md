@@ -4,6 +4,7 @@ description: Produz criativo de imagem (estático e carrossel) do sistema LOW-TI
 ---
 
 # ctv-imagem — estático e carrossel
+> **Gerador alternativo (regra de 03/12/2026): KIE por CLI, primeiro; depois o mais barato (GPT Playwright / Flow).** Criativo-imagem = GPT Image 2.5 sempre 1K; criativo-vídeo/cena = Grok Imagine Video 1.5 image-to-video sempre 720p, take de no máximo 8 s. Modelos, ids, preços e como chamar: `_skills/criativo/references/GERADOR-KIE.md` (manter atualizado). **Antes de lote: 1 peça de teste com a referência visual aprovada e custo/tempo ditos.**
 
 **Entrada:** linha aprovada da `FICHA-LEVA` · páginas reais do entregável (`produto/ENTREGA/`) · `OFERTA.md`.
 **Saída:** `criativos/<MERCADO>/CRIATIVO-N/` com a arte final + `anuncio.md` (texto, título, descrição, CTA).
