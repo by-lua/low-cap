@@ -17,6 +17,7 @@ description: Revisor de copy e de peça de criativo do sistema LOW-TICKET, rodad
 6. **Tudo bate:** texto da imagem, fala, título e texto principal = mesmo público e ângulo.
 7. **Promessa:** nada fora do que a `OFERTA.md` diz que vendemos; sem "PDF", bônus, volume ou prova inventada.
 8. **Peça (se já produzida):** páginas reais, nada repetido, 4:5 / 9:16, margem, acento certo, card CTA no fim
+9. **Entregável parado:** em vídeo, capa/página do entregável como slide parado >~2 s (inclusive no fecho) ou personagem em mais de 2 cenas ou fora do começo = reprova (exceto criativo puramente motion/ilustração). Regra: `criativo/SKILL.md` § «ENTREGÁVEL SEMPRE EM MOVIMENTO».
    do vídeo, preço só do plano mais barato e nunca em carrossel.
 
 ## Saída

@@ -1,6 +1,6 @@
 ---
 name: ctv-imagem
-description: Produz criativo de imagem (estático e carrossel) do sistema LOW-TICKET a partir da ficha da leva aprovada — gera no GPT com as regras de cara orgânica, páginas reais, texto dentro da foto e 4:5. Use para gerar estático, carrossel, ugly iPhone, frase direta, antes e depois, caixinha em imagem.
+description: Produz criativo de imagem (estático e carrossel) do sistema LOW-TICKET a partir da ficha da leva aprovada — gera no KIE (GPT Image 2.5, 1K; reserva GPT Playwright) com as regras de cara orgânica, páginas reais, texto dentro da foto e 4:5. Use para gerar estático, carrossel, ugly iPhone, frase direta, antes e depois, caixinha em imagem.
 ---
 
 # ctv-imagem — estático e carrossel

@@ -13,7 +13,7 @@
 | **Criativo — imagem** (anúncio, cena, tela) | GPT Image 2.5 (`gpt-image-2-5-flare-image-to-image` com referência; `-text-to-image` sem). `sunburst` é a variante irmã, mesmo preço; Flare é o padrão | **sempre 1K** | referência em `input_urls` (até 16) |
 | **Entregável** (página A4, mapa mental, folha de imprimir) | GPT Image 2 (`gpt-image-2-image-to-image`) | **sempre 2K; 4K só em página densa de texto; nunca 1K** | opção **em teste**; padrão segue GPT Playwright até a pessoa aprovar. Ver § Tamanho para impressão A4 |
 | **Criativo — vídeo / cena** | Grok Imagine Video 1.5 Image-to-Video (`grok-imagine-video-1-5-preview`) | **sempre 720p** (a API usa 480p se não mandar) | **take de cena = no máximo 8 s** (`"duration":8`; aceita 1–15, padrão 8). Imagem inicial em `first_frame_url`; também `image_urls` citadas no prompt como `@image1`. **Só depois do storyboard aprovado** (ver abaixo) |
-| **Coisa mais fácil** (fundo de tela, peça simples sem texto crítico) | Flux 3 Klein (`flux-3/klein-edit-image` com referência, até 10 em `image_urls`; `flux-3/klein-text-to-image` sem). 1K US$ 0,008 · 2K US$ 0,0125 · 4K US$ 0,0325 | 2K para wallpaper 9:16 | **teste com 1 peça antes de qualquer lote.** Aceita `width`+`height` em pixel (256–4096) além de `aspect_ratio`; mandar `"enhance_prompt":false` para ele não reescrever o prompt. **Em 03/12/2026 a chave atual deu 401 «not authorized to use this model»** e o `--max-credits` também falha (preço não verificado no catálogo): conferir/liberar o modelo no painel do KIE antes de usar |
+| **Coisa mais fácil** (fundo de tela, peça simples sem texto crítico) | Flux 3 Klein (`flux-3/klein-edit-image` com referência, até 10 em `image_urls`; `flux-3/klein-text-to-image` sem). 1K US$ 0,008 · 2K US$ 0,0125 · 4K US$ 0,0325 | 2K para wallpaper 9:16 | **teste com 1 peça antes de qualquer lote.** Aceita `width`+`height` em pixel (256–4096) além de `aspect_ratio`; mandar `"enhance_prompt":false` para ele não reescrever o prompt. **Testado em 04/12/2026 com o fundo de tela #3 (roda dos sabbats, ref. AR 1080×1920): 2,5 créditos, saiu 1536×2736. Layout, cores e ornamentos fiéis à referência, mas o TEXTO saiu errado** («Rueda del Sue», «Maboa», «Imhalc», «Beltare», «(22 di)»). **Usar só em peça SEM texto legível** (fundo liso, ornamento, cena); peça com texto/acento/data vai no GPT Image. Na 1ª tentativa deu 401 «not authorized» e na 2ª funcionou: se der 401, tentar de novo. O `--max-credits` falha neste modelo (sem preço verificado no catálogo): rodar sem a flag, com o custo dito antes |
 
 ## Processo obrigatório antes de gerar (regra de 03/12/2026)
 1. **Referência visual aprovada primeiro, quando for o caso.** Antes de um lote, gerar **1 peça de teste** com a referência visual e mostrar à pessoa; só gerar o lote depois do «aprovado». Modelo novo ou peça nova sempre precisa desse teste.
@@ -45,3 +45,18 @@
 
 ## Teste do entregável (03/12/2026) — resultado parcial
 Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a referência de janeiro, `gpt-image-2` image-to-image, 3:4, 2K: **aceitou a referência**, saiu em 1776×2368, ~4 min, 10 créditos. Texto e layout bons; **deslize de acento** ("Énergías" no título do painel, deveria ser "Energías") — o mesmo tipo de erro do GPT no chat, então a revisão ortográfica continua obrigatória. Falta testar 2.5 em 1K, vários meses em sequência e o A4 (sem proporção A4 no CLI).
+
+## Catálogo comparado (preço do catálogo em 03–04/12/2026; conferir com `price` antes de usar)
+| Modelo | Tamanho | Por imagem | Quando |
+|---|---|---|---|
+| GPT Image 2 / 2.5 | 1K · 2K · 4K | US$ 0,03 · 0,05 · 0,08 | padrão: texto, acento, referência |
+| GPT Image 1.5 | medium · high | US$ 0,02 · 0,11 | **não usar**: só 1:1, 2:3, 3:2 (sem 4:5, 3:4, 9:16) e sem campo de resolução |
+| Flux 3 Klein | 1K · 2K · 4K | US$ 0,008 · 0,0125 · 0,0325 | só peça sem texto legível |
+| Nano Banana 2 | 1K · 2K · 4K | US$ 0,04 · 0,06 · 0,09 | não testado |
+| Nano Banana edit (image-to-image) | — | US$ 0,02 | não testado |
+| Flux 2 Flex (image-to-image) | 1K · 2K | US$ 0,07 · 0,12 | mais caro que o GPT Image 2: não vale |
+| Qwen z-image (text-to-image) | — | US$ 0,004 | só texto, sem referência; não testado |
+- **Várias referências:** GPT Image aceita até 16 em `input_urls` (Flux 3 Klein até 10 em `image_urls`). No prompt, dizer o papel de cada uma («a 1ª imagem é o layout, a 2ª é o personagem»). Só testado com 1 referência.
+- **Tempo medido:** GPT Image 2, uma página 2K ≈ 4 min por chamada; Flux 3 Klein ≈ menos de 1 min. Medir o vídeo no 1º clipe.
+- **Não testado (conferir antes de depender):** Grok Imagine Video 1.5 com **fala/lip-sync**. A abertura de expert que FALA o gancho continua pelo Flow até o Grok provar que faz fala sincronizada.
+- **Pastas:** ofertas da <ORGANIZAÇÃO> moram em `OFERTAS-<ORGANIZAÇÃO>-NÃO-APAGUE/<slug>/` desde 04/12/2026; scripts antigos que citam `OFERTAS/<slug>` precisam do caminho novo.

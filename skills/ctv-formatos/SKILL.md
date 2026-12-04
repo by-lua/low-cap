@@ -7,6 +7,7 @@ description: Catálogo de formatos de criativo do sistema LOW-TICKET — o "atal
 
 Todo formato tem **gancho → desenvolvimento (mecanismo) → CTA**. No vídeo são falados; na imagem viram 3 andares
 (headline = gancho · texto de baixo = mecanismo · CTA). Copy: `ctv-copy`. Edição: blocos da `ctv-edicao`.
+> **Todo formato (regra de 04/12/2026):** entregável sempre em movimento, nunca slide parado; formato com personagem = no máximo 2 cenas dele no começo, o resto takes do material (exceto puramente motion/ilustração). Regra: `criativo/SKILL.md` § 🔒 «ENTREGÁVEL SEMPRE EM MOVIMENTO».
 
 | # | Formato | Mídia | Gancho | Desenvolvimento | CTA | Em cena | Edição (blocos) |
 |---|---|---|---|---|---|---|---|

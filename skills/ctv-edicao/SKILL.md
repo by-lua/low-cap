@@ -11,6 +11,8 @@ fecho com card CTA e QA sempre entram; o que muda por formato é só o layout e 
 **Todo formato com edição puxa daqui. Nenhum formato reescreve regra de edição** — formato só escolhe quais
 blocos usa (tabela da `ctv-formatos`). Detalhe completo, com exemplos e porquês: `references/EDICAO-PADRAO.md`.
 
+**🔒 Entregável sempre em movimento (regra de 04/12/2026):** nenhum slide parado do material em vídeo (exceto criativo puramente motion/ilustração). Entregável = gravação de tela, clipe do material ou destaque que seleciona os pontos enquanto a fala os cita; capa/página parada >~2 s reprova, inclusive no fecho. Personagem: máx. 2 cenas no começo, o resto são takes do material. Detalhe: `criativo/SKILL.md` § regras 🔒 «ENTREGÁVEL SEMPRE EM MOVIMENTO».
+
 ## Blocos
 1. **Ordem de montagem (nunca pula):** roteiro completo → voz (**KikiVoice** clonando a voz do Flow, regra e catálogo em `references/VOZ-CLONAGEM.md`; Hub inutilizável, local só de noite, NaturalReader reprovado; conferir gênero da voz) e/ou
    clipe de personagem → alinhar a voz (tempo de cada frase) → escolher a cena de cada frase → montar no
