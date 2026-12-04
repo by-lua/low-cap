@@ -60,3 +60,4 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 - **Tempo medido:** GPT Image 2, uma página 2K ≈ 4 min por chamada; Flux 3 Klein ≈ menos de 1 min. Medir o vídeo no 1º clipe.
 - **Não testado (conferir antes de depender):** Grok Imagine Video 1.5 com **fala/lip-sync**. A abertura de expert que FALA o gancho continua pelo Flow até o Grok provar que faz fala sincronizada.
 - **Pastas:** ofertas da <ORGANIZAÇÃO> moram em `OFERTAS-<ORGANIZAÇÃO>-NÃO-APAGUE/<slug>/` desde 04/12/2026; scripts antigos que citam `OFERTAS/<slug>` precisam do caminho novo.
+- **Prompt de texto na imagem (regra de 04/12/2026):** idioma/variante dito de forma afirmativa no começo, cada texto exato entre aspas, só a forma certa (nunca «escreva X, não use Y»). Vale para qualquer gerador. Regra completa: `low-entregavel/SKILL.md`.
