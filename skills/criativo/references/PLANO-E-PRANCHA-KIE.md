@@ -1,6 +1,9 @@
 # PLANO, PRANCHA DE IMAGENS E STORYBOARD ANTES DE GERAR NO KIE (regra de 04/12/2026)
 Vale para **toda** geração no KIE (imagem OU vídeo), de entregável ou de criativo, lote grande ou 1 peça. Quem delega cola esta regra no prompt do ajudante. Sem os 3 passos abaixo, não gera.
 
+## REGRA (04/12/2026, vale para QUALQUER vídeo, inclusive só de material): imagens antes do vídeo
+Antes de produzir um vídeo, **sempre** mostrar à pessoa as imagens: as iniciais geradas e os frames das cenas/takes que vão entrar. Leva grande: gerar as imagens **em loop** e mostrar **uma grade com todas de uma vez** (`xdg-open` na hora, dizer o caminho). Só depois do OK dela vai para clipe, voz final, legenda e montagem. Peça só de material: o script monta em duas fases (`_lote-es/montar-material-es.py ... a` = voz + cenas + grade; `... b` = legenda + final, só depois do OK).
+
 ## 0. MODELO CERTO POR PEÇA — conferir ANTES de escrever o plano (erro real 04/12/2026)
 Causa do erro: o plano do CTV 4 ES pôs a imagem da expert em GPT Image 2 / 2K (modelo do **entregável**, 10 cr) quando imagem de criativo é GPT Image 2 / 1K (6 cr; desde 04/12/2026, antes era o 2.5 Flare); o `kie-gerar.py` antigo usava o modelo do entregável para tudo. Agora o script escolhe pelo `tipo` e recusa resolução errada.
 | Peça | Modelo | Resolução | Créditos (tabela) | Script |

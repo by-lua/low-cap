@@ -1,5 +1,8 @@
 # PROCESSO OFICIAL — VÍDEO COM EXPERT FALANDO NO SETUP KIE (CTV 4 ES, aprovado pela pessoa em 04/12/2026)
 Setup e padrão: `SETUP-GERACAO.md`. Regras de plano/prancha antes de gerar: `PLANO-E-PRANCHA-KIE.md` (§ 0 modelo certo). Exemplo real: oferta ES, `criativos/CTV-04-ugc-expert-es/`.
+
+## REGRA (04/12/2026, vale para QUALQUER vídeo, inclusive só de material): imagens antes do vídeo
+Antes de produzir um vídeo, **sempre** mostrar à pessoa as imagens: as iniciais geradas e os frames das cenas/takes que vão entrar. Leva grande: gerar as imagens **em loop** e mostrar **uma grade com todas de uma vez** (`xdg-open` na hora, dizer o caminho). Só depois do OK dela vai para clipe, voz final, legenda e montagem. Peça só de material: o script monta em duas fases (`_lote-es/montar-material-es.py ... a` = voz + cenas + grade; `... b` = legenda + final, só depois do OK).
 ## Passos
 1. **Plano + prancha à pessoa** (custo, tempo, saldo; prancha abre sozinha). Espelho de criativo de outra oferta: frase por frase traduzida/adaptada, afirmações conferidas no produto.
 2. **Imagem inicial** da expert segurando o produto: GPT Image 2 **1K** (`kie-gerar.py ... criativo`). Caso com a **mesma pessoa e a mesma cena** já aprovadas: referência = a imagem aprovada e o prompt só diz o que muda. Caso de **outra pessoa/outro idioma** (ex.: espelho AR/FR → ES): NÃO anexar a imagem-mãe; descrever a cena, a espiral e o mapa de mãos e anexar só rosto + páginas (`MAOS-E-REFERENCIA-EM-OUTRO-IDIOMA.md`). Conferir o texto da capa. ~6 cr, ~45 s.

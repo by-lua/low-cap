@@ -11,6 +11,9 @@ Só a ordem e quem chamar. Regra de execução mora na filha. Raiz: `.../LOW-TIC
 Abrir antes: `python3 "<RAIZ>/_skills/low-ticket/scripts/abrir.py" "<oferta>" criativo` → RECIBO à pessoa.
 Métodos (Mentor, Mentor, SpyX, Escalados): só os com **Ativo = sim** em `_memoria/METODOS-ATIVOS.md`.
 
+## REGRA (04/12/2026, vale para QUALQUER vídeo, inclusive só de material): imagens antes do vídeo
+Antes de produzir um vídeo, **sempre** mostrar à pessoa as imagens: as iniciais geradas e os frames das cenas/takes que vão entrar. Leva grande: gerar as imagens **em loop** e mostrar **uma grade com todas de uma vez** (`xdg-open` na hora, dizer o caminho). Só depois do OK dela vai para clipe, voz final, legenda e montagem. Peça só de material: o script monta em duas fases (`_lote-es/montar-material-es.py ... a` = voz + cenas + grade; `... b` = legenda + final, só depois do OK).
+
 ## 1. Entrada obrigatória (sem isso não começa)
 - `OFERTAS/<slug>/OFERTA.md` — o que vendemos, o que NÃO é, pra quem, dor, preço. Copy que promete fora disso = errada.
   **§ Ângulo final preenchido?** Os ganchos/ganchos de criativo partem dele (molde + headline + subheadline
