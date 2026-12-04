@@ -10,7 +10,7 @@
 ## Modelo por tipo de peça (regra de 03/12/2026)
 | Peça | Modelo (id) | Resolução | Observação |
 |---|---|---|---|
-| **Criativo — imagem** (anúncio, cena, tela) | GPT Image 2.5 (`gpt-image-2-5-flare-image-to-image` com referência; `-text-to-image` sem). `sunburst` é a variante irmã, mesmo preço; Flare é o padrão | **sempre 1K** | referência em `input_urls` (até 16) |
+| **Criativo — imagem** (anúncio, cena, tela) | **GPT Image 2** (`gpt-image-2-image-to-image` com referência; `gpt-image-2-text-to-image` sem). **Padrão fixado pela pessoa em 04/12/2026** depois do teste do CTV 21 ES (texto das páginas legível a 1K, 6 cr). O 2.5 Flare foi o padrão até 04/12 e ficou como reserva | **sempre 1K** | referência em `input_urls` (até 16) |
 | **Entregável** (página A4, mapa mental, folha de imprimir) | GPT Image 2 (`gpt-image-2-image-to-image`) | **sempre 2K; 4K só em página densa de texto; nunca 1K** | opção **em teste**; padrão segue GPT Playwright até a pessoa aprovar. Ver § Tamanho para impressão A4 |
 | **Criativo — vídeo / cena** | Grok Imagine Video 1.5 Image-to-Video (`grok-imagine-video-1-5-preview`) | **sempre 720p** (a API usa 480p se não mandar) | **duração = tempo que a cena fica na tela (regra de 04/12/2026)**: o KIE cobra **por segundo** (720p: tabela 4,5 cr/s, **cobrado de fato ~5,5 cr/s = US$ 0,0275/s**, medido em 8 clipes em 04/12/2026), aceita `"duration"` de 1 a 15 e **não tem o teto de 8 s do Flow**; ver `PLANO-E-PRANCHA-KIE.md` § 4. Imagem inicial em `first_frame_url`; também `image_urls` citadas no prompt como `@image1`. **Só depois do storyboard aprovado** (ver abaixo) |
 | **Coisa mais fácil** (fundo de tela, peça simples sem texto crítico) | Flux 3 Klein (`flux-3/klein-edit-image` com referência, até 10 em `image_urls`; `flux-3/klein-text-to-image` sem). 1K US$ 0,008 · 2K US$ 0,0125 · 4K US$ 0,0325 | 2K para wallpaper 9:16 | **teste com 1 peça antes de qualquer lote.** Aceita `width`+`height` em pixel (256–4096) além de `aspect_ratio`; mandar `"enhance_prompt":false` para ele não reescrever o prompt. **Testado em 04/12/2026 com o fundo de tela #3 (roda dos sabbats, ref. AR 1080×1920): 2,5 créditos, saiu 1536×2736. Layout, cores e ornamentos fiéis à referência, mas o TEXTO saiu errado** («Rueda del Sue», «Maboa», «Imhalc», «Beltare», «(22 di)»). **Usar só em peça SEM texto legível** (fundo liso, ornamento, cena); peça com texto/acento/data vai no GPT Image. Na 1ª tentativa deu 401 «not authorized» e na 2ª funcionou: se der 401, tentar de novo. O `--max-credits` falha neste modelo (sem preço verificado no catálogo): rodar sem a flag, com o custo dito antes |
@@ -19,7 +19,7 @@
 > **Regra de 04/12/2026, vale acima dos itens abaixo: `PLANO-E-PRANCHA-KIE.md`** (plano com custo/tempo antes de gerar; imagens juntas na folha de contato antes de qualquer vídeo; storyboard por criativo com «VAI GERAR» / «JÁ EXISTE, NÃO REGENERA» / «MOTION»; script `scripts/storyboard-kie.py`). Os itens 1 a 3 abaixo são o resumo antigo.
 1. **Referência visual aprovada primeiro, quando for o caso.** Antes de um lote, gerar **1 peça de teste** com a referência visual e mostrar à pessoa; só gerar o lote depois do «aprovado». Modelo novo ou peça nova sempre precisa desse teste.
 2. **Dizer o custo e o tempo ANTES de começar — SEMPRE, em todo lote de entregável E de criativo (regra de 04/12/2026), mesmo que o gerador do dia seja o GPT Playwright/Flow (aí mostrar o preço que seria no KIE ao lado, para ela comparar)**, e esperar o sinal: nº de peças × créditos por peça = créditos e US$, saldo atual (`balance`), tempo estimado (imagem ≈ 4 min por peça em fila; vídeo: medir no 1º clipe), modelo e resolução. Depois do lote, registrar o gasto real.
-3. **Vídeo: storyboard em imagem ANTES de gerar o vídeo.** Gerar com GPT Image 2.5 (1K) **uma imagem por take** da cena (ex.: a mulher da cena), **take 1 = abertura com o tema/gancho, take 2 = a sequência**, e montar **as imagens lado a lado numa prancha só** (um take ao lado do outro, com o número do take e a fala embaixo), para a pessoa ver o criativo inteiro de uma vez. Só vídeo depois da prancha aprovada. Cada imagem aprovada vira o `first_frame_url` do seu take.
+3. **Vídeo: storyboard em imagem ANTES de gerar o vídeo.** Gerar com GPT Image 2 (1K) **uma imagem por take** da cena (ex.: a mulher da cena), **take 1 = abertura com o tema/gancho, take 2 = a sequência**, e montar **as imagens lado a lado numa prancha só** (um take ao lado do outro, com o número do take e a fala embaixo), para a pessoa ver o criativo inteiro de uma vez. Só vídeo depois da prancha aprovada. Cada imagem aprovada vira o `first_frame_url` do seu take.
 
 ## Tamanho para impressão A4 (medido em 03/12/2026, proporção 3:4)
 | Resolução | Pixels | Qualidade impressa em A4 (11,69 pol de altura) | Créditos |
@@ -32,7 +32,7 @@
 - Fundo de tela é o que menos importa: 9:16 em 1K já serve.
 
 ## Preço verificado no catálogo (03/12/2026; 1 crédito ≈ US$ 0,005; tarefa que falha não gasta crédito)
-- GPT Image 2 e 2.5, por imagem: 1K = 6 créditos (US$ 0,03) · 2K = 10 (US$ 0,05) · 4K = 16 (US$ 0,08).
+- GPT Image 2 (e 2.5 Flare), por imagem: 1K = 6 créditos (US$ 0,03) · 2K = 10 (US$ 0,05) · 4K = 16 (US$ 0,08).
 - Grok Imagine Video 1.5: **preço não confirmado** (o comando `price` não devolveu linha em 03/12). Conferir com `kie-cli.mjs price "grok imagine"` antes da leva e registrar aqui.
 
 ## Como usar (CLI)
@@ -50,7 +50,7 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 ## Catálogo comparado (preço do catálogo em 03–04/12/2026; conferir com `price` antes de usar)
 | Modelo | Tamanho | Por imagem | Quando |
 |---|---|---|---|
-| GPT Image 2 / 2.5 | 1K · 2K · 4K | US$ 0,03 · 0,05 · 0,08 | padrão: texto, acento, referência |
+| **GPT Image 2** (padrão de criativo em 1K) / 2.5 Flare (reserva) | 1K · 2K · 4K | US$ 0,03 · 0,05 · 0,08 | padrão: texto, acento, referência |
 | GPT Image 1.5 | medium · high | US$ 0,02 · 0,11 | **não usar**: só 1:1, 2:3, 3:2 (sem 4:5, 3:4, 9:16) e sem campo de resolução |
 | Flux 3 Klein | 1K · 2K · 4K | US$ 0,008 · 0,0125 · 0,0325 | só peça sem texto legível |
 | Nano Banana 2 | 1K · 2K · 4K | US$ 0,04 · 0,06 · 0,09 | não testado |
@@ -84,7 +84,14 @@ TTS ElevenLabs está no KIE (v4 11,2 cr/1000 car.; v4-turbo 5,6; multilingual v2
 
 
 ## Lição CTV 21 ES (04/12/2026): imagem com pessoa segurando caderno aberto
-- `criativo` 1K deixou as páginas ilegíveis; **2K (`kie-gerar.py ... 2K 12 entregavel`, 10 créditos) deixou calendário e agenda legíveis.** Imagem que mostra página/texto legível = 2K.
+- `criativo` 1K deixou as páginas ilegíveis; **2K (`kie-gerar.py ... 2K 12 entregavel`, 10 créditos) deixou calendário e agenda legíveis.** Imagem que mostra página/texto legível = 2K. **(Superado em 04/12/2026, mais tarde no mesmo dia: o GPT Image 2 em 1K, 6 cr, deu texto legível com o prompt descrito; ver Rodada 2.)**
 - 4 referências (composição, rosto, 2 páginas) funcionaram em 2K quando o prompt trouxe o **mapa de mãos mão por mão**; sem ele o modelo inventou a mão de baixo. Regra e molde: `MAOS-E-REFERENCIA-EM-OUTRO-IDIOMA.md`.
 - Quadro-mãe com páginas em outro idioma anexado como composição faz layout e dias vazarem (calendário de 6 semanas, dias «33»/«39»): ver § 2 do mesmo arquivo.
-- **Teste aprovado (04/12/2026): imagem com pessoa e caderno aberto = prompt que descreve a cena, a espiral e o mapa de mãos, 2K (`entregavel`), anexando só rosto + páginas.** Espiral sempre descrita (meio em dupla, direita em página única).
+- **Teste aprovado (04/12/2026): imagem com pessoa e caderno aberto = prompt que descreve a cena, a espiral e o mapa de mãos, anexando só rosto + páginas; padrão final: GPT Image 2 em 1K (6 cr).** Espiral sempre descrita (meio em dupla, direita em página única).
+
+## Comparativo de modelos de imagem, mesmo prompt e mesmas 3 referências (CTV 21 ES, 04/12/2026)
+Pasta com as 4 saídas, folha de comparação e script: `oferta-exemplo-e/criativos/CTV-21-ugc-chegou-o-momento-es/intermediarios/comparar-modelos/` (`comparar.py`, caminhos por argumento).
+- **O catálogo já tem GPT Image 2.6** (`gpt-image-2-6/flare-image-to-image`, `sunburst-`, `economy-`). O 2.6 Flare tem o campo **`quality`** (`low|medium|high|xhigh|max|auto`, padrão `medium`); o `kie-gerar.py` usa o 2.5 Flare sem esse campo. Preço do Flare/Sunburst é por token (5400 créditos por milhão de tokens de saída); o `--max-credits` do CLI bloqueia se o teto do catálogo passar do limite (foi preciso `5400` para liberar; o custo real de 1 imagem 1K high foi ~18 créditos).
+- **Resultado (texto das páginas, calendário, espiral, mãos, rosto da expert):** 1º **GPT Image 2.6 Flare, 1K, quality high** (~18 cr, texto e painéis legíveis, rosto fiel) · 2º GPT Image 2 em 2K (10 cr, já usado, legível) · 3º GPT Image 2.6 Economy 1K (~11 cr, painel lateral cortado/borrado) · 4º Seedream 5.5 2K (~17 cr, texto legível mas rosto e cabelo diferentes da expert) · **Nano Banana edit reprovado** (~10 cr, páginas misturadas e texto sem sentido).
+- Custos medidos por diferença de saldo; outra sessão pode usar a mesma chave, então podem vir inflados. Preço de catálogo para conferir: Seedream 5.5 i2i 1K 3,6 · 2K 6,3 · 3K 14,2 cr; nano banana edit 4 cr; economy 1K 5 cr.
+- **Rodada 2 (04/12/2026, mesmo prompt, 3 referências):** **GPT Image 2 em 1K (`gpt-image-2-image-to-image`, `resolution: "1K"`, 6 cr, US$ 0,03, 768×1344, ~3,5 min)** saiu com o texto das duas páginas legível, calendário certo, espiral única no centro, uma mão (com 2 anéis dourados inventados); melhor relação qualidade/preço do teste, igual ou melhor que o 2K e o 2.6 Flare `high` em texto. **Nano Banana 2.1 em 2K (`nano-banana-2-1`, campo `image_input`, 6 cr, US$ 0,03, 1536×2752, ~4 min)** saiu com texto deformado nas duas páginas e na faixa («Que mie pasos…», «Bi deseo para nocoa»): reprovado para peça com texto. Amostra de 1 imagem por modelo; o `kie-gerar.py` ainda restringe `entregavel` a 2K/4K e `criativo` ao 2.5 Flare 1K: avaliar um tipo novo `gpt-image-2` 1K antes de usar em lote.

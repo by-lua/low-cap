@@ -2,10 +2,10 @@
 Vale para **toda** geração no KIE (imagem OU vídeo), de entregável ou de criativo, lote grande ou 1 peça. Quem delega cola esta regra no prompt do ajudante. Sem os 3 passos abaixo, não gera.
 
 ## 0. MODELO CERTO POR PEÇA — conferir ANTES de escrever o plano (erro real 04/12/2026)
-Causa do erro: o plano do CTV 4 ES pôs a imagem da expert em GPT Image 2 / 2K (modelo do **entregável**, 10 cr) quando imagem de criativo é GPT Image 2.5 Flare / 1K (6 cr); o `kie-gerar.py` antigo usava o modelo do entregável para tudo. Agora o script escolhe pelo `tipo` e recusa resolução errada.
+Causa do erro: o plano do CTV 4 ES pôs a imagem da expert em GPT Image 2 / 2K (modelo do **entregável**, 10 cr) quando imagem de criativo é GPT Image 2 / 1K (6 cr; desde 04/12/2026, antes era o 2.5 Flare); o `kie-gerar.py` antigo usava o modelo do entregável para tudo. Agora o script escolhe pelo `tipo` e recusa resolução errada.
 | Peça | Modelo | Resolução | Créditos (tabela) | Script |
 |---|---|---|---|---|
-| Imagem de criativo: estático, cena, **imagem inicial de take de vídeo**, expert | GPT Image 2.5 Flare (`gpt-image-2-5-flare-image-to-image`) | **1K** | 6 | `kie-gerar.py ... criativo` |
+| Imagem de criativo: estático, cena, **imagem inicial de take de vídeo**, expert | GPT Image 2 (`gpt-image-2-image-to-image`) | **1K** | 6 | `kie-gerar.py ... criativo` |
 | Página de entregável, mapa, folha de imprimir | GPT Image 2 (`gpt-image-2-image-to-image`) | **2K** (4K só página densa) | 10 (16) | `kie-gerar.py ... entregavel` |
 | Clipe mudo (mão, produto, b-roll, loop) | Grok Imagine Video 1.5 | **720p** | tabela 4,5/s; real medido ~5,5/s | `kie-video.py ... sem` |
 | Clipe **falado** (a expert fala; o Grok gera a voz) | Grok Imagine Video 1.5, **áudio ligado** | 720p | idem; conferir no 1º clipe | `kie-video.py ... com` |

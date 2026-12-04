@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Gera 1 imagem no KIE com referência, ESCOLHENDO O MODELO PELO TIPO (regra 04/12/2026: evita usar o modelo do entregável em imagem de criativo).
 Uso: kie-gerar.py <prompt.txt> <ref[,ref2,...]> <saida.png> <aspecto 3:4|9:16|4:5...> <1K|2K|4K> <max-creditos> [tipo: criativo|entregavel]
-  criativo   -> gpt-image-2-5-flare-image-to-image, SOMENTE 1K (6 cr). Anuncio, cena, takes de video, estatico.
+  criativo   -> gpt-image-2-image-to-image (GPT Image 2), SOMENTE 1K (6 cr). Anuncio, cena, takes de video, estatico. Padrao da pessoa desde 04/12/2026 (teste CTV 21 ES: texto legivel das paginas a 1K).
   entregavel -> gpt-image-2-image-to-image, SOMENTE 2K ou 4K (10 / 16 cr). Pagina A4, mapa, folha de imprimir. (padrao se omitir, por compatibilidade, com aviso)
 Chave: variável de ambiente KIE_API_KEY (de <COFRE-DE-CREDENCIAIS>). Tira a linha 'IMAGE SIZE:' do prompt (o tamanho vai pelo parâmetro)."""
 import sys,os,json,base64,subprocess,urllib.request
 prompt_f,ref,out,asp,res,mx=sys.argv[1:7]
 tipo=sys.argv[7] if len(sys.argv)>7 else "entregavel"
 if len(sys.argv)<=7: print("AVISO: tipo nao informado, usando 'entregavel' (GPT Image 2). Imagem de criativo/take de video = passe 'criativo'.",file=sys.stderr)
-MODELOS={"criativo":("gpt-image-2-5-flare-image-to-image",{"1K"}),"entregavel":("gpt-image-2-image-to-image",{"2K","4K"})}
+MODELOS={"criativo":("gpt-image-2-image-to-image",{"1K"}),"entregavel":("gpt-image-2-image-to-image",{"2K","4K"})}
 if tipo not in MODELOS: sys.exit("tipo invalido: use criativo ou entregavel")
 MODELO,RES_OK=MODELOS[tipo]
 if res not in RES_OK: sys.exit("ERRO: tipo '%s' so aceita resolucao %s (recebeu %s). Veja references/GERADOR-KIE.md, tabela de modelos."%(tipo,"/".join(sorted(RES_OK)),res))

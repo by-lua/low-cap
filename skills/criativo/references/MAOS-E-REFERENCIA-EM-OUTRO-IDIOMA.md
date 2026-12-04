@@ -34,3 +34,39 @@ Todo prompt de cena com o material aberto leva o bloco de encadernação por ext
 - **Uma página aberta:** `ONE single metal spiral coil runs vertically along the right edge of the page, its loops passing through holes along that edge. The top edge, the bottom edge and the left edge of the page are straight, clean paper edges with the whole page artwork reaching them.` (direita como a câmera vê a imagem.)
 - Dizer onde a espiral está e como são as outras bordas, sempre como afirmação. Nunca «sem argolas no topo».
 - Conferir no resultado (ampliar as bordas de cima e de baixo): argola fora do lugar descrito = regerar antes de animar.
+
+## 5. MOLDE APROVADO (04/12/2026): imagem de expert segurando o material aberto, GPT Image 2 em 1K
+**Modelo e comando:** `kie-gerar.py <prompt.txt> "<rosto>,<pagina-esquerda>,<pagina-direita>" <saida.png> 9:16 1K 8 criativo` → GPT Image 2 (`gpt-image-2-image-to-image`), 1K, 6 créditos (US$ 0,03), ~3,5 min. Teste que fixou o padrão (CTV 21 ES, mesmo prompt, 3 referências): GPT Image 2 1K = texto das 2 páginas legível, calendário certo, espiral única no centro, uma só mão; o 2.5 Flare 1K, o 2.6 Flare `high` (~18 cr), o 2.6 Economy, o Seedream 5.5 e o Nano Banana (edit e 2.1) ficaram iguais ou piores (texto deformado, rosto diferente ou páginas misturadas). Comparativo completo e custos: `GERADOR-KIE.md` (rodadas 1 e 2).
+
+**Qual receita usar (decisão):**
+| Situação | Receita |
+|---|---|
+| Mesma pessoa, mesma cena e mesmo idioma já aprovados; muda só um detalhe (capa, texto) | Imagem aprovada anexada como «mantém a 1ª imagem exatamente» e o prompt diz só o que muda (`GERADOR-KIE.md` § Take derivado) |
+| **Outra pessoa, outro idioma ou outro país** (espelho AR/FR → ES) | **Este molde:** descrever a cena, a espiral e o mapa de mãos; anexar só rosto + páginas; **nunca** o quadro-mãe com texto em outro idioma |
+
+**Ordem dos blocos do prompt (não trocar a ordem):**
+1. **Idioma, afirmativo, na 1ª linha:** `Texto impreso en español neutro (tuteo).` (idioma/variante do mercado).
+2. **Foto:** `A real vertical 9:16 amateur iPhone selfie photo, natural light, fine grain` + quem (sentada na cama, roupa), onde está o rosto no quadro, expressão, fundo (planta, janela).
+3. **Elenco:** `The woman has the face, the long brown wavy hair and the <acessórios> of the first attached image` (só rosto; roupa e cenário vêm do prompt).
+4. **Material + espiral por extenso** (bloco do `ATIVOS.md` § 5 da oferta, § 4 deste arquivo): onde a espiral fica e como são as outras bordas.
+5. **Páginas:** `The left page is the second attached image reproduced one to one: <título, nº de semanas, dia 1, painel, rodapé, faixa>. The right page is the third attached image reproduced one to one: <título e seções>. Every number, word, border and illustration is a faithful photographic copy.` (textos exatos entre aspas, na grafia final, sem «não use X»).
+6. **Mapa de mãos mão por mão** (§ 1): quantas mãos, qual, onde apoia, braço do celular fora do quadro.
+7. **Bloco `LIGHTING:`** de `LUZ-PESSOA-EM-CENA.md` (obrigatório em pessoa).
+
+**Prompt completo que funcionou** (CTV 21 ES; trocar idioma, pessoa, páginas e textos; é a base das próximas):
+```
+Texto impreso en español neutro (tuteo). A real vertical 9:16 amateur iPhone selfie photo, natural light, fine grain, a woman sitting on a bed with white wrinkled linen sheets, wearing a grey knit hoodie. Her face fills the upper half of the frame, head slightly left of center, looking into the camera with a warm, excited, friendly smile. Behind her, a hanging macrame plant holder with a green trailing plant at the top center-right, and a window with white sheer curtains on the right side.
+The woman has the face, the long brown wavy hair and the gold hoop earrings of the first attached image, with a bare forehead and hair falling naturally; her clothes and setting are the grey knit hoodie and the bed described here.
+She holds a notebook open at chest height in the lower half of the frame, filling almost the whole width of the picture, with its top edge just below her chin. The notebook is an A4 wire-bound book, portrait pages about 3 to 4 in proportion, opened flat as a spread wider than tall. ONE single metal spiral coil runs vertically down the exact center of the spread, in the gutter between the left page and the right page, its loops passing through holes along the inner edge of each page. The top edge and the bottom edge of both pages are straight, clean paper edges with the whole page artwork reaching them. The outer side edges of both pages are straight and clean. The thickness of a stack of paper pages shows along the bottom of the left page.
+The left page is the second attached image reproduced one to one: title «Enero 2027», five week rows, January 1 on a Friday, the side panel «Energías y rituales del mes» to the right of the calendar grid, the black cat in the bottom right corner and the banner «Que mis pasos sean claros y mi camino luminoso.». The right page is the third attached image reproduced one to one: the Agenda Mágica page. Every number, word, border and illustration is a faithful photographic copy of those two images, in neutral Spanish.
+Hands: one single hand is visible in the whole photo, the one seen at the top center-right of the notebook, with its fingers resting on the top edge of the right page. The lower part of the notebook rests against her chest and lap, supported by her body, with nothing under it. Her other arm reaches toward the camera holding the phone; only the grey sleeve of that arm shows at the left edge of the frame, and the hand that holds the phone stays outside the frame. Five fingers on the one visible hand.
+LIGHTING: soft, diffused, slightly dim indoor light coming from one side, like an overcast window; exposure set for the skin, about half a stop darker than a bright photo. The face is NOT brighter than the room around it. No direct frontal light, no flash, no ring light, no beauty light, no glow, no bloom, no haze. Forehead, nose, cheeks, hair highlights, light clothes, the white sheets and the notebook pages keep full texture and detail; nothing pure white. Gentle contrast, natural muted colors.
+```
+
+**Conferir antes de mostrar e antes de animar (por ordem):**
+1. Mãos: contar e comparar com o mapa; mão a mais/a menos = regerar.
+2. Espiral: ampliar as bordas de cima e de baixo; argola fora do lugar descrito = regerar.
+3. Calendário: nº de semanas, dias 1–31 e dia da semana do dia 1 conferidos contra a página real.
+4. Texto das duas páginas e da faixa: título, painel lateral, rodapé e «Mi deseo para enero»; erro de palavra = refazer só esta peça com o prompt corrigido (sem acrescentar «nunca X»).
+5. Objetos que o modelo acrescenta sozinho (anel nos dedos, corrente na testa, enfeite): o GPT Image 2 1K do CTV 21 ES saiu com 2 anéis dourados mesmo com «bare fingers». Joia que não é do elenco = aceitar se pequena ou regerar; nunca descrever «sem anel» (negação).
+6. Rosto: igual ao do elenco do produto + idioma (`ATIVOS.md` § 7).
