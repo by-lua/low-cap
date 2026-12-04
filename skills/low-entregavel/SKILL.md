@@ -73,3 +73,12 @@ Cada página sai só depois de passar estes 5 pontos, **olhando a imagem em tama
 5. **Origem-mãe:** a página nova mantém moldura, ornamento e posição das seções da origem (comparar lado a lado).
 Versão reprovada vai para `bruto/_descartado/` com o motivo no nome; nunca fica solta na pasta de uso.
 Gerador de prompts por oferta mora em `produto/lote-imagens/<lote>/gerar_prompts.py`, com caminho relativo ao arquivo (pasta com espaço).
+
+## Lições do entregável gerado no KIE (Oferta Exemplo E, 04/12/2026)
+- **Provado:** páginas A4 de texto denso (agenda, bônus, capa) saem certas no KIE com `GPT Image 2` image-to-image 2K, 10 créditos (US$ 0,05) e menos de 4 min cada. Runner: `_skills/criativo/scripts/kie-gerar.py`; tabela de tamanhos e armadilhas: `criativo/references/GERADOR-KIE.md` (§ Lições). Edição derivada (Sul a partir do Norte) leva a **referência da edição certa** (ex.: o bônus de hemisfério usa a página da origem do mesmo hemisfério).
+- **Palavra de layout vaza para a imagem.** Marcador do texto de origem («Recuadro», «(casillas)», «(tres líneas cortas)», «Bendición de abajo») sai impresso como conteúdo e gruda no texto («Lista final (casillas):», «Recuadro « Después »:»). Caso real B1 p6: 3 gerações até limpar. Regra: o texto da página no prompt traz **só o texto que deve aparecer**; instrução de layout vai em frase separada e marcada como instrução; limpar o marcador também do arquivo-fonte em `produto/texto/`.
+- **Erro de uma palavra = refazer só essa peça com o prompt corrigido** (não acrescentar «nunca X»). Versão rejeitada vai para `_rev<N>/`, nunca sobrescreve sem backup.
+- **Varredura antes de aprovar o lote:** `scripts/varrer-faixa-branca.py <pasta>` acha faixa branca na borda; conferir ainda cada página em tamanho real (texto, acento, voseo, vírgula/ponto) em folhas de contato de 4 a 6 peças.
+- **Capa/arte de bônus com fundo recortável:** `scripts/recortar-magenta.py <entrada.png> <saida.png>` (chroma key magenta com Pillow, sem numpy). Plugar na página só depois de ver o recorte sobre fundo claro.
+- **Peça global já existente em outra oferta (capa de bônus com texto do país):** conferir se carrega nome de país/região («Argentina», «Rueda del Sur») antes de reaproveitar; se carrega, refazer a capa (US$ 0,05) em vez de manter.
+- **Mídia final de bônus de fundo de tela:** 9:16 a 2K no KIE sai 1440×2560, melhor que o 1080×1920 pedido; manter ≥ 1080×1920.

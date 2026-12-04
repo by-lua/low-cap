@@ -24,7 +24,7 @@
 | Resolução | Pixels | Qualidade impressa em A4 (11,69 pol de altura) | Créditos |
 |---|---|---|---|
 | 1K | 880×1184 | ~100 dpi: **borrado, não usar em página impressa** | 6 |
-| **2K** | 1776×2368 | **~200 dpi: bom, padrão do entregável** | 10 |
+| **2K** | 1536×2048 (medido 04/12 em 6 páginas; no teste de 03/12 saiu 1776×2368) | **~175–200 dpi: bom, padrão do entregável** | 10 |
 | 4K | ~3552×4736 (estimado, não medido) | ~300 dpi: ideal para página densa (mapa mental, tabela pequena) | 16 |
 - Referência: 150 dpi já imprime bem; 300 dpi é o ideal. O 1K só vale para criativo de tela/anúncio e fundo de tela.
 - Proporção: o A4 (1:1,414) não existe no KIE. Mais perto: `2:3` (6% mais alta que o A4) e `3:4` (6% mais larga). Qualquer uma imprime em A4 ajustada à página, com uma sobra de ~6% nas laterais ou em cima/baixo; o prompt deve pedir A4 e margem de segurança.
@@ -61,3 +61,12 @@ Uma página (`norte-cal-02`, calendário de fevereiro, Oferta Exemplo E) com a r
 - **Não testado (conferir antes de depender):** Grok Imagine Video 1.5 com **fala/lip-sync**. A abertura de expert que FALA o gancho continua pelo Flow até o Grok provar que faz fala sincronizada.
 - **Pastas:** ofertas da <ORGANIZAÇÃO> moram em `OFERTAS-<ORGANIZAÇÃO>-NÃO-APAGUE/<slug>/` desde 04/12/2026; scripts antigos que citam `OFERTAS/<slug>` precisam do caminho novo.
 - **Prompt de texto na imagem (regra de 04/12/2026):** idioma/variante dito de forma afirmativa no começo, cada texto exato entre aspas, só a forma certa (nunca «escreva X, não use Y»). Vale para qualquer gerador. Regra completa: `low-entregavel/SKILL.md`.
+
+## Lições do 1º entregável gerado no KIE (Oferta Exemplo E, 04/12/2026)
+- **Funciona para página A4 de texto denso:** 7 peças (agendas, bônus, capa) com texto e acento certos; `GPT Image 2` image-to-image, referência única em `input_urls`. Custo real 10 créditos (US$ 0,05) por peça em 2K, **menos de 4 min por peça**, 4 em paralelo sem `429`.
+- **Tamanhos medidos (2K):** 3:4 → 1536×2048 · 9:16 → 1440×2560 (fundo de tela passa dos 1080×1920; o GPT no navegador entregou 941×1672, abaixo do pedido) · 1:1 → 2048×2048. 
+- **Runner pronto:** `_skills/criativo/scripts/kie-gerar.py <prompt.txt> <ref> <saida.png> <3:4|9:16|1:1> <1K|2K|4K> <max-creditos>` (lê `KIE_API_KEY` do ambiente, sobe a referência, roda `gpt-image-2-image-to-image` com `--max-credits`, tira do prompt a linha `IMAGE SIZE:` porque o tamanho vai pelo parâmetro). Rodar com `setsid nohup ... &` para a fila sobreviver; a geração roda no KIE mesmo se a sessão cair (só o download depende da máquina ligada).
+- **Palavra de layout vaza para a imagem.** Marcador do texto de origem («Recuadro», «(casillas)», «(tres líneas cortas)») impresso como conteúdo. Reescrever a linha só com o texto final e pôr a instrução de layout numa frase à parte (ver regra do texto exato em `low-entregavel`).
+- **Voseo/erro pode voltar mesmo com «tú» no prompt** (`tenés` no título de uma página): conferir cada página e refazer só a que falhou, **sem** acrescentar «nunca use X» ao prompt.
+- **Capa/arte com fundo recortável:** pedir fundo magenta chapado e recortar com `_skills/low-entregavel/scripts/recortar-magenta.py`; para qualquer 1:1 a 2K saem 2048×2048.
+- **Armadilha de shell:** `for p in $lista` não separa palavras em zsh; use array ou `${=lista}` (um lote inteiro rodou como 1 item).
