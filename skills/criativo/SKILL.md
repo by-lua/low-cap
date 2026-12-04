@@ -36,6 +36,13 @@ Antes de produzir um vídeo, **sempre** mostrar à pessoa as imagens: as iniciai
 
 ## 2. Passos
 
+### C0a — Leitura da operação (regra de 04/12/2026: «quero fazer criativos novos → analisamos a operação no todo»)
+Quando a pessoa diz que quer **criativo novo** (leva, remix, «o que subir»), antes do C0 rode a análise da operação da oferta e mostre o resumo; ela decide com base nisso. Oferta sem tráfego ainda: pular.
+1. `python3 -I ~/.claude/skills/analise-operacao-trafego/scripts/bid-vs-volume.py --org <alias> --dashboard "<nome>" --criativos --out "OFERTAS/<slug>/trabalho/analise-bid-volume-<data>.md"` (org/dashboard em `criativos-validados.md`). Regras de leitura e decisão: `~/.claude/skills/analise-operacao-trafego/references/bid-vs-volume-e-criativo.md`.
+2. Resumo à pessoa, curto: o que a bid e o volume mostram · **o que remixar e para onde** (bid, volume ou os dois) · **o que NÃO remixar** (sem venda, amostra pequena, imagem na bid) · **o que cortar** na bid (proposta) · **alerta de remessa** (subir conjunto novo antes da segunda? 2 remessas por semana?) · quantas peças a bid de segunda precisa (≥ 5 por conjunto novo, só vídeo, ângulos diferentes; a bid tem prioridade sobre o volume).
+3. O resultado vira a base do C2 (ficha da leva): cada peça já nasce com **destino** (BID ou VOLUME) e a mãe/ângulo de onde vem. Remix segue `VARIACAO-VIDEO-VENCEDOR.md`; montagem da remessa da bid: skill `bidcap` (modo 2).
+Nada é pausado, cortado ou subido sem o «sim» dela.
+
 ### C0 — Abertura do criativo (sempre, antes do C1; ninguém pula)
 🛑 = pare, mostre por extenso (tradução PT de texto estrangeiro) e espere a pessoa. ✅ = arquivo que prova.
 1. **Conferir o histórico:** é a 1ª leva desta oferta? (`criativos/` vazio = 1ª). Dizer à pessoa.
