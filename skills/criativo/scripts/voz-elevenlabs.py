@@ -19,7 +19,7 @@ if sys.argv[1] == "clonar":
 elif sys.argv[1] == "falar":
     vid, linhas, out = sys.argv[2:5]; n0 = int(sys.argv[5]) if len(sys.argv) > 5 else 1; os.makedirs(out, exist_ok=True); tot = 0
     for i, t in enumerate([l.strip() for l in open(linhas, encoding="utf8") if l.strip()], n0):
-        body = json.dumps({"text": t, "model_id": os.environ.get("ELEVEN_MODELO", "eleven_v4_turbo"), "language_code": "es", "voice_settings": {"stability": 0.5, "similarity_boost": 0.85, "style": 0.2, "use_speaker_boost": True}}).encode()
+        body = json.dumps({"text": t, "model_id": os.environ.get("ELEVEN_MODELO", "eleven_v4_turbo"), "language_code": os.environ.get("ELEVEN_LANG", "es"), "voice_settings": {"stability": 0.5, "similarity_boost": 0.85, "style": 0.2, "use_speaker_boost": True}}).encode()
         r = urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128" % vid, data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
         f = os.path.join(out, "l%d.mp3" % i); open(f, "wb").write(urllib.request.urlopen(r, timeout=180).read()); tot += len(t)
         d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip()
