@@ -6,3 +6,8 @@ Copiados do caso Oferta Exemplo E (06/12/2026). Servem de ponto de partida; troc
 ## Atualização 06/12/2026 (lote real PT-PT, ~70 páginas)
 - `gerar_prompts_bonus.py`: 1 prompt por página de bónus/abertura a partir de `produto/texto/` (seções «## Página N»), página FINAL da ES como referência (`.ref`), `.asp` (3:4 ou 9:16).
 - `gerar-lote-paginas.sh` (calendário/agenda) e `gerar-lote-bonus.sh`: `xargs -P 3-4`, pulam o que já existe em `bruto/`, 2 tentativas, log por página. Não editar um .sh enquanto ele roda (bash lê o arquivo aos poucos). Para encadear lotes não usar `pgrep -f <nome do .sh>` dentro de `bash -c` com esse nome (acha a si mesmo e nunca começa): rodar o 2º lote direto, com outro paralelismo.
+
+## 06/12/2026 (fim do dia)
+- `gerar_prompts.py` / `gerar_prompts_bonus.py` já geram no formato de blocos (função `blocos()`), sem citar outra língua, com título em bloco separado, soletração das palavras que falham e grafias só da página. Usar estes como base; trocar idioma, rótulos, meses, cenas.
+- Bónus: o título de seções sem linha «Título:» vem do cabeçalho «## Página N — …» (`com_titulo()`): sem isso o signo/datas do B3 não entram na imagem.
+- Fluxo obrigatório: teste de 1 página de CADA tipo → revisão da pessoa → lote em fatias (ver SKILL § REGRA DURA).

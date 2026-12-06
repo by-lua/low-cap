@@ -16,8 +16,7 @@ MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "A
 DIAS = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
 A4 = ("Create the image at exact A4 portrait size, 1240×1754 px (210×297 mm, ratio 1:1.414). "
       "The artwork fills the whole canvas edge to edge: no white margin, no white strip, no border outside the design. ")
-LINGUA = ("All text in correct European Portuguese (Portugal) with proper accents and cedillas (á, é, í, ó, ú, â, ê, ô, ã, õ, ç), second person singular tu, "
-          "no Brazilian Portuguese, no Spanish, no French, no English. ")
+LINGUA = ("All text in correct European Portuguese (Portugal) with proper accents and cedillas (á, é, í, ó, ú, â, ê, ô, ã, õ, ç), second person singular tu. ")
 
 ESCENA = {
     1: "deep winter night: a snowy pine forest under a crescent moon with a single lit candle",
@@ -57,8 +56,22 @@ def corto(sym, txt):
 
 def grafias(texto):
     """Palavras da página com grafia que o modelo costuma trocar pela espanhola (ss, ç, ão/õe, lh, nh, ê, acentos): lista afirmativa de grafias exatas."""
-    ps = sorted({w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", texto) if re.search(r"ss|ç|ão|õe|lh|nh|ê|ô|â|ã|õ", w, re.I)})
-    return ("Exact European Portuguese spellings used on this page (copy each letter for letter): " + ", ".join(ps[:45]) + ". ") if ps else ""
+    fixas = ["Perguntas", "Práticas", "Correspondências", "Intenções", "Confiança", "Meditação", "Fertilidade", "Como saber que terminaste", "Erro comum", "Segurança", "Roda do Norte", "Equilíbrio", "Balanço"]
+    ps = sorted({w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", texto) if re.search(r"ss|ç|ão|õe|lh|nh|ê|ô|â|ã|õ|á|é|í|ó|ú|rg|nz", w, re.I)})
+    fixas = [x for x in fixas if x.lower() in texto.lower() or x in ("Correspondências", "Práticas", "Intenções", "Perguntas")]
+    ps = [w for w in ps if w.lower() not in {x.lower() for x in fixas}]
+    return ("Exact European Portuguese spellings used on this page (copy each letter for letter): " + ", ".join(fixas) + ", " + ", ".join(ps[:80]) + ". ") if ps else ""
+
+
+def blocos(p):
+    """Organiza o prompt em blocos (um por elemento da página), como na receita do GPT Play: referência, idioma, depois cada texto exato."""
+    p = p.replace('"', "'").replace("\n", " ")
+    marcas = ["Title:", "Grid header", "Small marks", "Under the grid", "Right column title", "Bottom scroll ribbon", "Bottom blessing:", "Banner titles",
+              "Exact European Portuguese spellings", "Section 1 ", "Section 2 ", "Section 3 ", "Section 4 ", "Section 5 ", "Section 6 ", "Section 7 ", "Section 8 ",
+              "All text in correct European Portuguese", "Create the image at exact A4", "ONE single image"]
+    for m in marcas:
+        p = p.replace(" " + m, "\n\n" + m, 1) if (" " + m) in p else p
+    return p
 
 
 def secao(doc, titulo):
@@ -100,7 +113,7 @@ for m in range(1, 13):
     ult_col = DIAS[semanas[-1].index(ndias)]
     mk = "; ".join(f"day {d} " + " and ".join(f"{ICON[sy]} labeled '{t}'" for sy, t in v) for d, v in sorted(marcas.items()))
     nota = utc_nota(s)
-    p = (f"Using the attached calendar page as the exact style reference (it is the approved page of the same product, in Spanish: copy ONLY its layout and artwork, and ignore every Spanish word), "
+    p = (f"Using the attached calendar page as the exact style reference (use it for the layout, the frame, the illustrations and the decorative style; every word on the new page comes from the text below), "
          f"generate ONE single portrait page with the SAME frame, same ornate plum-wine and gold border, same BRIGHT light-cream aged parchment paper (the grid and the right column stay light cream with dark plum text, in every month, autumn months included), same muse with the moon at the top right, same black cat and lilies at the bottom, "
          f"same layout, same fonts and same proportions. {A4}{LINGUA}"
          f"Title: {mes} 2027. Subtitle: Calendário das Bruxas · Roda do Norte. "
@@ -109,8 +122,8 @@ for m in range(1, 13):
          f"The last day {ndias} is under column {ult_col}. Small marks inside the cells, short text only: {mk}. "
          f"Under the grid, in very small clear text: Horas de Lisboa. {nota}. "
          f"Right column title written exactly: Energias e rituais do mês (the word is rituais, ending in -ais). Right column items, each with a small hand-drawn icon: " + "; ".join(col) + ". The last column item (Em Portugal) is long: write it in smaller text so every word stays fully inside the column box, clear of the cat and the flowers. "
-         f"Bottom scroll ribbon text, in European Portuguese, written exactly as: {cinta} Spell every word in full European Portuguese (for example passos with double s, não, ção). Every number and word exactly as written, no other text. {grafias(s)}ONE single image, not a grid, not a collage, no watermark.")
-    (OUT / f"norte-cal-{m:02d}.txt").write_text(p.replace('"', "'").replace("\n", " "), encoding="utf8")
+         f"Bottom scroll ribbon text, in European Portuguese, written exactly as: {cinta} Every number and word exactly as written, no other text. {grafias(s)}ONE single image, not a grid, not a collage, no watermark.")
+    (OUT / f"norte-cal-{m:02d}.txt").write_text(blocos(p), encoding="utf8")
 
     a = secao(ag, f"## {mes} 2027 — Agenda Mágica")
     sub = re.search(r"Subtítulo: (.+)", a).group(1)
@@ -124,18 +137,18 @@ for m in range(1, 13):
     pract = re.findall(r"- ☐ (.+)", a)
     preg = re.findall(r"- (.+?\?)  \(linhas", a)
     bend = re.search(r"Bênção do mês: « (.+?) »", a).group(1)
-    pa = (f"Using the attached agenda page as the exact style reference (it is the approved page of the same product, in Spanish: copy ONLY its layout and artwork, and ignore every Spanish word), "
+    pa = (f"Using the attached agenda page as the exact style reference (use it for the layout, the frame, the illustrations and the decorative style; every word on the new page comes from the text below), "
           f"generate ONE single portrait page with the SAME frame, same ornate plum-wine and gold border, same aged parchment paper, same numbered section boxes in the same positions, same small hand-drawn icons and decorative style. "
           f"{A4}{LINGUA}"
           f"The page has EXACTLY EIGHT numbered section boxes, in this order and none omitted: 1 Energia do mês, 2 Correspondências do mês, 3 the ritual, 4 Práticas, 5 Perguntas, 6 Intenções, 7 O meu desejo, 8 Notas do meu ciclo; sections 5, 6 and 7 sit side by side in one row. "
-          f"Title: {mes} 2027 — Agenda Mágica. Subtitle: {sub}. "
+          f"Title: «{mes} 2027» as the large heading, with «Agenda Mágica» as a separate line below it (no dash between them). Subtitle: {sub}. "
           f"Section 1 Energia do mês: {energia} Section 2 Correspondências do mês: Deusas: {corr['Deusas e arquétipos']} · Cristais: {corr['Cristais']} · "
           f"Plantas: {corr['Plantas e flores']} · Cores: {corr['Cores']} · Elemento: {corr['Elemento']}. Section 3 {rit.group(1)} — em 10 minutos: " + " ".join(pasos) +
           (f" Small note under the ritual: {seg}" if seg else "") +
           (f" Small italic line: {cierre.group(1)}" if cierre else "") +
           " Section 4 Práticas (checkboxes): " + " · ".join(pract) + ". Section 5 Perguntas: " + " · ".join(preg) + " each followed by writing lines. "
-          f"Section 6 Intenções (a box with three short lines, must be visible): Quero começar… / Quero fortalecer… / Quero deixar para trás… Section 7 O meu desejo para {mes.lower()} (empty box). Section 8 Notas do meu ciclo (lines). Banner titles written letter for letter in European Portuguese: «Correspondências do mês» (ends in -ências, with ê and nc), «Práticas» (á, then -ticas: no c after the r), «Intenções» (ends in -ções), «Perguntas», «Notas do meu ciclo». "
-          f"Bottom blessing: {bend} Seasonal illustrations: {ESCENA[m]}. Every word exactly as written, no Spanish, no English. "
+          f"Section 6 Intenções (a box with three short lines, must be visible): Quero começar… / Quero fortalecer… / Quero deixar para trás… Section 7 O meu desejo para {mes.lower()} (empty box). Section 8 Notas do meu ciclo (lines). Banner titles written letter for letter in European Portuguese: «Correspondências do mês» spelled C-o-r-r-e-s-p-o-n-d-ê-n-c-i-a-s (the ê carries a circumflex), «Práticas» spelled P-r-á-t-i-c-a-s, «Intenções» spelled I-n-t-e-n-ç-õ-e-s, «Perguntas» spelled P-e-r-g-u-n-t-a-s, «Notas do meu ciclo». "
+          f"Bottom blessing: {bend} Seasonal illustrations: {ESCENA[m]}. Every word exactly as written. "
           f"{grafias(a)}ONE single image, not a grid, not a collage, no watermark.")
-    (OUT / f"norte-agenda-{m:02d}.txt").write_text(pa.replace('"', "'").replace("\n", " "), encoding="utf8")
+    (OUT / f"norte-agenda-{m:02d}.txt").write_text(blocos(pa), encoding="utf8")
 print("ok", len(list(OUT.glob("*.txt"))))

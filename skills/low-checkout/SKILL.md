@@ -174,3 +174,10 @@ A saída da página de vendas (roleta + `retour.html`, skill `low-pagina`) é um
 - Conferir no navegador, não só no CLI: abrir o checkout público, disparar a saída (mouse sai pelo topo) e ver a roleta; «não, obrigado»/voltar leva à oferta de saída.
 - **Limite conhecido:** a roleta do CHECKOUT sorteia fatias de % do próprio Trackeador (viu −34% a −83%); a regra da casa para a PÁGINA é mín. −65% e sempre parar no preço de saída. Pedir ao Trackeador que aceite a mesma regra (fatias ≥ 65 %, parada fixa) é pendência registrada.
 - Oferta Oferta Exemplo D (03/12/2026): dashboard `Oferta Exemplo D` com roleta, `BRL 19,90`, voltar → oferta final.
+
+## Gate: espelhar o funil da Hotmart no checkout do Trackeador (06/12/2026)
+- Ao levar uma oferta pro Checkout Global, **comparar item a item com o funil da plataforma de origem** (order bumps, upsell, downsell, saída/roleta) e criar o que faltar: oferta que vende na Hotmart com upsell tem que ter upsell no Trackeador (caso <Oferta Exemplo> FR: 3 produtos ligados em produção sem upsell).
+- Nada nasce ligado: `cg biblioteca criar --dashboard <d> --tipo upsell|downsell --titulo … --preco …` e depois `cg funil <produto> ligar --upsell <id> [--downsell <id>]`. Usar o **id** (nome repetido na biblioteca dá ambiguidade). Conferir com `cg funil <produto> ver`.
+- Org certa: `trackeador --org <ORGANIZAÇÃO> …` (a ativa pode ser outra).
+- Entrega: o item precisa cair num SKU do receptor da oferta (ex.: FR reconhece «App … accès à vie» → `app`). Sem isso o cliente paga e não recebe.
+- Limite: o Trackeador não tem assinatura com teste grátis; downsell recorrente da Hotmart (2 dias grátis → mensal) não tem equivalente — registrar a diferença na `STATUS.md`.
