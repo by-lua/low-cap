@@ -213,6 +213,8 @@ Vale para QUALQUER saída, seja **popup do checkout externo ou do nosso**, **ofe
 
 \* **Proposta, a confirmar com a pessoa:** a coluna "mais cara" não veio pronta. Derivei da intermediária pela razão entre as escadas € (7,90/5,90 no Básico, 12,90/8,90 no Popup, 19,90/14,90 no Completo, 6,90/4,90 na Saída), arredondando ao final 900. Os valores da barata e da intermediária são os que a pessoa mandou.
 
+- **Qual escada cada oferta usa (registro, 06/12/2026):** Oferta Exemplo E **PT (EUR) e ES (USD) = escada BARATA** (5,90 · 8,90 · 14,90 · 4,90; produtos `cal-mag-pt-*` e `cal-mag-es-*` no Trackeador). **Erro que não se repete:** eu li as duas tabelas (EUR e USD) como se fossem moedas diferentes e apliquei a escada CARA em USD na ES sem a pessoa escolher. **Regra: € e US$ são a MESMA escada, só muda o símbolo; a escolha barata/cara é da pessoa por oferta; sem escolha dela, perguntar antes de criar qualquer plano, bump ou saída.**
+- **Ao clonar de outra oferta** (`cg produtos clonar`): os bumps/upsell vêm com o NOME e o PREÇO da origem (moeda e idioma da origem). Trocar nome, idioma e moeda (mesmo número) antes de ligar.
 - Os degraus 6,90 e 8,90 são extras (§1). A pessoa escolhe a escada (e o plano AR) de cada oferta nova; sem escolha dela, perguntar qual.
 - Order bump de cada plano: §4b. Oferta de saída por nível de checkout: §4c.
 - Preço local fora da Argentina: continua derivado pela §2 (medir no checkout), com o aviso cinza de `PRECO-MOEDA-LOCAL.md`.
