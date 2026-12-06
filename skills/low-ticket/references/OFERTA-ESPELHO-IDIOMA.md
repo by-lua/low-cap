@@ -54,3 +54,6 @@ texto no idioma antigo · ☐ referências do `site/` sem arquivo faltando · �
 - **Legais do mercado novo:** páginas novas no idioma (renomear arquivos e todas as ligações), entidade/NIF/morada/e-mail/gateway como `[A DEFINIR PELA PESSOA]`, revisão jurídica e faixa de cookies antes de ir ao ar. Nunca herdar pixel/gateway/domínio.
 - **Arte com texto do idioma antigo bloqueia ir ao ar:** lista em `trabalho/ARTE-PENDENTE.md` (abrir cada imagem; incluir fotos que mostram o hemisfério/edição errada e voseo na arte).
 - **Alcance maior que tradução:** se a pessoa mandar adaptar ao mercado, vale `ADAPTACAO-CULTURAL-MERCADO.md`.
+
+## Referência de imagem no idioma certo (regra de 06/12/2026)
+Oferta espelho de outro idioma: as imagens de referência da origem (páginas, capas, bónus) estão no idioma ANTIGO e levam as palavras dele para a imagem nova. Antes de gerar o entregável, montar as **imagens-guia no idioma novo** (1 por tipo, aprovada pela pessoa) e gerar o resto em cima delas. Regra completa: `_skills/low-entregavel/SKILL.md` § PASSO 0 e § IMAGEM-GUIA.

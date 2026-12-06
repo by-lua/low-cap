@@ -181,3 +181,5 @@ Plano completo e mapa do que vem de onde: `CONHECIMENTO/PLANO-SKILLS-LOW-TICKET-
 Modelo atualizado: `MODELOS/_MODELO-ATIVOS.md`. Regras de cena em `criativo` § 4.
 
 **REGRA DURA DE ENTREGÁVEL (regra de 06/12/2026):** em qualquer geração de entregável em imagem: avaliar o prompt → gerar 1 página de cada tipo → **passar para a pessoa revisar e esperar o OK** → só então o lote em fatias. Detalhe em `_skills/low-entregavel/SKILL.md` § «REGRA DURA E PERMANENTE». Vale mesmo com «faz você diretamente» e crédito recarregado.
+
+**REFERÊNCIA NO IDIOMA CERTO (regra de 06/12/2026):** se a página/imagem de referência está em outro idioma, o 1º trabalho é montar as próprias referências no idioma certo (1 imagem-guia por tipo, aprovada pela pessoa) e gerar o resto em cima delas; nunca usar a ref de outro idioma para gerar o texto final. `_skills/low-entregavel/SKILL.md` § PASSO 0.

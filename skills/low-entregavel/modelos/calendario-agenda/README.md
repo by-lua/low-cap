@@ -11,3 +11,5 @@ Copiados do caso Oferta Exemplo E (06/12/2026). Servem de ponto de partida; troc
 - `gerar_prompts.py` / `gerar_prompts_bonus.py` já geram no formato de blocos (função `blocos()`), sem citar outra língua, com título em bloco separado, soletração das palavras que falham e grafias só da página. Usar estes como base; trocar idioma, rótulos, meses, cenas.
 - Bónus: o título de seções sem linha «Título:» vem do cabeçalho «## Página N — …» (`com_titulo()`): sem isso o signo/datas do B3 não entram na imagem.
 - Fluxo obrigatório: teste de 1 página de CADA tipo → revisão da pessoa → lote em fatias (ver SKILL § REGRA DURA).
+
+- **PASSO 0:** a referência tem de estar no idioma certo. Os geradores usam `refs-guia-<idioma>/guia-<tipo>.png` (aprovada) e só caem na origem se a guia não existe.
