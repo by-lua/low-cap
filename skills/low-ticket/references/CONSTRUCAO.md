@@ -208,28 +208,22 @@ toda oferta em pesos argentinos (checkout próprio + Mercado Pago); passa na fre
 
 | Peça | Preço | Observação |
 |---|---|---|
-| Básico | **$7.900** | front — preço local medido no checkout |
-| Completo | **$14.900** | front/oferta principal |
+| Planos (Básico, Popup completo, Completo, Saída) e bumps AR | **`ESCADA-DE-PRECO.md` › §4d e §4b (regra de 06/12/2026)** | fonte única; substitui o front antigo (Básico $7.900 · Completo $14.900) nas ofertas novas |
 | Garantia | **7 dias** | igual ao <Oferta Exemplo> |
-| **Peças do funil AR** (popup Básico → Completo, popup de saída, order bump, combo) | **regra em `ESCADA-DE-PRECO.md` › § Argentina (ARS)** | escada ARS, piso, alvo e teto ficam lá (fonte única) — não repetir número aqui |
 
 Se o <Oferta Exemplo> mudar preço, reler a página antes de copiar o **front**; não usar valor de memória. As
-**peças do funil AR** seguem `ESCADA-DE-PRECO.md` › § Argentina (ARS), nunca esta tabela.
+**peças do funil AR** seguem `ESCADA-DE-PRECO.md` › §4d e §4b, nunca esta tabela.
 
 **PADRÃO INTERNACIONAL — oferta nova, PADRÃO DE TESTE (regra de 08/11/2026; referência: <Oferta Exemplo> FR):**
 vale para FR, LATAM (ES), EN e demais mercados abertos por idioma, na moeda do cadastro, com o aviso cinza « convertido pra moeda local no checkout » embaixo de todo preço
-(`PRECO-MOEDA-LOCAL.md`, regra 09/11/2026: sem conversão automática). **Regra 08/11/2026: oferta em dólar usa os
-MESMOS números do euro, só trocando o símbolo** (€ 5,90 → US$ 5,90; € 12,90 → US$ 12,90; etc.). Sem conversão.
+(`PRECO-MOEDA-LOCAL.md`, regra 09/11/2026: sem conversão automática). **Preços de plano e de bump: `ESCADA-DE-PRECO.md` › §4d e §4b (regra de 06/12/2026) — fonte única.** Em 06/12/2026 a oferta em dólar deixou de repetir os números do euro (a regra de 08/11/2026 está revogada); cada oferta (EUR, USD) tem a tabela própria, com a versão Argentina.
 
 | Peça | Preço |
 |---|---|
-| Básico (só o principal) | **€ 5,90** |
-| Completo (tudo) | **€ 12,90** |
-| Upgrade Básico → Completo (popup no clique do Básico) | **€ 7,90** |
-| Upgrade Básico → Completo (**order bump obrigatório** no checkout do Básico, pessoa 10/11/2026) | **€ 3,90** |
+| Básico · Popup completo · Completo · Saída | **ver `ESCADA-DE-PRECO.md` › §4d** (EUR: 5,90 · 8,90 · 14,90 · 4,90) |
+| Upgrade Básico → Completo (**order bump obrigatório** no checkout do Básico, pessoa 10/11/2026) | **ver `ESCADA-DE-PRECO.md` › §4b** (EUR: 2,90) |
 | Ofertas de membro — **regra única em `ESCADA-DE-PRECO.md` §5** (1 degrau abaixo do menor preço do item no funil, piso € 2,90; nunca sobe se já existe) · app na área (mesma regra + 2 dias grátis) | exemplo de posicionamento (não é regra fixa): bumps € 2,90–3,90 · upgrade € 2,90 (se o bump é 3,90) · app € 3,90/mês |
-| Saída (popup) | **€ 4,90** |
-| Order bumps (valores ainda NÃO aprovados) | **€ 4,90 · € 3,90 · € 5,90** |
+| Order bumps | **ver `ESCADA-DE-PRECO.md` › §4b** (tabela por checkout; padrão de teste de 06/12/2026) |
 | App microSaaS | **~€ 7,90/mês** |
 
 É padrão de **teste**: confirmar ou ajustar pelo resultado. Portugal (€9,50/saída €7,50) e ES/LATAM do nicho

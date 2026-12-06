@@ -210,7 +210,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
 6. **Os 2 popups, SEMPRE** (regra de 04/11/2026: "eu sempre uso essas coisas"), padrão do modelo (código no modelo
    `modelos/modelo-padrao/`):
    - **Upgrade no clique do Básico** (`#downsell`): « leve tudo por quase o mesmo preço » — Completo num preço
-     intermediário (ex.: básico 5,90 → **upgrade 7,90** → completo 12,90). Sim → checkout do upgrade; "não, continuar
+     intermediário (ex.: básico 5,90 → **popup completo 8,90** → completo 14,90; valores por oferta em `ESCADA-DE-PRECO.md` §4d). Sim → checkout do upgrade; "não, continuar
      com o básico" → checkout do básico.
    - **Saída** (`#exitpopup`): básico com desconto (ex.: 4,90). Regras e textos: skill `popup-saida-low-ticket`.
    O QA (9b) acusa se faltar algum dos dois.
