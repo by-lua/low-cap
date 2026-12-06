@@ -10,9 +10,12 @@ GUIAS = R / "produto/lote-imagens/paginas-2027/refs-guia-pt"
 
 
 def guia(nome, fallback):
-    """Imagem-guia JÁ em português (aprovada) do tipo de página; a página da ES só se a guia ainda não existe."""
+    """Imagem-guia JÁ em português, usada só se a pessoa APROVOU o tipo (refs-guia-pt/APROVADAS.txt).
+    Sem aprovação cai na página da origem: serve só para a página-TESTE; o lote se recusa a rodar assim."""
+    ap = GUIAS / "APROVADAS.txt"
+    ok = ap.exists() and nome in ap.read_text(encoding="utf8").split()
     p = GUIAS / f"guia-{nome}.png"
-    return p if p.exists() else fallback
+    return p if ok and p.exists() else fallback
 
 
 A4 = "IMAGE SIZE: create the image at exact A4 portrait size, 1240x1754 px (210x297 mm, ratio 1:1.414). The artwork fills the whole canvas edge to edge: no white margin, no white strip and no empty band on any side."

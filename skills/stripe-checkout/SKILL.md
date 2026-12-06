@@ -85,6 +85,8 @@ por price (ex.: `adstrackeador_premium_mensal_brl`) facilita achar sem
 duplicar — sempre busque por `lookup_key` antes de criar (idempotência
 manual, a API não tem "create or get").
 
+Países onde abrir conta, moedas aceitas, liquidação e formas locais por país: [references/PAISES-MOEDAS.md](references/PAISES-MOEDAS.md).
+
 ## 2. Cupom/desconto por N meses
 
 Duas formas, escolha pelo que o negócio pede:

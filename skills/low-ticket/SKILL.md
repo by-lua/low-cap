@@ -183,3 +183,7 @@ Modelo atualizado: `MODELOS/_MODELO-ATIVOS.md`. Regras de cena em `criativo` § 
 **REGRA DURA DE ENTREGÁVEL (regra de 06/12/2026):** em qualquer geração de entregável em imagem: avaliar o prompt → gerar 1 página de cada tipo → **passar para a pessoa revisar e esperar o OK** → só então o lote em fatias. Detalhe em `_skills/low-entregavel/SKILL.md` § «REGRA DURA E PERMANENTE». Vale mesmo com «faz você diretamente» e crédito recarregado.
 
 **REFERÊNCIA NO IDIOMA CERTO (regra de 06/12/2026):** se a página/imagem de referência está em outro idioma, o 1º trabalho é montar as próprias referências no idioma certo (1 imagem-guia por tipo, aprovada pela pessoa) e gerar o resto em cima delas; nunca usar a ref de outro idioma para gerar o texto final. `_skills/low-entregavel/SKILL.md` § PASSO 0.
+
+**Gates do entregável em imagem (regra de 06/12/2026):** guia aprovada por tipo · OCR (`conferir-pagina.py`) · lote só com confirmação explícita (páginas + créditos) · nunca regerar sozinho · texto nunca por código (dividir em 2 páginas). Detalhe: `low-entregavel/SKILL.md` no topo das «Regras fixas».
+
+**Espelhar produto validado para outro país (regra de 06/12/2026): o visual NUNCA muda**; muda só idioma/texto/mercado. Entregável em imagem: testar 2 jeitos com 1 página (A direto com a página da origem; B base sem texto + texto novo). `low-entregavel/SKILL.md` § «ESPELHAR PRODUTO VALIDADO».

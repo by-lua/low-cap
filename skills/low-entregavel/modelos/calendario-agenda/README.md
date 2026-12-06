@@ -13,3 +13,10 @@ Copiados do caso Oferta Exemplo E (06/12/2026). Servem de ponto de partida; troc
 - Fluxo obrigatório: teste de 1 página de CADA tipo → revisão da pessoa → lote em fatias (ver SKILL § REGRA DURA).
 
 - **PASSO 0:** a referência tem de estar no idioma certo. Os geradores usam `refs-guia-<idioma>/guia-<tipo>.png` (aprovada) e só caem na origem se a guia não existe.
+
+## Scripts de portão (regra de 06/12/2026)
+- `lote-comum.sh`: portão comum (custo, saldo KIE, guia aprovada, `CONFIRMADO`).
+- `gerar-lote-paginas.sh <oferta> <paralelo> [--teste <n> | --regenerar a,b]` e `gerar-lote-bonus.sh` (mesma forma). Sem opção = só o que falta. `--teste` = 1 página com a ref da origem.
+- `aprovar-guia.sh <oferta> <tipo> <png>`: só depois do OK da pessoa; grava `APROVADAS.txt`.
+- `conferir-pagina.py <png|pasta> <prompt|pasta>`: OCR.
+- `aprovar-pagina.sh <oferta> <nome> <destino em ENTREGA>`: exige OCR aprovado + `OK_DA_PESSOA=sim`; é o único caminho para `produto/ENTREGA/`.

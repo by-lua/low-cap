@@ -57,3 +57,12 @@ texto no idioma antigo · ☐ referências do `site/` sem arquivo faltando · �
 
 ## Referência de imagem no idioma certo (regra de 06/12/2026)
 Oferta espelho de outro idioma: as imagens de referência da origem (páginas, capas, bónus) estão no idioma ANTIGO e levam as palavras dele para a imagem nova. Antes de gerar o entregável, montar as **imagens-guia no idioma novo** (1 por tipo, aprovada pela pessoa) e gerar o resto em cima delas. Regra completa: `_skills/low-entregavel/SKILL.md` § PASSO 0 e § IMAGEM-GUIA.
+
+## ⛔ ESPELHAR PRODUTO VALIDADO PARA OUTRO PAÍS: O VISUAL NUNCA MUDA (regra de 06/12/2026)
+**Produto que já roda em outro idioma (ES, FR…) e vai para outro país é o MESMO produto, não uma criação nova.** Mesma ideia da modelagem de produto alheio: a imagem de referência do produto é o modelo visual e a gente só troca o que o mercado novo exige.
+- **Visual = o da página aprovada da origem, idêntico:** ilustrações, cores, ornamentos, moldura, faixas, caixas, layout. **Proibido** redesenhar, «melhorar», descrever o visual de cabeça, inventar paleta ou elemento (erro de 06/12: a guia da agenda saiu em estilo chapado diferente porque o prompt era quase só texto e descrevia o visual com palavras).
+- **Muda só:** o idioma/texto (já adaptado culturalmente no `produto/texto/`), e o que o mercado obrigar.
+- **Dois jeitos, testar os dois com 1 página cada e ficar com o que funcionar melhor (regra de 06/12):**
+  - **A — direto:** anexar a página aprovada e pedir: «esta é a minha página aprovada, hoje em <idioma origem>; refaz idêntica, em tudo igual no visual, mudando só o idioma: todo texto em <idioma novo>, exatamente o texto abaixo». Prompts `direto-*.txt` do `gerar_prompts.py`.
+  - **B — base sem texto:** (1) a partir da página da origem, gerar a mesma página **sem nenhum texto** (caixas e faixas vazias, ilustração igual) = base; (2) anexar a base e pedir só o texto novo nas áreas vazias. Prompts `base-*.txt` (passo 1) e `norte-*.txt` (passo 2). Vantagem: a ref não tem palavra nenhuma para copiar.
+- A base sem texto, uma vez boa e aprovada pela pessoa, é a «imagem-guia» do tipo (`refs-guia-<idioma>/`). Detalhe de gates: `low-entregavel` § «OS 5 GATES».
