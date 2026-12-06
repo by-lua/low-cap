@@ -194,7 +194,25 @@ A tela `/integracoes` mostra "Perfil interno do Connect" com uma lista de pendê
 
 Mesma tela também exibe canais (Canal A–E, PagSeguro International, Movantis) e status como `TEST` / `PENDENTE`. Não leia esses rótulos como impedimento sem confirmar com o suporte: a nomenclatura é interna e engana.
 
-## Routing real desta conta (produção, 08/09/2026)
+## ATUALIZAÇÃO 06/12/2026 — releitura do painel e da API (vale mais que a tabela de setembro abaixo)
+
+Lido com a sessão logada do perfil `zenith`, em `/integracoes-zenith` (produto "Payments API", 1 credencial ativa) e conferido por `GET /integrations/payment-methods` (só leitura). O painel mostra "6 contextos liberados" e a API concorda:
+
+| País | Moeda | Formas e limites reais (menor → maior, moeda local) |
+|---|---|---|
+| Argentina | ARS | transferência CVU 0,01 – 20.000.000 |
+| Colômbia | COP | PSE, Bre-B/Llave, Nequi: 10.000 – 20.000.000 |
+| Índia | INR | UPI 200 – 50.000 |
+| México | MXN | **OXXO 0,01 – 1.000** (teto baixo!), **SPEI** 0,01 – 20.000.000. **CoDi NÃO aparece** nesta conta |
+| Peru | PEN | transferência, Yape, Plin, dinheiro: 0,01 – 20.000.000 |
+| Filipinas | PHP | GCash, Maya: 300 – 50.000 |
+
+- **Europa/Portugal/MB WAY: NÃO liberado.** A tela de login anuncia "Europa e Reino Unido", mas o routing da conta não tem nenhum contexto europeu, e a API devolve lista vazia para PT, ES, FR, DE, IT, IE, NL (EUR), GB (GBP) e BR (BRL). Para ter MB WAY seria preciso pedir liberação ao suporte da Zenith; hoje não existe.
+- OXXO com teto de MX$ 1.000: venda maior não passa; o catálogo em tempo real (`amountLimits`) é a fonte, nunca o código.
+- SPEI exige RFC, data e país de nascimento do comprador (a tela do Checkout Global ainda não coleta, por isso ficou de fora da integração).
+- Integração no Checkout Global feita em 06/12/2026 (item 148): gateway `zenith`, colunas `zenith_api_key`/`zenith_api_secret_enc`, webhook `/api/webhooks/cg/zenith/<conta>` (HMAC de `timestamp.corpo`, 300 s), sem sandbox no ensaio, nenhuma forma ligada sozinha. Código: `web/lib/cg-payment-zenith.ts`.
+
+## Routing real desta conta (produção, 08/09/2026 — superada pela atualização acima)
 
 Lido em `/integracoes-zenith`, país por país. Isto é o que a conta `contact@<seu-dominio>` tem — não o catálogo da doc:
 
