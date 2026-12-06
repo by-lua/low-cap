@@ -11,7 +11,9 @@ import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
-OFERTAS = RAIZ / 'OFERTAS'
+OFERTAS = RAIZ / 'OFERTAS'          # ofertas da pessoa (<SÓCIO>/<EMPRESA>)
+<ORGANIZAÇÃO> = RAIZ / 'LOW-<ORGANIZAÇÃO>-NOVA'       # ofertas <ORGANIZAÇÃO> (parceria)
+PASTAS = [OFERTAS, <ORGANIZAÇÃO>]            # fonte da verdade das pastas de oferta: o disco, lido toda vez
 ARQ = RAIZ / '_arquivo/memoria-antiga-2026-10-30'
 
 ETAPAS = {
@@ -43,10 +45,19 @@ def mostra(p, limite=None):
     return True
 
 
+def lista_ofertas(pasta):
+    if not pasta.exists():
+        return []
+    return [d for d in sorted(pasta.iterdir()) if d.is_dir() and not d.name.startswith(('-', '.', '_')) and d.name != 'OFERTAS']
+
+
 def acha_oferta(q):
     alvo = norm(q).replace('-', ' ').split()
-    achadas = [d for d in sorted(OFERTAS.iterdir()) if d.is_dir() and all(t in norm(d.name).replace('-', ' ') for t in alvo)]
-    return achadas
+    todas = [d for p in PASTAS for d in lista_ofertas(p)]
+    exato = [d for d in todas if d.name == q]
+    if exato:
+        return exato
+    return [d for d in todas if all(t in norm(d.name).replace('-', ' ') for t in alvo)]
 
 
 def main():
@@ -61,7 +72,8 @@ def main():
         else:
             print(f'\n⛔ oferta "{args[0]}": {len(achadas)} resultados — use o slug exato.')
     if not oferta:
-        print('\nOfertas:', ', '.join(d.name for d in sorted(OFERTAS.iterdir()) if d.is_dir()))
+        for p in PASTAS:
+            print(f'\nOfertas em {p.name}/ (lido do disco agora):', ', '.join(d.name for d in lista_ofertas(p)) or '—')
     else:
         s = oferta.name
         print(f'\n===== OFERTA {s} =====')
