@@ -98,3 +98,8 @@ Pasta com as 4 saídas, folha de comparação e script: `oferta-exemplo-e/criati
 
 ## Teste do entregável PT (agenda de abril, 06/12/2026): modelos do KIE comparados com o ChatGPT
 Mesma página da ES de ref e mesmo prompt longo. `gpt-image-2` (10 cr): 4 rótulos em espanhol. `nano-banana-2` 2K (12 cr, pedido simples): «Preguntas» + 2 palavras. **`gpt-image-2-5-flare-image-to-image` 2K (10 cr, 1776×2368): rótulos certos; erra o í de «saíres», deixa resíduo de letras, não redesenha ícones.** ChatGPT (GPT Playwright, 0 cr): rótulos certos, ícones redesenhados, 2 acentos errados, 1055×1491. `*-text-to-image` não recebem referência. Entregável fica no GPT Playwright; KIE = flare 2.5.
+
+## ⛔ Grok vídeo: SEMPRE 720p; nenhuma geração sem a autorização da pessoa (regra de 06/12/2026)
+- **Vídeo (Grok Imagine Video 1.5 image-to-video) é SEMPRE 720p.** Nunca 1080p, nunca 480p, a menos que a pessoa peça 1080p com todas as letras. O KIE também recusa 1080p em imagem→vídeo («1080p is only supported for text-to-video…»), então teste de 1080p é crédito e tempo jogados fora.
+- **Nada é gerado sem a pessoa mandar**: nem imagem, nem clipe, nem «teste rápido», nem comparação de resolução/modelo para «entender um problema». Pergunta de diagnóstico («o que houve?») se responde olhando os arquivos que já existem. Qualquer geração nova: dizer custo e tempo e esperar o «pode».
+- Texto pequeno de página some no clipe do Grok (o modelo refaz cada quadro): isso é limitação conhecida, não motivo para subir a resolução. Soluções (cortar no começo do clipe, colar o still por cima das páginas) são decisão dela.

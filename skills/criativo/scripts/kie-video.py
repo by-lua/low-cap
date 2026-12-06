@@ -5,6 +5,14 @@ Chave: KIE_API_KEY no ambiente. Custo = duracao x taxa (720p ~5,5 cr/s real; tab
 Caminhos entram por argumento (pasta com espaco ok)."""
 import sys, os, json, base64, subprocess, urllib.request
 pf, img, out, dur = sys.argv[1:5]; res = sys.argv[5] if len(sys.argv) > 5 else "720p"; asp = sys.argv[6] if len(sys.argv) > 6 else "9:16"; audio = (len(sys.argv) > 7 and sys.argv[7] == "com")
+def _aprovado(img):
+    d = os.path.dirname(os.path.realpath(img))
+    for _ in range(4):
+        if os.path.exists(os.path.join(d, "APROVADO-PESSOA.txt")): return True
+        d = os.path.dirname(d)
+    return False
+if not _aprovado(img): sys.exit("RECUSADO (TRAVA, pessoa 06/12/2026): imagens antes do video. Mostre as imagens a pessoa e so crie APROVADO-PESSOA.txt (na pasta da imagem ou ate 3 niveis acima) depois do OK dela por escrito.")
+if res != "720p": sys.exit("RECUSADO: video Grok e SEMPRE 720p (regra, 06/12/2026). Outra resolucao so com ordem expressa dela; edite esta trava so se ela mandar.")
 key = os.environ["KIE_API_KEY"]; taxa = {"480p": 2.4, "720p": 5.5, "1080p": 8}[res]
 mime = "image/png" if img.lower().endswith(".png") else "image/jpeg"
 b64 = "data:%s;base64,%s" % (mime, base64.b64encode(open(img, "rb").read()).decode())
