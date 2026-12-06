@@ -73,7 +73,7 @@ fixa, não derivada da âncora:
   4.900–5.900.
 - **Oferta de membro AR:** mesma lógica da escada em euro — **1 degrau ARS abaixo do MENOR preço do item no
   funil, piso 2.900**; cálculo e regra de « nunca subir » em §5.
-- **Vale para ofertas AR antigas** (front 7.900 / 14.900). **Ofertas novas seguem os planos e bumps da §4d e §4b (06/12/2026)**, que ficam acima do teto 5.900; o piso 2.900 continua valendo.
+- **Planos AR novos (06/12/2026):** os fronts dos 3 planos da §4d passam de 5.900, mas **o teto 5.900 vale para todo bump AR** (§4b); o piso 2.900 continua valendo.
 - **Front/oferta principal AR não muda:** continua o preço local medido no checkout (§2.1). A escada acima vale
   só para as peças do funil; acima de 5.900 a convenção local segue terminando em 900 (7.900, 9.900, 14.900…).
 
@@ -114,61 +114,76 @@ Regras que acompanham a escada:
 - **Piso e oferta final podem empatar em preço**; o que diferencia é **escopo**, nunca desconto.
 - **App/assinatura não é degrau:** não ocupa U1 nem U2 (regra Escada, `PECAS-DO-FUNIL.md` §0.3).
 
-## 4b · Preços de order bump (regra de 27/11/2026; reprecificado em 06/12/2026 sobre os planos novos da §4d)
+## 4b · Preços de order bump (regra de 27/11/2026; refeito em 06/12/2026 sobre as escadas da §4d)
 
-**Como se chegou nos valores (base = a tabela de 27/11):** a coluna Básico/Saída não mudou (os planos Básico e Saída de EUR não mudaram). Nas colunas Upgrade e Completo, o bump segue o ticket do checkout: Básico/Saída ≈ 45–65 % do front, Upgrade ≈ 33–55 %, Completo ≈ 30–47 %. O bump de Upgrade é sempre **Popup completo − Básico**, arredondado para baixo ao degrau ,90, para que o caminho do bump feche no mesmo total do popup.
+**Regra (06/12/2026):** o checkout **Upgrade e o Completo levam os MESMOS bumps** (a mesma coluna), em todas as escadas e planos. O bump de **Upgrade para o Completo** fica no piso (**2,90** em moeda forte, **2.900** em ARS), só no Básico e na Saída. A coluna Básico/Saída segue o ticket do Básico (≈ 45–65 % do front); a coluna Upgrade = Completo segue ≈ 33–55 % do front do Upgrade.
 
-**Oferta EUR — €**
+**€ e US$ levam o MESMO número em cada escada** (só muda o símbolo).
+
+**Teto AR (regra de 06/12/2026): nenhum bump em ARS passa de 5.900**, em qualquer plano (os fronts dos planos podem passar; o bump não).
+
+**Escada barata — € ou US$** (fronts 5,90 · 8,90 · 14,90; saída 4,90)
 
 | Order bump | Básico e Saída | Checkout Upgrade | Completo |
 |---|---:|---:|---:|
 | Upgrade para o Completo | **2,90** | — | — |
-| Individual | 2,90 | 2,90 | 4,90 |
-| Kit | 2,90 | 3,90 | 5,90 |
-| App vitalício | 3,90 | 4,90 | 6,90 |
+| Individual | 2,90 | 2,90 | 2,90 |
+| Kit | 2,90 | 3,90 | 3,90 |
+| App vitalício | 3,90 | 4,90 | 4,90 |
 
-**Oferta USD — US$**
+**Escada cara — € ou US$** (fronts 7,90 · 12,90 · 19,90; saída 6,90) *(tabela da pessoa, 06/12/2026)*
 
 | Order bump | Básico e Saída | Checkout Upgrade | Completo |
 |---|---:|---:|---:|
-| Upgrade para o Completo | **4,90** | — | — |
-| Individual | 3,90 | 4,90 | 5,90 |
-| Kit | 3,90 | 5,90 | 7,90 |
-| App vitalício | 4,90 | 6,90 | 8,90 |
+| Upgrade para o Completo | **2,90** | — | — |
+| Individual | 3,90 | 4,90 | 4,90 |
+| Kit | 3,90 | 5,90 | 5,90 |
+| App vitalício | 4,90 | 6,90 | 6,90 |
 
-**Argentina da oferta EUR — ARS**
+**Argentina — 3 planos (regra de 06/12/2026):** o mais barato de todos, o intermediário (segue a escada de 5,90) e o mais caro (segue a escada de 7,90).
+
+**AR mais barata — ARS** (fronts 7.900 · 12.900 · 16.900; saída 6.900)
 
 | Order bump | Básico e Saída | Checkout Upgrade | Completo |
 |---|---:|---:|---:|
 | Upgrade para o Completo | **2.900** | — | — |
-| Individual | 4.900 | 4.900 | 6.900 |
-| Kit | 4.900 | 5.900 | 7.900 |
-| App vitalício | 6.900 | 7.900 | 8.900 |
+| Individual | 3.900 | 4.900 | 4.900 |
+| Kit | 3.900 | 5.900 | 5.900 |
+| App vitalício | 4.900 | 5.900 | 5.900 |
 
-**Argentina da oferta USD (mais baixa) — ARS**
+**AR intermediária (segue 5,90) — ARS** (fronts 10.900 · 13.900 · 19.900; saída 8.900)
 
 | Order bump | Básico e Saída | Checkout Upgrade | Completo |
 |---|---:|---:|---:|
-| Upgrade para o Completo | **4.900** | — | — |
-| Individual | 3.900 | 4.900 | 5.900 |
-| Kit | 3.900 | 5.900 | 6.900 |
-| App vitalício | 4.900 | 6.900 | 7.900 |
+| Upgrade para o Completo | **2.900** | — | — |
+| Individual | 4.900 | 4.900 | 4.900 |
+| Kit | 4.900 | 5.900 | 5.900 |
+| App vitalício | 5.900 | 5.900 | 5.900 |
 
-- **GBP e outras moedas fortes:** sem tabela própria da pessoa; usam a coluna da oferta EUR no mesmo nominal. Demais moedas locais: degraus equivalentes pela posição, como na §2–3.
+**AR mais cara (segue 7,90) — ARS** (fronts 14.900 · 19.900 · 26.900; saída 12.900) *(proposta de 06/12/2026, derivada pela razão entre as escadas €; a pessoa não mandou estes valores: confirmar)*
+
+| Order bump | Básico e Saída | Checkout Upgrade | Completo |
+|---|---:|---:|---:|
+| Upgrade para o Completo | **2.900** | — | — |
+| Individual | 4.900 | 4.900 | 4.900 |
+| Kit | 5.900 | 5.900 | 5.900 |
+| App vitalício | 5.900 | 5.900 | 5.900 |
+
+- **GBP e outras moedas fortes:** sem tabela própria da pessoa; usam o mesmo nominal da escada escolhida. Demais moedas locais: degraus equivalentes pela posição, como na §2–3.
 - O bump de upgrade aparece somente no Básico e na Saída que entrega o Básico. Ele fica primeiro e desmarcado. Checkouts que já entregam o Completo ficam sem esse bump. Nunca o inclua no Completo por engano. Confira cada checkout e cada versão publicada (desktop e celular): Básico, Saída, Upgrade e Completo. Confirme que o Completo não contém o bump de Upgrade e que preços e ordem batem com a coluna correspondente.
 - Exiba os bumps elegíveis do menor ao maior preço, conforme a coluna do checkout.
-- Valores novos são **padrão de teste**: ajustar pelo resultado (taxa de aceite do bump por coluna). Ofertas já no ar não são reprecificadas sem pedido da pessoa.
+- Valores novos são **padrão de teste**: ajustar pelo resultado. Ofertas já no ar não são reprecificadas sem pedido da pessoa.
 - Preço-âncora e descrição seguem a skill `low-funil`.
 
 ## 4c · Oferta de saída POR NÍVEL DE CHECKOUT (regra de 03/12/2026)
 
 Vale para QUALQUER saída, seja **popup do checkout externo ou do nosso**, **oferta de saída**, **roleta** e **back-redirect** (`retour.html`): a saída **baixa um nível a partir do checkout em que a pessoa está**.
 
-| Checkout em que a pessoa está | Para onde a saída leva | EUR | USD | ARS (oferta EUR) | ARS (oferta USD) |
-|---|---|---:|---:|---:|---:|
-| **Completo** | oferta de **Upgrade** (= Popup completo) | **8,90** | **12,90** | **13.900** | **12.900** |
-| **Upgrade** | oferta de **saída do Básico** | **4,90** | **6,90** | **8.900** | **6.900** |
-| **Básico** | oferta de **saída do Básico** | **4,90** | **6,90** | **8.900** | **6.900** |
+| Checkout em que a pessoa está | Para onde a saída leva | € = US$ barata | € = US$ cara | AR mais barata | AR intermediária | AR mais cara |
+|---|---|---:|---:|---:|---:|---:|
+| **Completo** | oferta de **Upgrade** (= Popup completo) | **8,90** | **12,90** | **12.900** | **13.900** | **19.900** |
+| **Upgrade** | oferta de **saída do Básico** | **4,90** | **6,90** | **6.900** | **8.900** | **12.900** |
+| **Básico** | oferta de **saída do Básico** | **4,90** | **6,90** | **6.900** | **8.900** | **12.900** |
 
 - A regra é a mesma na **roleta/popup de saída** e no **back-redirect**: as duas levam ao mesmo destino do nível do checkout.
 - Os valores vêm dos planos da §4d (Popup completo e Saída). Antes de 06/12/2026 eram 7,90 (Upgrade) e 4,90 (Saída) em moeda forte. Outras moedas locais: derivar pela §2; Brasil: equivalente por posição na escada (§3), nunca por câmbio.
@@ -176,29 +191,29 @@ Vale para QUALQUER saída, seja **popup do checkout externo ou do nosso**, **ofe
 - Palavras da pessoa: «a nível de checkout, seja popup do checkout externo ou do nosso, a oferta de saída ou da roleta: no Completo vai pra de upgrade, que seria 7,90; no Upgrade vai pra de 4,90, a de saída do Básico; e no Básico vai pra 4,90; todas, em caso de back redirect e essa de saída, assim baixa a nível de checkout».
 - **A confirmar com a pessoa:** como isso convive com oferta de plano único (ex.: Oferta Exemplo D, R$ 37,90 com saída R$ 19,90 por roleta, onde não há Básico/Upgrade): plano único segue a decisão da própria oferta.
 
-## 4d · Preços dos planos por oferta (regra de 06/12/2026)
+## 4d · Preços dos planos (regra de 06/12/2026): 2 escadas em moeda forte e 3 planos na Argentina
 
-Substitui o padrão de teste de 08/11/2026 (Básico 5,90 · Completo 12,90 · Popup 7,90 · Saída 4,90; dólar igual ao euro) e o front AR 7.900 / 14.900 **para ofertas novas**. Ofertas já no ar mantêm o preço delas até a pessoa pedir. "Popup completo" é o Completo oferecido no clique do Básico (checkout Upgrade).
+**Moeda forte: 2 escadas, barata e cara.** Em cada uma, **€ e US$ levam o mesmo número** (só troca o símbolo). Elas substituem o padrão de teste de 08/11/2026 (Básico 5,90 · Completo 12,90 · Popup 7,90 · Saída 4,90) **para ofertas novas**. Ofertas já no ar mantêm o preço até a pessoa pedir. "Popup completo" é o Completo oferecido no clique do Básico (checkout Upgrade).
 
-**Oferta EUR**
-
-| Etapa | EUR | ARS (Argentina) |
+| Etapa | Escada barata (€ = US$) | Escada cara (€ = US$) |
 |---|---:|---:|
-| Básico | € 5,90 | 10.900 |
-| Popup completo | € 8,90 | 13.900 |
-| Completo | € 14,90 | 19.900 |
-| Saída | € 4,90 | 8.900 |
+| Básico | 5,90 | 7,90 |
+| Popup completo | 8,90 | 12,90 |
+| Completo | 14,90 | 19,90 |
+| Saída | 4,90 | 6,90 |
 
-**Oferta USD** (dólar deixa de repetir os números do euro)
+**Argentina: 3 planos em ARS.** O mais barato de todos; o intermediário, que segue a escada de 5,90; e o mais caro, que segue a escada de 7,90.
 
-| Etapa | USD | ARS (Argentina, mais baixo) |
-|---|---:|---:|
-| Básico | US$ 7,90 | 7.900 |
-| Popup completo | US$ 12,90 | 12.900 |
-| Completo | US$ 19,90 | 16.900 |
-| Saída | US$ 6,90 | 6.900 |
+| Etapa | AR mais barata | AR intermediária (segue 5,90) | AR mais cara (segue 7,90) |
+|---|---:|---:|---:|
+| Básico | 7.900 | 10.900 | 14.900 * |
+| Popup completo | 12.900 | 13.900 | 19.900 * |
+| Completo | 16.900 | 19.900 | 26.900 * |
+| Saída | 6.900 | 8.900 | 12.900 * |
 
-- Esses valores são os preços de plano. Os degraus 6,90 e 8,90 são extras (§1).
+\* **Proposta, a confirmar com a pessoa:** a coluna "mais cara" não veio pronta. Derivei da intermediária pela razão entre as escadas € (7,90/5,90 no Básico, 12,90/8,90 no Popup, 19,90/14,90 no Completo, 6,90/4,90 na Saída), arredondando ao final 900. Os valores da barata e da intermediária são os que a pessoa mandou.
+
+- Os degraus 6,90 e 8,90 são extras (§1). A pessoa escolhe a escada (e o plano AR) de cada oferta nova; sem escolha dela, perguntar qual.
 - Order bump de cada plano: §4b. Oferta de saída por nível de checkout: §4c.
 - Preço local fora da Argentina: continua derivado pela §2 (medir no checkout), com o aviso cinza de `PRECO-MOEDA-LOCAL.md`.
 

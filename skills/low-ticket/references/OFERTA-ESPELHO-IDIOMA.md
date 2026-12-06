@@ -66,3 +66,6 @@ Oferta espelho de outro idioma: as imagens de referência da origem (páginas, c
   - **A — direto:** anexar a página aprovada e pedir: «esta é a minha página aprovada, hoje em <idioma origem>; refaz idêntica, em tudo igual no visual, mudando só o idioma: todo texto em <idioma novo>, exatamente o texto abaixo». Prompts `direto-*.txt` do `gerar_prompts.py`.
   - **B — base sem texto:** (1) a partir da página da origem, gerar a mesma página **sem nenhum texto** (caixas e faixas vazias, ilustração igual) = base; (2) anexar a base e pedir só o texto novo nas áreas vazias. Prompts `base-*.txt` (passo 1) e `norte-*.txt` (passo 2). Vantagem: a ref não tem palavra nenhuma para copiar.
 - A base sem texto, uma vez boa e aprovada pela pessoa, é a «imagem-guia» do tipo (`refs-guia-<idioma>/`). Detalhe de gates: `low-entregavel` § «OS 5 GATES».
+
+
+> **Antes de espelhar qualquer ativo (06/12/2026):** inventário de mercado — `ADAPTACAO-CULTURAL-MERCADO.md` § PASSO 0 e `scripts/varrer-marcas-mercado.py`. O que só existe na origem (hemisfério, voseo, mate, bandeira, «celular») se TIRA, não se renomeia.

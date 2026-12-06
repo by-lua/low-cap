@@ -7,6 +7,14 @@ Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pess
 - **Conteúdo passa a ser do mercado, por ordem expressa da pessoa:** datas, feriados, tradições, plantas, comida, lugares, figuras folclóricas, fuso. Cada diferença de contagem tem justificativa escrita no relatório.
 - Sem ordem expressa da pessoa de adaptar, vale só a tradução fiel (`OFERTA-ESPELHO-IDIOMA.md`). A pessoa pode limitar o alcance («calendário e agenda para Portugal mesmo»); o resto segue espelho.
 
+## PASSO 0 — INVENTÁRIO DE MERCADO, antes de qualquer geração (regra de 06/12/2026: «internacionalizar uma oferta, isso era pra ser óbvio»)
+**Buraco que existia:** esta skill cuidava do TEXTO (calendário, agenda, bónus) mas não mandava varrer **todo ativo da origem** (imagem do site, capa, foto, vídeo, painel, página A4, checkout) à procura do que só existe no mercado de origem. O hemisfério («Edição Norte y Sur», «Rueda del Sur»), o voseo, o mate, a bandeira e o «celular» ficaram dentro das imagens e só apareceram quando a pessoa viu o resultado. Regra: **internacionalizar = decidir o que muda ANTES de gerar, não corrigir depois.**
+1. **Inventariar** cada ativo da origem (abrir imagem por imagem e vídeo por quadro; ler o `site/`, o painel, os criativos, os bónus) e listar numa tabela `trabalho/INVENTARIO-MERCADO.md`: ativo · o que só vale na origem · o que fazer (TIRAR / TROCAR / MANTER).
+2. **Categorias que sempre se procuram:** hemisfério e estação (e tudo o que depende dele: «edição Norte y Sur», mês↔estação, bandeira de data); regionalismo e voseo (celular/telemóvel, colectivo, heladera, «prendé»); objetos e comida locais (mate, bombilla); bandeiras e símbolos nacionais; moeda, preço, fuso e hora; feriados e datas locais; unidades, formato de data e papel (A4/Letter); nomes de pessoa, cidade e empresa; plataforma de pagamento e meios locais; leis e garantias do país; sotaque e vocabulário da voz (narração, legenda); a PESSOA em cena (a expert do mercado novo).
+3. **Conceito que NÃO existe no destino é TIRADO, nunca renomeado.** «Edição Norte y Sur» num país só do hemisfério norte não vira «Edição Roda do Norte»: sai a escolha de edição (faixa trocada por «Edição Portugal» ou removida). Trocar o nome do conceito mantém o conceito, e foi o erro de 06/12.
+4. **Rodar o varredor de texto** `scripts/varrer-marcas-mercado.py <pasta da oferta> --origem es|fr` antes de gerar (cobre `.md`, prompts e `.html`; imagem se vê a olho, por recorte).
+5. **Mostrar o inventário à pessoa junto do plano** (custo, quantidade) e só gerar depois do OK. Ativo sem linha no inventário não se gera.
+
 ## Passo a passo (nesta ordem)
 1. **Gravar o pedido literal** em `pesquisa/da-pessoa/<data>-pedido.md` (e a foto/expert que ela mandar).
 2. **Fazer backup dos textos** em `produto/texto/_antes-<adaptacao>-<data>/` antes de editar.
