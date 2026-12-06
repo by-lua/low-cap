@@ -122,3 +122,7 @@ Regras:
 2. **A ficha de cena traz POSE DA CABEÇA explícita** (ângulo, inclinação, olhar), no referencial da imagem: frontal e nivelada · virada ~35° para a direita/esquerda do quadro · inclinada (roll) para um lado com queixo baixo · olhando de baixo para cima · de perfil 3/4. Duas peças da mesma leva nunca repetem a cabeça.
 3. Idealmente a persona tem uma ref **frontal neutra** além da atual (identidade sem pose).
 4. Antes de mostrar à pessoa: lado a lado das peças da leva, conferir que cabeça/ângulo/olhar variam.
+
+
+## Foto da pessoa = a expert (06/12/2026)
+Quando a pessoa manda uma foto dizendo «expert para <oferta>», ela já escolheu: copiar para `criativos/PERSONAGEM/<oferta>-personagem-base.png`, registrar OFICIAL em `ATIVOS.md` § 7 e seguir. Gerar variações só se ela pedir. Falta a voz PT/idioma e o UGC: marcar `FALTA — pessoa define`.

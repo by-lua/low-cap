@@ -1,6 +1,6 @@
 # Checkout próprio na Zenith — os três caminhos, e qual está realmente aberto
 
-Apurado em 08/09/2026 na conta `contact@<seu-dominio>` (seller "Pessoa De lima assis Store", KYC aprovado), lendo a doc **e** clicando o painel. Onde os dois discordam, o painel manda — e eles discordam.
+Apurado em 08/09/2026 numa conta com KYC aprovado (conta e seller em `LOW-TICKET/_memoria/contas-e-codigos.md`, seção "Zenith"), lendo a doc **e** clicando o painel. Onde os dois discordam, o painel manda — e eles discordam. **O routing desta página é o de setembro; o de 06/12/2026 está no `SKILL.md` e vale mais.**
 
 ## Onde sai a credencial
 

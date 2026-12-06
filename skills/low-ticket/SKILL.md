@@ -7,6 +7,7 @@ description: Porta de entrada e orquestradora do sistema LOW-TICKET (ofertas low
 
 Esta skill só diz **a ordem e quem chamar**. Regra de execução mora na filha/skill da etapa.
 Raiz: `<RAIZ-DO-KIT>` (fonte desta skill: `_skills/low-ticket/`).
+**Ofertas moram em DOIS lugares (regra de 06/12/2026):** `OFERTAS/<slug>/` (da pessoa) e `LOW-<ORGANIZAÇÃO>-NOVA/<slug>/` (<ORGANIZAÇÃO>). O `abrir.py` lê as duas; a lista real é o disco, nunca lista escrita.
 
 ## 1. Abrir — sempre primeiro
 
@@ -129,7 +130,7 @@ Regras:
 7. Imagem que mostra o produto = conferida contra o `OFICIAL` (cor, arte, texto) antes de mostrar à pessoa.
 
 ## 3. Regras que valem em toda etapa (só estas; o resto mora na filha)
-**Oferta espelho de idioma («é o mesmo produto do meu de <país>, só em outro idioma») = `references/OFERTA-ESPELHO-IDIOMA.md` (regra de 01/12/2026).** A oferta de origem é a fonte de texto, página e entregável; tudo é tradução fiel com diff contra a origem, e o revisor compara com ela. Edição derivada de OUTRA versão, página adaptada por troca de strings, arte/legais no idioma antigo ou pixel da origem herdado = reprovado. Caso real: Oferta Exemplo E.
+**Oferta espelho de idioma («é o mesmo produto do meu de <país>, só em outro idioma») = `references/OFERTA-ESPELHO-IDIOMA.md` (regra de 01/12/2026).** **Se a pessoa disser «não só traduza, adapte culturalmente» → `references/ADAPTACAO-CULTURAL-MERCADO.md` (06/12/2026): estrutura continua espelhada, conteúdo vira do mercado; hora local e feriados por script, âncora cultural por mês, briefing em arquivo, conferência do orquestrador antes de gerar imagem.** Scripts: `scripts/gerar-base-mercado.py` (hora local + feriados) e `scripts/conferir-adaptacao.py` (conferência). Delegação: caminhos absolutos no prompt; Codex sem cota → pane Claude (dizer à pessoa); conferir a origem intocada (`find -newermt`). A oferta de origem é a fonte de texto, página e entregável; tudo é tradução fiel com diff contra a origem, e o revisor compara com ela. Edição derivada de OUTRA versão, página adaptada por troca de strings, arte/legais no idioma antigo ou pixel da origem herdado = reprovado. Caso real: Oferta Exemplo E.
 - **Preço/deg e oferta de membro = `_skills/low-ticket/references/ESCADA-DE-PRECO.md` (fonte única, 23/11/2026).**
   Piso internacional **2,90**; degraus **2,90 → 3,90 → 4,90 → 5,90 → 7,90 → 9,90 → 12,90**; equivalência
   BR→internacional por **posição na escada** (não câmbio); oferta de membro = **1 degrau abaixo do MENOR preço do

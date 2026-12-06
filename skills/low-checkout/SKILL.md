@@ -49,6 +49,7 @@ nosso checkout **redireciona para um link da Hotmart**. Cada preço precisa exis
    traz a combinação (ex.: « Essencial + nicho + Kit Manuais »); tabela `combinação · oferta Hotmart · checkout próprio`
    gravada no `STATUS.md`. O bump marcado tem de liberar na área exatamente o que a combinação inclui (passo 4) e
    a conexão Trackeador tem de registrar front e bump em linhas separadas. Testar cada combinação sem pagar antes do tráfego.
+   **Reforço (regra de 06/12/2026):** é por isso que o redirecionamento já abre na Hotmart **com o valor cheio da combinação** (produto + variação + bumps marcados): a Hotmart não vê order bump em Portugal, então nenhuma combinação pode depender de bump escolhido lá. Crie as ofertas por **variação de produto** (Básico/Completo/Saída/Upgrade) × **combinação de bump** antes de ligar o redirecionamento. **A confirmar com a pessoa:** para cartão, o comprador pode ir à Hotmart direto (sem passar pelo nosso checkout)? Até ela confirmar, cartão segue pelo nosso checkout como os outros métodos.
    **Peças de upsell não viram combinação de entrada:** o produto de upsell (ex.: nicho, Egípcio, combo) não é
    criado como grupo de entrada; fica como produto/oferta própria para o funil de upsell e para a oferta de membro.
 3. **Webhooks (4 caminhos):** entrega e medição para o nosso checkout **e** para a Hotmart. Ligar o botão antes do

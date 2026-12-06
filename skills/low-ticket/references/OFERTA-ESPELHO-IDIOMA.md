@@ -48,3 +48,9 @@ O Codex entregou texto, página e visual «prontos» que a pessoa reprovou intei
 ☐ promessas da página × entrega · ☐ legais/termos/rodapé no idioma, sem gateway/pixel/moeda da origem · ☐ imagens sem
 texto no idioma antigo · ☐ referências do `site/` sem arquivo faltando · ☐ fuso/hemisfério registrados no `STATUS.md` ·
 ☐ revisor comparou com a origem.
+
+## Acréscimos do caso Oferta Exemplo E (06/12/2026)
+- **Conferência de página por contagem de blocos:** `section`, `h2`, `button`, `img`, `video`, `details` (FAQ) e `data-` da origem × novo. Diferença só onde há decisão registrada (ex.: pergunta «Norte ou Sul?» sai quando o mercado tem um hemisfério).
+- **Legais do mercado novo:** páginas novas no idioma (renomear arquivos e todas as ligações), entidade/NIF/morada/e-mail/gateway como `[A DEFINIR PELA PESSOA]`, revisão jurídica e faixa de cookies antes de ir ao ar. Nunca herdar pixel/gateway/domínio.
+- **Arte com texto do idioma antigo bloqueia ir ao ar:** lista em `trabalho/ARTE-PENDENTE.md` (abrir cada imagem; incluir fotos que mostram o hemisfério/edição errada e voseo na arte).
+- **Alcance maior que tradução:** se a pessoa mandar adaptar ao mercado, vale `ADAPTACAO-CULTURAL-MERCADO.md`.

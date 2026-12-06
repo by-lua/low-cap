@@ -44,7 +44,7 @@ Durante o levantamento, nenhuma fonte pública publicava prazo de saque:
 
 Continua valendo o alerta de leitura: o site anuncia "status em tempo real", que é a **tela** atualizando, não o dinheiro chegando.
 
-## Taxas (conta Pessoa De lima assis Store)
+## Taxas (conta lida em 08/09/2026; seller em `_memoria`)
 
 ### Métodos locais — confirmado pelo suporte, 08/09/2026
 

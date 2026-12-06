@@ -83,3 +83,12 @@ Gerador de prompts por oferta mora em `produto/lote-imagens/<lote>/gerar_prompts
 - **Capa/arte de bônus com fundo recortável:** `scripts/recortar-magenta.py <entrada.png> <saida.png>` (chroma key magenta com Pillow, sem numpy). Plugar na página só depois de ver o recorte sobre fundo claro.
 - **Peça global já existente em outra oferta (capa de bônus com texto do país):** conferir se carrega nome de país/região («Argentina», «Rueda del Sur») antes de reaproveitar; se carrega, refazer a capa (US$ 0,05) em vez de manter.
 - **Mídia final de bônus de fundo de tela:** 9:16 a 2K no KIE sai 1440×2560, melhor que o 1080×1920 pedido; manter ≥ 1080×1920.
+
+## Lições do entregável PT-PT no KIE (Oferta Exemplo E, 06/12/2026)
+- **Texto adaptado ANTES da imagem.** Se a pessoa vai mandar adaptar (`low-ticket/references/ADAPTACAO-CULTURAL-MERCADO.md`), não gerar página de teste antes: foram 20 créditos perdidos.
+- **Modelo de gerador e QA de prompts:** `modelos/calendario-agenda/` (gerador de prompts + `qa-prompts-entregavel.py`). Rodar o QA antes de gastar crédito; 0 erros = gera.
+- **Palavra do idioma da referência vaza para a imagem** («passos» saiu «pasos» porque a referência da ES estava em espanhol). Prevenção afirmativa no prompt: lista de grafias exatas da página («Exact … spellings: passos, bênção, …») + fita/texto grande «written exactly as». Refazer só a peça com erro, versão antiga em `_rev1/`.
+- **KIE não tem proporção A4:** `aspect_ratio 3:4` a 2K devolve 1536×2048; o A4 1240×1754 vai dito no prompt. Aceitar esse tamanho como o da ES (1086×1448 a 2K antigo).
+- **Prompt de agenda acima de ~600 palavras:** conferir a contagem das 8 caixas na imagem antes de aprovar.
+- **Custo medido:** GPT Image 2 2K = 10 créditos por página; 64 páginas de uma oferta com bônus ≈ 640 créditos. Conferir `kie-cli.mjs balance` e pedir recarga antes do lote.
+- **Calendário/agenda com hora e datas do mercado:** o gerador lê «Horas de Lisboa» e o ícone do país do texto aprovado; regerar prompts SEMPRE depois de qualquer mudança no texto e rodar o QA (0 erros) antes de pedir aprovação da página de teste. Avisos de prompt longo (>520 cal, >600 agenda) exigem conferir a contagem de blocos na imagem de teste.

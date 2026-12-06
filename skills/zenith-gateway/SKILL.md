@@ -1,11 +1,11 @@
 ---
 name: zenith-gateway
-description: Integrar, avaliar ou decidir sobre a Zenith (Zenith Pay / Zenith World / Zenith Global) — gateway de pagamento global com CNPJ brasileiro que oferece métodos locais em BR, MX, CO, PE, AR, PH e IN (PIX, boleto, SPEI, OXXO, PSE, Nequi, Yape, Plin, GCash, Maya, UPI). Cobre a Payments API e o Zenith Elements (auth, criar checkout, nextAction, webhooks assinados, idempotência, códigos de erro), o acesso ao painel seller pelo browser persistente, a tabela real de taxas/reserva/prazos e os riscos apurados da empresa. Use quando o pedido citar Zenith, zenithworld.com.br, zenithwld.com.br, Zenith Pay, Zenith Elements, checkout global, ou quando for comparar gateway para vender low ticket fora do Brasil.
+description: Integra, avalia ou opera a Zenith (Zenith Pay/World/Global, api.zenithworld.com.br) — gateway com CNPJ brasileiro que cobra métodos locais por API em AR, CO, MX, PE, PH e IN (hoje na conta: OXXO, SPEI, PSE, Bre-B, Nequi, Yape, Plin, transferência, UPI, GCash, Maya; sem cartão, sem MB WAY/Portugal, sem sandbox). Cobre Payments API, Elements, webhook assinado, erros, taxa 7,99% + R$5 com reserva e D+30, riscos, painel seller e a ligação no Checkout Global (cg gateway criar zenith, cg pagamento definir). Use quando o pedido citar Zenith, zenithworld, Zenith Elements ou comparar gateway para vender low ticket fora do Brasil.
 ---
 
 # Zenith — gateway global com CNPJ brasileiro
 
-Levantamento feito em 08/09/2026 na conta `contact@<seu-dominio>`. Números conferidos direto no painel e na doc oficial, não em material de venda.
+Levantamento feito em 08/09/2026 e **relido em 06/12/2026** (painel logado + `GET /integrations/payment-methods`). Números conferidos direto no painel e na doc oficial, não em material de venda. Conta, e-mail, perfil de navegador e variáveis desta máquina: `LOW-TICKET/_memoria/contas-e-codigos.md` → seção "Zenith". **Onde esta página e a seção "ATUALIZAÇÃO 06/12/2026" divergirem, vale a atualização.**
 
 ## Leia isto antes de integrar
 
@@ -32,19 +32,13 @@ O preço disso é alto e mal documentado. Antes de escrever qualquer linha de c�
 
 ## Acesso ao painel
 
-Perfil de browser persistente `zenith`, porta <PORTA>, já logado (sessão sobrevive a reboot).
+Use o perfil de navegador persistente da Zenith, já logado (sessão sobrevive a reboot): nome, porta, variáveis de login e
+2FA em `_memoria` (seção "Zenith"). Sempre pela variável de credencial, nunca literal.
 
-```bash
-~/.claude/bin/browsers.sh zenith          # sobe se estiver parado
-agent-browser --session zenith snapshot   # usa
-```
-
-Credenciais em `<COFRE-DE-CREDENCIAIS>`: `ZENITH_EMAIL`, `ZENITH_PASSWORD`.
-Carregue com `set -a; source <COFRE-DE-CREDENCIAIS>; set +a` e **sempre use a variável**, nunca o valor literal.
-
-**Login tem 2FA TOTP.** O fluxo automatizável vai até a tela do autenticador; o código de 6 dígitos precisa do humano. O Turnstile da Cloudflare valida sozinho nesse perfil — não trate como bloqueio.
-
-Ordem: abrir `/login` → preencher email e senha → esperar o Turnstile virar "Sucesso!" → clicar Entrar → pedir o TOTP ao usuário.
+**Login tem 2FA TOTP**: o fluxo automatizável vai até a tela do autenticador; o código de 6 dígitos precisa do humano. O Turnstile
+da Cloudflare valida sozinho no perfil persistente (não trate como bloqueio) e **falha no Chromium empacotado** do `agent-browser`
+(`Falha no Turnstile (600010)`; não é senha errada). Ordem: abrir `/login` → e-mail e senha → esperar o Turnstile virar "Sucesso!"
+→ Entrar → pedir o TOTP.
 
 **Rotas reais do painel** (conferidas no menu em 08/09/2026 — a doc da Zenith cita caminhos que dão 404):
 
@@ -156,21 +150,13 @@ HTTP 403  {"code":"ENVIRONMENT_NOT_ALLOWED",
            "message":"Environment is not allowed for this product"}
 ```
 
-Verificado em 09/09/2026 para MX/MXN (referência de suporte ZEN-AQESSPMK). O
+Verificado em 09/09/2026 para MX/MXN (referência do chamado de suporte em `_memoria`) e **de novo em 06/12/2026** (o ensaio do Checkout Global nunca cobra pela Zenith). O
 seletor de "País, moeda e ambiente" do painel também só lista entradas
 `production:*` nos seis países — o "Sandbox" que aparece no card do produto é
 rótulo estático, não ambiente disponível.
 
 Consequência: **a primeira cobrança tem que ser com dinheiro real**. Liberar
 sandbox exige chamado no suporte, com essa referência.
-
-## O login do painel trava fora do Chromium persistente
-
-O Chromium empacotado do `agent-browser` não passa no Turnstile do login:
-`Falha no Turnstile (600010)`, três tentativas, com desafio novo entre elas. Não
-é senha errada — as credenciais nem chegam a ser testadas. Use o perfil
-persistente do sistema (`~/.claude/bin/browsers.sh zenith`, porta <PORTA>), onde a
-sessão já fica logada.
 
 ## Credencial: onde ela realmente sai
 
@@ -212,35 +198,18 @@ Lido com a sessão logada do perfil `zenith`, em `/integracoes-zenith` (produto 
 - SPEI exige RFC, data e país de nascimento do comprador (a tela do Checkout Global ainda não coleta, por isso ficou de fora da integração).
 - Integração no Checkout Global feita em 06/12/2026 (item 148): gateway `zenith`, colunas `zenith_api_key`/`zenith_api_secret_enc`, webhook `/api/webhooks/cg/zenith/<conta>` (HMAC de `timestamp.corpo`, 300 s), sem sandbox no ensaio, nenhuma forma ligada sozinha. Código: `web/lib/cg-payment-zenith.ts`.
 
-## Routing real desta conta (produção, 08/09/2026 — superada pela atualização acima)
+## O que mudou entre 08/09 e 06/12/2026 no routing (fato, lido nas duas datas)
 
-Lido em `/integracoes-zenith`, país por país. Isto é o que a conta `contact@<seu-dominio>` tem — não o catálogo da doc:
+A tabela de 06/12 acima substitui a de 08/09. Diferenças e o que continua valendo:
 
-| País | Moeda | Métodos liberados |
-|---|---|---|
-| Argentina | ARS | `bank-transfer` (CVU, aceita origem CBU) |
-| México | MXN | `oxxo`, `spei`, `codi` |
-| Colômbia | COP | `pse`, `bre-b-llave`, `nequi` |
-| Peru | PEN | `bank-transfer`, `yape`, `plin`, `cash` |
-| Índia | INR | `upi` |
-| Filipinas | PHP | `gcash`, `maya` |
-
-**Cartão não existe em nenhum dos seis.** A doc chama `card` de "cobertura global condicionada à conta"; nesta conta a condição não foi atendida. Não prometa cartão sem reconferir esta tela.
-
-**Brasil não aparece** no routing da Payments API — PIX nesta conta sai pela rota separada `/api-sales/pix`.
-
-Argentina tem **só transferência por CVU**: nada de Mercado Pago, QR interoperável ou DEBIN, apesar de a doc listar os quatro. México não tem PayCash nem PayNet.
-
-Limites técnicos publicados: mín. 0,01 e máx. 20.000.000,00 na moeda local, é o teto genérico — mas **2 países têm mínimo REAL bem mais alto**, confirmado em `GET /integrations/payment-methods` (09/09/2026):
-
-| País | Moeda | Min real | Max real | Em US$ aprox. |
-|---|---|---|---|---|
-| Colômbia | COP | **10.000** | 20.000.000 | mín. ≈ US$2,50 — filtra micro-ticket |
-| Índia | INR | **200** | **50.000** | mín. ≈ US$2,40 |
-| Filipinas | PHP | **300** | **50.000** | mín. ≈ US$5,40 |
-| México/Argentina/Peru | MXN/ARS/PEN | 0,01 | 20.000.000 | mínimo técnico, na prática zero |
-
-Não prometa checkout de ticket muito baixo em CO/IN/PH sem checar contra esse mínimo — um produto de US$1 não passa.
+- **CoDi (MX) apareceu em 08/09 e não aparece em 06/12.** Uma integração de CoDi chegou a rodar em produção em 09/09 (receita em
+  (liberação retirada ou conta diferente), a confirmar com o suporte antes de prometer CoDi.
+- **Continua valendo:** cartão **não existe** em nenhum dos seis contextos (a doc chama de "cobertura global condicionada à
+  conta"; a condição não foi atendida); **Brasil não está na Payments API** (PIX sai pela rota separada `/api-sales/pix`, só BRL);
+  Argentina só **transferência por CVU** (sem Mercado Pago, QR interoperável ou DEBIN); México sem PayCash nem PayNet.
+- **Mínimos reais** (confirmados por `GET /integrations/payment-methods`): COP 10.000 (≈ US$2,50), INR 200 (≈ US$2,40), PHP 300
+  (≈ US$5,40); MX/AR/PE 0,01. **OXXO tem teto de MX$ 1.000** (venda maior não passa). Um produto de US$ 1 não passa em CO/IN/PH.
+  O catálogo em tempo real (`amountLimits`) é a fonte, nunca o código.
 
 ## Cobertura por país (catálogo da doc — não é o que a conta tem)
 
@@ -255,7 +224,7 @@ Não prometa checkout de ticket muito baixo em CO/IN/PH sem checar contra esse m
 | PH | GCash, Maya | link de 24h, fica `pending` até webhook |
 | IN | UPI | INR 200 a 50.000, rúpias inteiras |
 
-## Taxas reais da conta (confirmadas pelo suporte, 08/09/2026)
+## Taxas reais da conta (confirmadas pelo suporte, 08/09/2026; sem reconferência desde então)
 
 **Métodos locais** (PIX, boleto, SPEI, OXXO, PSE, Nequi, Yape, Plin, GCash, Maya, UPI) — **todos os países, mesma taxa**:
 
@@ -297,6 +266,56 @@ A conta tem 3 formas de gerar checkout — **cartão só existe numa delas, e s�
 | **Zenith Elements / Payments API** | `/integracoes-zenith` | Não — renderiza o routing real da conta (0 cartão internacional) | SDK embutido ou checkout próprio, todos os países |
 
 **Veredicto:** pra vender fora do Brasil com cartão, a Zenith não serve com esta conta — nenhum dos 3 produtos libera. Se precisar de cartão internacional, é outro gateway (Stripe não cobre método local BR-CNPJ fora do Brasil de qualquer forma — ver `references/RISCOS.md`).
+
+## Zenith no Checkout Global (item 148, PR #924 mergeado em 06/12/2026 12:43 UTC)
+
+Fonte: README do repo `trackeador-mvp` (`docs/gateways/zenith/`), código `web/lib/cg-payment-zenith.ts` e relatório da tarefa 148.
+**Estado em 06/12/2026 12:54 UTC:** código mergeado; a migration `0470_cg_zenith_gateway.sql` **ainda não aparecia no banco de
+produção** (deploy em curso: reconferir antes de usar). Nenhum pedido Zenith (teste ou real) existe em produção. Nenhuma forma ligada.
+
+Comandos (`trackeador --org <org> …`, CLI 1.65.0 ou mais novo):
+```
+cg conta guia zenith                                   # o que habilitar na Zenith
+cg gateway criar zenith --nome "<conta>"
+cg gateway credencial "<conta>" --secret-env VAR [--webhook-secret-env VAR2] ...   # zp_pub + zp_sec + senha do webhook; flags exatos em `cg help`; segredo NUNCA por argumento
+cg gateway metodos "<conta>"                           # só SINCRONIZA o catálogo; não liga forma
+cg pagamento definir MX oxxo --cadeia "<conta>"        # liga; depois: cg pagamento simular
+cg gateway manutencao "<conta>" oxxo ligar --motivo "..." [--pais MX]
+```
+- **A senha do webhook é escolhida por nós** (a Zenith não a gera): a MESMA senha vai na conta de recebimento daqui e no cadastro de
+  webhook do painel da Zenith, com a URL que o `cg conta guia zenith` mostra; sem isso a venda nunca é confirmada.
+- Colunas `zenith_api_key` (pública) e `zenith_api_secret_enc` (cifrada); webhook `/api/webhooks/cg/zenith/<conta>` no host do
+  PAINEL: HMAC SHA-256 de `timestamp.corpo`, janela de 300 s, e o valor e a moeda são conferidos por `GET` antes de pagar.
+- Valor em **menor unidade ×100 em todas as moedas**; `Idempotency-Key` = chave do pedido (1 retry técnico com a mesma chave e
+  corpo); nome **e sobrenome** reais obrigatórios; campos exigidos vêm do catálogo em tempo real.
+- Formas que o adaptador cobra: OXXO, CoDi, PSE, Bre-B, Nequi, transferência (AR e PE), Yape, Plin, dinheiro (PE), UPI, GCash, Maya.
+  **SPEI ficou de fora** (a Zenith exige RFC, data e país de nascimento e a tela do comprador não coleta a data).
+- As `instructions` que a Zenith devolve são texto de programador: a tela usa instruções próprias por forma. `nextAction`: OXXO
+  `voucher`; transferência `bank_transfer`; CoDi `qr_code` (o `code` é JSON, não copia-e-cola); PSE/Yape/Plin/UPI/Bre-B/dinheiro
+  `redirect` (link exato, nunca reescrever); GCash/Maya `redirect` com expiração em 24 h (`presentation.expiresAt`); Nequi
+  `app_approval`.
+- **Sem sandbox:** o primeiro teste real é decisão da pessoa (e dinheiro real). **Estorno por API não existe**: devolução só no
+  painel da Zenith. Cancelamento: `POST /api/cg/payment-orders/<token>/cancel`.
+- Recebíveis: `web/lib/receivables-zenith.ts` existe como módulo puro, **ainda não ligado à tela**.
+
+Erros da API que importam (doc `references/errors.txt`): `PAYMENT_PAYLOAD_FIELDS_REQUIRED` (faltou campo do método: leia
+`requiredPayloadFields`), `CUSTOMER_NAME_INVALID`/`CUSTOMER_EMAIL_INVALID` (dado fictício: uso repetido leva a bloqueio),
+`PAYMENT_AMOUNT_BELOW_MINIMUM`/`ABOVE_MAXIMUM` (limite do catálogo), `PAYMENT_METHOD_NOT_AVAILABLE`/`PAYMENT_ROUTE_NOT_PUBLIC`
+(forma fora do routing da conta), `IDEMPOTENCY_KEY_CONFLICT` (409: mesma chave, corpo diferente), `ENVIRONMENT_NOT_ALLOWED` (403:
+sandbox), `API_RATE_LIMIT_EXCEEDED` (429). Nenhum desses apareceu ainda em pedido real (não há pedido).
+
+## Zenith × Stripe para MB WAY e Portugal (pesquisa do item 146, 06/12/2026)
+
+- **Nenhuma das duas atende MB WAY a empresa só do Brasil.** Stripe: lista oficial de 40 países de conta que aceitam MB WAY **não
+  inclui o Brasil** (EUA e Estônia incluídos). Zenith: a API devolve lista vazia para PT, ES, FR, DE, IT, IE, NL, GB e BR;
+  a tela de login anuncia "Europa e Reino Unido", mas o routing da conta não tem contexto europeu. **Fato.**
+- Se a Zenith liberaria Europa a pedido é **hipótese não testada**: ninguém perguntou ao suporte.
+- Custo de referência (publicado, não medido nesta conta): Stripe Portugal 1,5% + €0,25 (+1,5% internacional, +2% se houver
+  conversão), limites MB WAY €0,50–€5.000, sem reserva. Zenith: 7,99% + R$ 5,00 em método local, reserva 10% por 90 dias, D+30
+  (ver tabela acima). Medido na <ORGANIZAÇÃO> (item 136): Stripe de conta brasileira ≈ 6,0% + €0,06 por venda em cartão.
+- Esoterismo/nicho é risco de análise em qualquer uma (Stripe lista "psychic services and fortune tellers" como restrito; Paddle
+  proíbe). Caminhos para MB WAY (empresa em Delaware via Stripe Oferta Exemplo I, empresa na Estônia, ou perguntar a ifthenpay/Eupago/SIBS/
+  Adyen/Nuvei): `_orquestracao/tarefas/146-mbway/RELATORIO.md`; **a pessoa ainda não escolheu**.
 
 ## Antes de recomendar a Zenith para alguém
 
