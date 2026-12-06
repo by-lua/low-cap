@@ -2,3 +2,7 @@
 Copiados do caso Oferta Exemplo E (06/12/2026). Servem de ponto de partida; trocar idioma, nomes de mês/dia, rótulos e cenas.
 - `gerar_prompts.py`: lê `produto/texto/calendario-*.md` e `agenda-*.md` e grava 1 prompt por página (caminhos relativos ao arquivo; pasta com espaço ok). Leva: A4 dito no prompt, língua exata, lista de GRAFIAS exatas da página, referência da ES como estilo.
 - `qa-prompts-entregavel.py <pasta da oferta>`: compara cada prompt com o texto aprovado (grade × calendário real, marcas, horas, fita, coluna, passos, correspondências, práticas, 3 perguntas, bênção, língua errada, marcador de layout). Rodar antes de gastar crédito; 0 erros = pode gerar.
+
+## Atualização 06/12/2026 (lote real PT-PT, ~70 páginas)
+- `gerar_prompts_bonus.py`: 1 prompt por página de bónus/abertura a partir de `produto/texto/` (seções «## Página N»), página FINAL da ES como referência (`.ref`), `.asp` (3:4 ou 9:16).
+- `gerar-lote-paginas.sh` (calendário/agenda) e `gerar-lote-bonus.sh`: `xargs -P 3-4`, pulam o que já existe em `bruto/`, 2 tentativas, log por página. Não editar um .sh enquanto ele roda (bash lê o arquivo aos poucos). Para encadear lotes não usar `pgrep -f <nome do .sh>` dentro de `bash -c` com esse nome (acha a si mesmo e nunca começa): rodar o 2º lote direto, com outro paralelismo.

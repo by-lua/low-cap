@@ -586,7 +586,8 @@ const CONFIG = { checkoutUrl: { essentiel: "", upgrade: "", complet: "", saida: 
       document.addEventListener('mouseleave', e => { if (Date.now() > guard && e.clientY <= 0) intent(); });
     const arm = () => { if (armed) return; armed = true; try { history.pushState({pageExit: 1}, '');
       addEventListener('popstate', ev => { if (ev.state && ev.state.pageExit) return; if (Date.now() < guard || checkout) return; if (shown) { go(); return; } show(); try { history.pushState({pageExit: 1}, ''); } catch (e) {} }); } catch (e) {} };
-    ['touchstart', 'click'].forEach(n => document.addEventListener(n, arm, {once: true, passive: true}));
+    ['touchstart', 'pointerdown', 'click', 'keydown', 'wheel', 'scroll', 'mousemove'].forEach(n => addEventListener(n, arm, {once: true, passive: true}));
+    document.documentElement.addEventListener('mouseout', e => { if (!e.relatedTarget && Date.now() > guard && e.clientY <= 0 && matchMedia('(hover: hover) and (pointer: fine)').matches) intent(); });
   })();
 })();
 </script>

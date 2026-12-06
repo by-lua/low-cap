@@ -266,7 +266,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    - **Deploy:** vídeo atrás de proxy precisa de **206 + `Content-Range`** (passo 8 e § 5 da referência); testar
      o **play no domínio público**, não só local.
 7. **Rodapé:** BR → sem nome da empresa, CNPJ nem nome da pessoa (nada nosso no rodapé); fora do BR mantém dados legais. Termos e
-   privacidade. Favicon na página e no `/painel`. Suporte: e-mail e WhatsApp de `_memoria/empresa.md`.
+   privacidade. Favicon na página, no `/painel`, em `privacidade`/`termos`/`retour` e no `img/` do Dockerfile: **desenhado para o tema DESTA oferta** (nunca copiar o de outra oferta — o do Oferta Exemplo D saiu com uma lua herdada do nicho); conferir olhando o PNG de 32px e o `apple-touch-icon` antes de publicar. Suporte: e-mail e WhatsApp de `_memoria/empresa.md`.
 9b. **QA de layout antes de publicar (obrigatório):** `scripts/qa-layout.js` em 360×740, 375×667, 390×844, 1366×768 e
    1920×1080 (`agent-browser --session S set viewport W H` → `eval --stdin < qa-layout.js`). Tem que dar `ok` em todos:
    botão do hero acima da dobra, sem rolagem lateral, nenhum texto vazando da caixa, nenhum texto estourando botão,
@@ -325,3 +325,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
 9. Trocou a página de uma oferta que já roda anúncio → `trackeador pagina comparar <atual> <nova>` (CLI do rastreador) antes.
 
 Gates no ar (eventos) ficam na `low-gates-no-ar`. Próximo: `low-entregavel`.
+
+## Gate: saída e favicon (06/12/2026)
+- A roleta/back-redirect SÓ aparece por intenção real de sair (mouse saindo pelo topo) ou ao apertar voltar; interação (mouse, scroll, tecla, toque) nunca abre nada. Interação só prepara o histórico pro voltar funcionar (sem isso, voltar sem clicar não dispara: bug do Oferta Exemplo D). Testar no Chrome: mexer/rolar = nada abre; voltar = roleta abre.
+- Favicon próprio do tema da oferta (ver item de página acima); nunca herdar o de outra oferta.

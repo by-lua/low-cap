@@ -35,3 +35,4 @@ Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pess
 - **Agenda adaptada fica ~8 linhas maior** (mais itens culturais): prompts de agenda passam de 600 palavras → testar a página antes do lote.
 - **Mensagem da pessoa no meio do trabalho (ex.: regra de checkout PT) vai para a skill certa na hora** (aqui `low-checkout`: oferta por variação × combinação de bump; cartão direto na Hotmart = a confirmar).
 - **`CLAUDE.md` da oferta nova nasce de modelo e envelhece em minutos:** ao mudar uma decisão (expert, adaptação cultural), reescrever as linhas antigas, não só acrescentar.
+- **Texto adaptado + prompts + página de teste → lote → conferência por recorte.** Detalhe e causas de palavra errada: `_skills/low-entregavel/SKILL.md` § «Palavra errada na imagem».

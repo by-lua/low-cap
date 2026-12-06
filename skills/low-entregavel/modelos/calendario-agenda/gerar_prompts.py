@@ -101,14 +101,14 @@ for m in range(1, 13):
     mk = "; ".join(f"day {d} " + " and ".join(f"{ICON[sy]} labeled '{t}'" for sy, t in v) for d, v in sorted(marcas.items()))
     nota = utc_nota(s)
     p = (f"Using the attached calendar page as the exact style reference (it is the approved page of the same product, in Spanish: copy ONLY its layout and artwork, and ignore every Spanish word), "
-         f"generate ONE single portrait page with the SAME frame, same ornate plum-wine and gold border, same aged parchment paper, same muse with the moon at the top right, same black cat and lilies at the bottom, "
+         f"generate ONE single portrait page with the SAME frame, same ornate plum-wine and gold border, same BRIGHT light-cream aged parchment paper (the grid and the right column stay light cream with dark plum text, in every month, autumn months included), same muse with the moon at the top right, same black cat and lilies at the bottom, "
          f"same layout, same fonts and same proportions. {A4}{LINGUA}"
          f"Title: {mes} 2027. Subtitle: Calendário das Bruxas · Roda do Norte. "
          f"The illustration at the top left shows this scene: {ESCENA[m]}. "
          f"Grid header, starting on MONDAY: SEG TER QUA QUI SEX SÁB DOM. {mes} 2027 has {ndias} days and day 1 falls on column {d1}: {filas}. "
          f"The last day {ndias} is under column {ult_col}. Small marks inside the cells, short text only: {mk}. "
          f"Under the grid, in very small clear text: Horas de Lisboa. {nota}. "
-         f"Right column title: Energias e rituais do mês. Right column items, each with a small hand-drawn icon: " + "; ".join(col) + ". "
+         f"Right column title written exactly: Energias e rituais do mês (the word is rituais, ending in -ais). Right column items, each with a small hand-drawn icon: " + "; ".join(col) + ". The last column item (Em Portugal) is long: write it in smaller text so every word stays fully inside the column box, clear of the cat and the flowers. "
          f"Bottom scroll ribbon text, in European Portuguese, written exactly as: {cinta} Spell every word in full European Portuguese (for example passos with double s, não, ção). Every number and word exactly as written, no other text. {grafias(s)}ONE single image, not a grid, not a collage, no watermark.")
     (OUT / f"norte-cal-{m:02d}.txt").write_text(p.replace('"', "'").replace("\n", " "), encoding="utf8")
 
@@ -134,7 +134,7 @@ for m in range(1, 13):
           (f" Small note under the ritual: {seg}" if seg else "") +
           (f" Small italic line: {cierre.group(1)}" if cierre else "") +
           " Section 4 Práticas (checkboxes): " + " · ".join(pract) + ". Section 5 Perguntas: " + " · ".join(preg) + " each followed by writing lines. "
-          f"Section 6 Intenções (a box with three short lines, must be visible): Quero começar… / Quero fortalecer… / Quero deixar para trás… Section 7 O meu desejo para {mes.lower()} (empty box). Section 8 Notas do meu ciclo (lines). "
+          f"Section 6 Intenções (a box with three short lines, must be visible): Quero começar… / Quero fortalecer… / Quero deixar para trás… Section 7 O meu desejo para {mes.lower()} (empty box). Section 8 Notas do meu ciclo (lines). Banner titles written letter for letter in European Portuguese: «Correspondências do mês» (ends in -ências, with ê and nc), «Práticas» (á, then -ticas: no c after the r), «Intenções» (ends in -ções), «Perguntas», «Notas do meu ciclo». "
           f"Bottom blessing: {bend} Seasonal illustrations: {ESCENA[m]}. Every word exactly as written, no Spanish, no English. "
           f"{grafias(a)}ONE single image, not a grid, not a collage, no watermark.")
     (OUT / f"norte-agenda-{m:02d}.txt").write_text(pa.replace('"', "'").replace("\n", " "), encoding="utf8")
