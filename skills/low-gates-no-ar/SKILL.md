@@ -23,6 +23,17 @@ Aprendido com a pessoa em 06/11/2026, na primeira operação do <Oferta Exemplo>
 - Esta confirmação de **permissão de tráfego do conjunto de dados** é diferente da verificação de propriedade por DNS no portfólio empresarial. Não afirmar que uma substitui a outra, nem presumir que o aviso sozinho prove bloqueio de todos os eventos anteriores.
 - Registrar no `STATUS.md`: ID do conjunto, domínio autorizado, data e evidência da configuração persistida. Sem conferir esse gate, não declarar a oferta pronta para tráfego.
 
+## Gate 0c — Pixel cadastrado no dashboard + script com `?pixel=` + PERGUNTA obrigatória (regra de 07/12/2026)
+Agentes se atrapalharam ao instalar pixel e script numa página (Oferta Exemplo E ES/PT). Receita única, passo a passo e comandos: skill `trackeador` › « Instalar numa página: pixel do Meta e script do Trackeador são DUAS coisas ». Aqui só o gate; **dado da oferta (organização, dashboard, uuid, dataset) mora no `OFERTA.md`/`_memoria/` da oferta**, nunca nesta skill.
+1. **Duas peças, nunca trocadas:** `fbq('init','<dataset do Meta>')` + `PageView` **e** `<script src="https://<instância>/api/pixel?pixel=<uuid do cadastro no dashboard DESTA oferta>" async>`. O uuid vem de `trackeador --org <org> pixel list` (coluna ID da linha cujo dashboard é o da oferta), **não** é o id do Meta. Script sem `?pixel=` = reprovado.
+2. **Dataset reaproveitado de outra oferta:** hoje um cadastro por dashboard (uuid novo, mesmo id do Meta). Não existe cadastro para o dashboard desta oferta? Vai para o passo 3.
+3. 🛑 **Pergunta obrigatória à pessoa, numa só vez, antes de ir ao ar** (mesma pergunta onde se oferece cadastrar a conexão de checkout e ligar o envio):
+   - **(a) Cadastrar o pixel do dashboard?** Mostre por extenso: organização · dashboard · nome do cadastro · id do dataset. O agente **pode** rodar `trackeador --org <org> pixel create … --dashboard <oferta>`, mas **só depois do "sim" explícito**. Sem "sim", nada é criado (nem com `--yes`).
+   - **(b) Cadastrar a conexão do checkout?** (dados em `_memoria/contas-e-codigos.md`).
+   - **(c) LIGAR o envio (CAPI) da conexão?** Só com confirmação própria e explícita, **nunca** junto do "sim" do cadastro e nunca automático. Hoje cada conexão nasce desligada; diga qual está desligada e o que isso significa (a venda aparece no painel, mas o Meta não recebe a compra).
+4. **O token do pixel nunca passa pelo chat.** A pessoa cola no painel (Config → Pixels) ou ele vem de variável de ambiente já configurada (`--token-file`). Token colado na conversa = vazado.
+5. **Prova no `STATUS.md`:** `curl` da página no ar mostrando `?pixel=<uuid do dashboard da oferta>` e o `fbq('init')` com o id do Meta certo (todas as páginas que têm o script, legais inclusas) · `trackeador pixel list` com o cadastro ligado ao dashboard · `trackeador capi status` com o estado real do envio · a resposta da pessoa às perguntas (a)(b)(c). Nenhum evento de teste a pixel de produção.
+
 ## Gate 0b — Hospedagem: página no Cloudflare Pages IDÊNTICA à origem (regra de 29/11/2026)
 Toda oferta nova hospeda a **página/legais/assets no Cloudflare Pages** (borda) e o **dinâmico no Coolify**
 (regra em `_skills/low-pagina/SKILL.md` § 8b). Antes de liberar tráfego e **depois de qualquer mudança de

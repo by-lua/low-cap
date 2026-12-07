@@ -27,7 +27,7 @@ description: Etapa E8 do sistema LOW-TICKET — cadastra a oferta e as peças do
   porque o preset foi escrito sem a doc. Confirmar: onde vai o token (header/corpo), qual parâmetro do link volta no webhook
   com o id da visita (e o limite de tamanho), os eventos e o comportamento do botão "testar". Divergiu do preset do
   Trackeador → corrigir o preset (skill `trackeador`, § "Antes de ligar gateway/checkout"), nunca remendar só a oferta.
-- **Uma oferta = um dashboard + uma conexão + um pixel próprios.** Não reaproveite o pixel de outra oferta ou de outro mercado.
+- **Uma oferta = um dashboard + uma conexão + um CADASTRO de pixel próprios.** Não aponte a oferta para o cadastro de pixel de outra oferta. O dataset do Meta só é o mesmo de outra oferta quando a pessoa decidir assim (ex.: mesmo produto em outro idioma); aí vale um cadastro por dashboard, e o script da página leva o `?pixel=<uuid>` do cadastro DESTE dashboard (`low-gates-no-ar` › Gate 0c).
 - **Um perfil de browser por pane**, sempre headed.
 
 ## Caso: checkout próprio + Hotmart ao mesmo tempo (híbrido, pessoa, 30/11/2026)
@@ -123,6 +123,7 @@ um agente só fecha estas etapas **na mesma sessão** (ou delega todas juntas), 
    (`email saida` e `email recuperacao oferta` com o link da oferta de saída, preço «de/por»). `email status <dashboard>` sem pendência exceto o teste.
 7. **Entrega:** PDF de entrega (modelo Wiven) com o link do painel, servidor/painel no ar e webhooks (passos 3 e 4 do caso híbrido) antes de ligar.
 8. **Não ligar** produto, CAPI nem pixel de produção sem ordem; ela liga compra/recuperação e envia o teste de e-mail.
+   **Pixel do dashboard (regra de 07/12/2026):** o agente PODE cadastrar o pixel da oferta (`trackeador --org <org> pixel create … --dashboard <oferta>`), mas só depois do "sim" explícito da pessoa a um resumo (organização, dashboard, nome, dataset). É etapa obrigatória, feita junto da pergunta de cadastrar a conexão e de LIGAR o envio (CAPI); ligar o envio é confirmação própria, nunca automática. Token do pixel nunca no chat: a pessoa cola em Config → Pixels ou vem de variável de ambiente já configurada. Passo a passo: `low-gates-no-ar` › Gate 0c.
 9. **Prova de fechamento (obrigatória no STATUS):** `cg produtos status` de cada produto, `cg hotmart-combos` de cada produto (0 FALTA), `cg bumps
    <produto> listar` com os preços da tabela-mãe, `email status` e a contagem Hotmart = contagem da tabela-mãe. Qualquer «falta/depois» vira
    pendência escrita com dono e motivo, nunca omitida.

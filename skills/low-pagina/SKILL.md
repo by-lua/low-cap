@@ -200,7 +200,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      bônus numa linha só).
    - Mudou quantidade/nome de bônus no `FUNIL.md` depois? Sincroniza em TODO lugar que cita o número: badge,
      cards, lista do plano, soma do value stack, FAQ, texto de liberação — nenhum resquício do número antigo.
-5. **Rastreio no `<head>`:** bloco fbq inline ANTES do loader do Trackeador (skill `trackeador`). Todo botão
+5. **Rastreio no `<head>`:** bloco fbq inline (`fbq('init','<dataset do Meta>')` + PageView) ANTES do loader do Trackeador (skill `trackeador`). **O loader leva SEMPRE `?pixel=<uuid do cadastro do pixel no dashboard desta oferta>`** (uuid de `trackeador --org <org> pixel list`, não é o id do Meta; sem ele o Trackeador não sabe qual dos cadastros do mesmo dataset é o da oferta). Valores da oferta em `OFERTA.md`/`_memoria/`, nunca na skill; receita e conferência: skill `trackeador` › « Instalar numa página » e `low-gates-no-ar` › Gate 0c. Todo botão
    de checkout com `data-tk-value` + `data-tk-currency`; página não manda IC próprio.
    **InitiateCheckout só conta quando a pessoa é de fato mandada pro checkout (regra de 05/11/2026).** Botão que só
    ABRE popup (Básico → popup de upgrade, qualquer "escolha uma opção") NÃO leva `data-tk-*`, NÃO leva `data-plan`
