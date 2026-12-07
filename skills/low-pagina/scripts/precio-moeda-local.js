@@ -10,12 +10,12 @@
 (function () {
   'use strict';
   var CUR = { MX:'MXN', CO:'COP', AR:'ARS', PE:'PEN', CL:'CLP', UY:'UYU', BO:'BOB', PY:'PYG', CR:'CRC', DO:'DOP', GT:'GTQ', HN:'HNL', NI:'NIO',
-    ES:'EUR', PT:'EUR', IT:'EUR', FR:'EUR', DE:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', IE:'EUR', FI:'EUR', GR:'EUR', LU:'EUR', SK:'EUR', SI:'EUR', EE:'EUR', LV:'EUR', LT:'EUR', MT:'EUR', CY:'EUR', HR:'EUR' };
+    PA:'PAB', ES:'EUR', PT:'EUR', IT:'EUR', FR:'EUR', DE:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', IE:'EUR', FI:'EUR', GR:'EUR', LU:'EUR', SK:'EUR', SI:'EUR', EE:'EUR', LV:'EUR', LT:'EUR', MT:'EUR', CY:'EUR', HR:'EUR' };
   var TZ = {
     'America/Mexico_City':'MX','America/Cancun':'MX','America/Monterrey':'MX','America/Merida':'MX','America/Tijuana':'MX','America/Chihuahua':'MX','America/Hermosillo':'MX','America/Mazatlan':'MX',
     'America/Bogota':'CO','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Argentina/Cordoba':'AR','America/Argentina/Mendoza':'AR',
     'America/Lima':'PE','America/Santiago':'CL','America/Montevideo':'UY','America/La_Paz':'BO','America/Asuncion':'PY','America/Costa_Rica':'CR',
-    'America/Santo_Domingo':'DO','America/Guatemala':'GT','America/Tegucigalpa':'HN','America/Managua':'NI',
+    'America/Santo_Domingo':'DO','America/Guatemala':'GT','America/Tegucigalpa':'HN','America/Managua':'NI','America/Panama':'PA',
     'Europe/Madrid':'ES','Atlantic/Canary':'ES','Africa/Ceuta':'ES','Europe/Lisbon':'PT','Atlantic/Azores':'PT','Atlantic/Madeira':'PT','Europe/Rome':'IT','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT','Europe/Dublin':'IE','Europe/Helsinki':'FI','Europe/Athens':'GR','Europe/Luxembourg':'LU'
   };
   /* Valores que la Hotmart muestra en el checkout, por precio en US$ y moneda (se completa con la lectura de la Hotmart).
@@ -122,7 +122,7 @@
         t.price.style.whiteSpace = 'nowrap';
         if (t.strike) {
           var old = parseFloat((t.strike.textContent.match(/[\d.,]+/) || [''])[0].replace(/\./g, '').replace(',', '.'));
-          if (old) { t.strike.innerHTML = money(approx(old * rate), code, country); t.strike.style.whiteSpace = 'nowrap'; }
+          if (old) { t.strike.innerHTML = money(local(old), code, country); t.strike.style.whiteSpace = 'nowrap'; }
         }
         n.classList.add('fx-note');
         n.innerHTML = '<span class="fx-aprox">' + NOTE + '</span><span class="fx-usd">' + usdText(usd) + '</span>';
