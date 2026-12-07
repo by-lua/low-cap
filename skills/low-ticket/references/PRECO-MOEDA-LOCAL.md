@@ -4,6 +4,19 @@
 > preço aparece na página** (moeda da oferta + aviso cinza). Piso internacional (2,90), degraus ,90, equivalência
 > BR→internacional e a regra da oferta de membro (1 degrau abaixo do menor preço) ficam lá — não repetir número aqui.
 
+## 🔒 MODO MOEDA LOCAL (regra de 07/12/2026) — vale SEMPRE que ela pedir «mostrar o valor na moeda da pessoa / valor aproximado em euro / moeda local»
+Quando a pessoa pedir isso para uma oferta, é **este** formato, sem perguntar nem inventar variação (a regra de 09/11 abaixo é o padrão só quando ela NÃO pede):
+```
+118,00 MXN        ← EM CIMA: o preço da moeda da pessoa, no mesmo design/tamanho do preço de sempre
+Valor aproximado en tu moneda. El valor final se confirma en el checkout.   ← orientação de aproximado (pequena, cinza)
+US$ 5,90          ← EMBAIXO: o dólar (moeda da oferta)
+```
+1. **Script modelo:** `_skills/low-pagina/scripts/precio-moeda-local.js` (copiar para `site/js/`, `<script src="js/precio-moeda-local.js" defer>`). Cada preço da página leva `<div class="price-note" data-usd="5.90">` logo depois (pprice, mdl-price, price-pill); o script troca o preço de cima, converte o riscado e reescreve o aviso (texto por idioma em `TXT`: es/pt/fr/en, pelo `lang` do `<html>`).
+2. **Países:** todos os da LATAM que têm moeda própria (MX, CO, AR, PE, CL, UY, BO, PY, CR, DO, GT, HN, NI) **e a zona euro**. País que usa dólar (EC, PA, SV) ou não reconhecido: a página fica só em US$. Teste local: `?pais=MX`.
+3. **Valores = os da Hotmart, não câmbio solto:** antes de publicar, levar para a tabela `HM` do script o valor que o checkout PÚBLICO da Hotmart mostra para cada oferta (cada preço em US$) e cada moeda, lidos com o **imposto já incluso** (item 4). Moeda sem leitura: cai na cotação do dia (open.er-api, cache 12 h) e a ficha diz quais ficaram assim. Registrar a leitura em `trabalho/HOTMART-VALORES-MOEDA-<data>.md` da oferta (oferta · USD · moeda · valor · data/hora).
+4. **Imposto incluso na Hotmart, sempre:** nos produtos da oferta, `Precificação e ofertas → ⋮ → Editar` do preço base → «Incluir impostos no preço» MARCADO (skill `hotmart-produto-playwright` › Imposto). Sem isso o checkout soma IVA e o valor mostrado na página fica abaixo do cobrado (caso: 5,90 US$ apareceu como 7 € no checkout).
+5. **Gate:** abrir celular e desktop com `?pais=MX` e `?pais=ES`; todo preço visível tem a moeda local em cima, o aviso e o US$ embaixo; pixel (`data-tk-value`/`currency`) continua em US$.
+
 **Regra (09/11/2026, SUBSTITUI a conversão automática de 05/10 e 07/11):** em toda página de vendas de
 oferta vendida para vários países (Hotmart no mundo todo, francês estilo Mentor, espanhol/LATAM, qualquer gateway
 multi-moeda), **o preço aparece na moeda da oferta (US$, €...), no tamanho normal, e logo embaixo vai um aviso
