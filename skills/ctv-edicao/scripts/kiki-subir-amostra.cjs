@@ -12,12 +12,12 @@ const { chromium } = require(process.env.HOME + '/.local/share/google-flow-mcp/n
   await page.getByText('Carregar Áudio', { exact: true }).last().click({ force: true }); await page.waitForTimeout(1500);
   await page.locator('input[type=file]').first().setInputFiles(arq);
   await page.waitForTimeout(3000);
-  console.log('APOS UPLOAD:', (await page.evaluate(() => document.body.innerText.replace(/\n+/g, ' | '))).slice(0, 900));
   const campo = page.locator('input[type=text]:visible, input:not([type]):visible').first();
   if (await campo.count()) { await campo.fill(nome).catch(() => {}); }
   const prox = page.getByRole('button', { name: /Próximo Passo/ }).first();
   if (await prox.isVisible().catch(() => false)) { await prox.click(); await page.waitForTimeout(4000); }
-  const emUso = await page.locator('div').filter({ hasText: new RegExp(nome) }).filter({ hasText: /Em Uso/ }).count();
+  const corpo = await page.evaluate(() => document.body.innerText);
+  const emUso = new RegExp(nome + '[\\s\\S]{0,120}Em Uso').test(corpo);   // o cartão da amostra mostra «Em Uso» logo depois do nome
   console.log(emUso ? 'EM USO: ' + nome : 'NAO ficou Em Uso: conferir a tela');
   await b.close();
 })().catch(e => { console.error('ERRO', e.message); process.exit(1); });
