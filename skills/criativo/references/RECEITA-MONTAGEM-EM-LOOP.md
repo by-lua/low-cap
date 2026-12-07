@@ -41,6 +41,7 @@ pula se já tem final → espera `oc-mem-check` sair de STOP → grava `APROVADO
 | `pgrep` diz «rodando» mas nada renderiza | `pgrep -f` casou com a própria linha de comando | Usar `[p]adrão`; conferir a hora de modificação do log. |
 | Monitor expirou sem avisos | `tail -F` + `grep` bufferizado | Trocar por polling do arquivo de resumo. |
 | Uma peça FALHA | erro do montador | Ler `log-montagem-loop.txt`, corrigir a causa, relançar: só ela é refeita. |
+| Uma peça FALHA no passo `clonar` (HTTP 403) | O montador clona e apaga a voz da ElevenLabs em cada criativo e cada clone/apagar conta como operação. O plano Starter tem **65 operações de voz por mês** (`status: voice_add_edit_limit_reached`, visível chamando `POST /v1/voices/add` com `curl`; o `subprocess` do montador esconde o corpo do erro). | Conferir antes do lote: operações restantes × (2 por criativo de expert). Sem saldo: reaproveitar uma voz já clonada da oferta (decisão da pessoa), esperar a renovação mensal ou subir o plano (decisão da pessoa). |
 | Máquina lenta | Remotion com mais de 1 processo ou 2 renders juntos | `--concurrency=1`, um criativo por vez, nada em paralelo. |
 
 ## Nunca
