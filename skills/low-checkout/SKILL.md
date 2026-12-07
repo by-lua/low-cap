@@ -96,6 +96,37 @@ Vale para toda oferta PT em modo híbrido. A Hotmart serve só de destino do MB 
    ofertas pagina de 10 em 10 (ler todas as páginas antes de contar); cerca de 30 s por oferta. Script de referência:
    `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/trabalho/gerar-combos-hotmart-pt.py` (gera) e `trabalho/hotmart-tmp/criar-precos.py` (cria pela UI, pula as que já existem).
 
+### Oferta PT híbrida: criar TUDO de uma vez, na ordem (regra de 06/12/2026: «quando criar as ofertas, cria logo tudo; não pode faltar»)
+Falhou no Oferta Exemplo E: Hotmart e Trackeador foram montados em momentos diferentes e sobraram lacunas (bumps do Completo com
+preço diferente nos dois lados, oferta de saída do Completo sem combinações, links sem cadastrar). Daqui em diante, ao criar a oferta PT,
+um agente só fecha estas etapas **na mesma sessão** (ou delega todas juntas), e só dá a oferta por criada com a prova do passo 9:
+1. **Uma tabela-mãe antes de tudo** (`trabalho/TABELA-PRECOS-<PAIS>.md`): cada produto do Trackeador × cada oferta (front, saída/pop-up,
+   upgrade) × preço × **preço de cada bump NAQUELE produto** (o mesmo bump pode custar valores diferentes por produto). Hotmart e Trackeador
+   saem **desta** tabela por script; nunca digitar valor duas vezes. Conferir com a pessoa só se algum valor não estiver nela.
+2. **Contar as ofertas Hotmart a partir da tabela, incluindo a oferta de saída de CADA produto** (a de saída herda os bumps do produto onde mora:
+   o `saida-upgrade` do Completo tem os bumps do Completo, não os do Upgrade, e precisa das próprias 2^n combinações). Contagem = Σ por
+   (produto × oferta) de 2^(bumps desse produto). Não reaproveitar link de outra oferta «por ter o mesmo preço-base».
+3. **Hotmart:** criar as ofertas todas (checklist acima) e gravar `COMBOS-HOTMART-<PAIS>-<data>.json` com `produto-trackeador · oferta · bumps · off · valor · link`.
+4. **Trackeador, estrutura:** dashboard próprio (mercado PT), produtos, ofertas, Biblioteca (bump/upsell), `cg bumps <produto> add --oferta`,
+   pop-up de saída de cada produto (`--popup-saida <código>`), entrega (`--link-entrega`), idioma pt-PT, imagens (capa, banners).
+   Item de Biblioteca com bump E upsell de mesmo título: `cg ofertas-de-bump criar` cai no grupo do **upsell** e nasce como upsell; para
+   um preço novo de bump, crie o item novo com `cg biblioteca criar --tipo bump` e ligue pelo **id**. Trocar a oferta de um bump no produto =
+   `cg bumps <produto> remove` + `add` (não há «trocar»; mudar a oferta troca o id e **apaga os combos Hotmart já gravados** daquele produto).
+   Portanto: fechar preços de bump ANTES de cadastrar os combos.
+5. **Trackeador, links Hotmart:** primeiro o link base de cada oferta (`cg hotmart-externo --checkout <slug> --oferta <código> --url …`; o
+   produto precisa do link base **sem** `--oferta` antes de qualquer combo), depois cada combinação com
+   `cg hotmart-combos definir <slug> --oferta <código> --bumps <n,n> --url …` (**CLI 1.73: o subcomando vem ANTES do produto**; o `--help` mostra errado).
+   Script: `trackeador-hotmart-combos.py` da oferta PT de referência. Conferir `cg hotmart-combos <slug>` = **0 combinações «FALTA»** em todos os produtos e
+   o valor «oferta na Hotmart» igual ao da tabela-mãe.
+6. **E-mail e recuperação** (a pessoa liga; o agente deixa pronto): idioma pt-PT (`email idioma pt-PT --dashboard`), modelo de compra em PT-PT
+   (`email modelos editar pt-PT`, tratamento por «tu» como o PDF), entrega (`email entrega <dashboard> --url <painel>`), oferta de saída
+   (`email saida` e `email recuperacao oferta` com o link da oferta de saída, preço «de/por»). `email status <dashboard>` sem pendência exceto o teste.
+7. **Entrega:** PDF de entrega (modelo Wiven) com o link do painel, servidor/painel no ar e webhooks (passos 3 e 4 do caso híbrido) antes de ligar.
+8. **Não ligar** produto, CAPI nem pixel de produção sem ordem; ela liga compra/recuperação e envia o teste de e-mail.
+9. **Prova de fechamento (obrigatória no STATUS):** `cg produtos status` de cada produto, `cg hotmart-combos` de cada produto (0 FALTA), `cg bumps
+   <produto> listar` com os preços da tabela-mãe, `email status` e a contagem Hotmart = contagem da tabela-mãe. Qualquer «falta/depois» vira
+   pendência escrita com dono e motivo, nunca omitida.
+
 ## Caso: checkout próprio no Trackeador (Checkout Global) — procedimento (30/11/2026)
 Vale quando o checkout da oferta é o `pay.adstrackeador.com/<produto>/<oferta>` (ou domínio próprio). Skill do produto:
 `trackeador` (comandos `cg …`). Sem dado da empresa aqui: org, conta, ids e segredos moram em `_memoria/` e na pasta da oferta.
