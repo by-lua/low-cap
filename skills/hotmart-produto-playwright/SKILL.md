@@ -158,6 +158,8 @@ Webhook **não fica dentro do produto** — é ferramenta de conta, em `Ferramen
 Array.from(document.querySelectorAll('input')).filter(i=>i.type==='text' && i.value.length>10).pop().value
 ```
 
+**Formulário «Cadastrar Webhook» (07/12/2026):** inputs com id `field-products`, `version-select`, `events-select` (react-select). Produto: clicar fora do campo (título do modal), clicar no input, `keyboard type` parte do nome, clicar a opção com `aria-selected!=='true'`; um por vez (Enter/Esc fecham ou perdem itens; Esc fecha o modal). Nomes iguais (duas «Upgrade…») = escolher as duas. Eventos: opção «Todos» = 16. O aceite «Antes de ativar…» é `button[role=checkbox]` escondido sob o rodapé: marcar via `.click()` em JS; Salvar também por JS. Teste: botão da linha «Enviar teste» → escolher produto → «Enviar teste de configuração»; resultado na aba Histórico (status 200).
+
 Salve em `<COFRE-DE-CREDENCIAIS>` como `HOTMART_HOTTOK` — nunca em texto solto na conversa nem em screenshot.
 
 ## Rastreamento com o AdsTrackeador — erros que já custaram venda (06/11/2026)
