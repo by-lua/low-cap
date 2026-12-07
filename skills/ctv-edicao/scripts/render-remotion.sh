@@ -7,7 +7,7 @@ set -e
 P="$1"; PROPS="$2"; OUT="$3"; SC="${4:-1}"; COMP="${5:-Criativo}"
 cd "$P"
 RAW="${OUT%.mp4}-raw.mp4"
-nice -n 15 npx remotion render src/index.ts "$COMP" "$RAW" --props="$PROPS" --scale="$SC" --concurrency=3 \
+nice -n 15 npx remotion render src/index.ts "$COMP" "$RAW" --props="$PROPS" --scale="$SC" --concurrency=1 \
   --image-format=png --pixel-format=yuv420p --color-space=bt709 --crf=14 --x264-preset=slow 2>&1 | tail -1
 ffmpeg -v quiet -y -i "$RAW" -c:v copy -af "alimiter=limit=0.708:attack=3:release=50:level=disabled" -c:a aac -b:a 192k "$OUT" && rm "$RAW"
 ffprobe -v error -show_entries stream=width,height,pix_fmt,color_space,color_range -of csv=p=0 "$OUT" | head -1
