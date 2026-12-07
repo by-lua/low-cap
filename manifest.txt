@@ -47,6 +47,7 @@ ctv-imagem
 ctv-modelar-concorrente
 ctv-revisor
 ctv-video
+pedir-openbot-campanha
 gpt-imagem-playwright
 flow-mcp
 flow-video-playwright
