@@ -66,6 +66,36 @@ nosso checkout **redireciona para um link da Hotmart**. Cada preço precisa exis
 7. **Prova:** por gateway, um evento real 2xx na entrega e na medição e o item abrindo na área. Nunca simular venda
    paga em conexão com envio ao Meta ligado.
 
+### Checklist: o que CRIAR na Hotmart quando a oferta é de Portugal e o checkout é o nosso (regra de 06/12/2026)
+Vale para toda oferta PT em modo híbrido. A Hotmart serve só de destino do MB WAY/Multibanco; quem vende é o nosso checkout.
+1. **UM produto** (eBook, EUR, país principal Portugal, idioma Português (Portugal), reembolso 15 dias, pagamento à vista,
+   «incluir impostos no preço» ligado) com o nome público da oferta. Todas as ofertas moram **dentro dele**; não criar um produto por bump.
+2. **Ofertas = «Novo preço»** do produto (`/products/manage/<id>/offers` → Novo preço: nome, descrição da página de pagamento,
+   moeda Euro, pagamento à vista, valor). Criar **uma por combinação**: cada variação de entrada (Básico, Completo, Upgrade, Saída) ×
+   cada subconjunto dos bumps elegíveis dela, incluindo «sem bump». O preço-base do produto já é a primeira (variação sem bump).
+   Preço = soma exata (entrada + bumps marcados), IVA incluído; nome traz a combinação («Básico + Oferta Exemplo I + App»).
+   Contagem = soma de 2^(bumps elegíveis) por variação (ex.: 16 + 16 + 8 + 8 = 48). Gerar a lista por script, nunca à mão.
+3. **Peças de upsell e de membro = ofertas avulsas** (produto próprio, uma oferta por degrau da `ESCADA-DE-PRECO.md`), **não** combinação de
+   entrada e **não** funil one-click na Hotmart. Membro = 1 degrau abaixo, piso 2,90.
+4. **NÃO criar na Hotmart:** order bump, contador/cronómetro, funil de vendas, upsell one-click, PDF/arquivo de conteúdo (a entrega é a
+   **área de membros externa**, não o produto da Hotmart).
+5. **Formas de pagamento** (`/products/manage/<id>/tools/checkout/settings`, config por produto; salvar e reabrir para conferir):
+   ligar MB WAY, **Multibanco = toggle «Boleto bancário» (e «Boleto bancário (dispositivo móvel)») — em PT ele é o Multibanco, fica LIGADO**,
+   cartão, PayPal, Apple Pay, Google Pay, débito bancário (SEPA), Klarna Pay Now/SOFORT, Pay by Bank. Desligar Pix automático,
+   Mercado Pago, Servipag, Klarna «Buy now, Pay later», Kueski. Telefone do comprador desligado.
+6. **Webhooks na conta (Ferramentas → Webhook):** um de **entrega** (URL da área de membros da oferta) e um de **medição** (Trackeador),
+   versão 2.0.0, **todos os eventos (16)**, produto = o da oferta, caixa de conformidade marcada. A URL de entrega é a da área da oferta;
+   sem área no ar, anotar a pendência em vez de inventar. Conexão do Trackeador da oferta tem de existir antes (org e dashboard da oferta).
+7. **Link de cada oferta:** `https://pay.hotmart.com/<checkout do produto>?checkoutMode=10&off=<código>` (o checkout está em
+   Links de divulgação → Página de pagamento). Produto em **rascunho** devolve «Produto indisponível»: os links só abrem depois de
+   «Finalizar cadastro»/aprovação. Gravar `combinação · off · preço · link` em `trabalho/COMBOS-HOTMART-<PAIS>-<data>.md` (+ `.json`) e no `STATUS.md`.
+8. **Antes de Finalizar cadastro:** as 4 etapas verdes (básicas, preços, página de vendas, dados pessoais) e «Conteúdo do Produto» exigido
+   pela Hotmart; entrega = área externa (ver skill `hotmart-produto-playwright` § Área de membros externa). Enviar para aprovação só com ordem.
+9. **Automação (lições):** dropdowns da Hotmart só respondem a clique de mouse real (`agent-browser mouse move/down/up` em coordenada lida
+   do DOM) ou a `click @ref` seguido de clique no `hot-select-option`; formulário «Novo preço» demora até ~20 s para renderizar; a tabela de
+   ofertas pagina de 10 em 10 (ler todas as páginas antes de contar); cerca de 30 s por oferta. Script de referência:
+   `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/trabalho/gerar-combos-hotmart-pt.py` (gera) e `trabalho/hotmart-tmp/criar-precos.py` (cria pela UI, pula as que já existem).
+
 ## Caso: checkout próprio no Trackeador (Checkout Global) — procedimento (30/11/2026)
 Vale quando o checkout da oferta é o `pay.adstrackeador.com/<produto>/<oferta>` (ou domínio próprio). Skill do produto:
 `trackeador` (comandos `cg …`). Sem dado da empresa aqui: org, conta, ids e segredos moram em `_memoria/` e na pasta da oferta.
