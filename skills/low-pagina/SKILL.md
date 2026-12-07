@@ -178,7 +178,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    FR/ES/PT/EN, tamanho, cor e alinhamento em `low-ticket/references/PRECO-MOEDA-LOCAL.md`). **Sem script de conversão,
    sem câmbio, sem API.** O Modelo Padrão já traz os `.price-note`; ao trocar de idioma troque o texto. Oferta de UM país só
    (BR em R$, AR em ARS, PT em €): sem aviso. Na dúvida se é internacional, pergunte à pessoa antes de montar.
-   **Exceção — quando a pessoa pede «moeda local / valor aproximado na moeda da pessoa»: modo moeda local (07/12/2026)** = preço local em cima, aviso de aproximado, US$ embaixo, com o script `scripts/precio-moeda-local.js` e valores lidos na Hotmart (imposto incluso); regra e gate em `low-ticket/references/PRECO-MOEDA-LOCAL.md` › «MODO MOEDA LOCAL». Não perguntar, não inventar outro layout.
+   **🛑 PERGUNTA FIXA (regra de 07/12/2026): antes de montar o preço de página internacional, perguntar qual modelo ela quer, explicando os dois — (1) só US$ + aviso cinza de conversão, ou (2) «modo moeda local» (moeda da pessoa em cima, aproximado, US$ embaixo, valores lidos na Hotmart com imposto incluso, script `scripts/precio-moeda-local.js`). Texto da pergunta e regras do modelo 2: `low-ticket/references/PRECO-MOEDA-LOCAL.md`. Nunca escolher sozinho.** Pedido explícito dela de «moeda local» já vale como resposta 2.
    **Gate antes de subir:** abrir celular e desktop e conferir que **cada** preço visível tem o aviso embaixo, no idioma da
    página, e que não existe `data-eur` nem `/painel/api/fx` no código.
 4b. **3 destinos de CTA, só isso — independe da página clonada, sempre assim:**

@@ -4,8 +4,17 @@
 > preço aparece na página** (moeda da oferta + aviso cinza). Piso internacional (2,90), degraus ,90, equivalência
 > BR→internacional e a regra da oferta de membro (1 degrau abaixo do menor preço) ficam lá — não repetir número aqui.
 
-## 🔒 MODO MOEDA LOCAL (regra de 07/12/2026) — vale SEMPRE que ela pedir «mostrar o valor na moeda da pessoa / valor aproximado em euro / moeda local»
-Quando a pessoa pedir isso para uma oferta, é **este** formato, sem perguntar nem inventar variação (a regra de 09/11 abaixo é o padrão só quando ela NÃO pede):
+## 🔒 PERGUNTA FIXA ANTES DE MONTAR O PREÇO DE PÁGINA INTERNACIONAL (regra de 07/12/2026): «qual dos dois modelos?»
+Em toda página de oferta internacional (nova, clonada, adaptada ou quando ela pedir mexer no preço da página), **o agente PERGUNTA qual modelo ela quer, explicando os dois por extenso, e espera a resposta** (🛑). Nunca escolher sozinho, nunca assumir o último que ela usou. Texto da pergunta (adaptar só o exemplo):
+
+> **Como o preço aparece para quem vem de outro país?**
+> **Modelo 1 — só dólar + aviso (padrão de 09/11):** a página mostra o preço em US$ no tamanho normal e, logo embaixo, um aviso pequeno e cinza: «o valor é convertido para a sua moeda local no checkout». Sem script, sem cotação. Vantagem: nunca mostra número errado. Desvantagem: a pessoa só vê o valor em moeda dela no checkout.
+> **Modelo 2 — moeda local em cima (modo moeda local):** um script detecta o país (LATAM e zona euro) e mostra o preço **na moeda da pessoa em cima** (ex.: 118 MXN), uma orientação de «valor aproximado» no meio e o **US$ embaixo**. Os valores vêm da leitura do checkout da Hotmart (imposto incluso), com cotação do dia só onde a leitura faltar. Vantagem: a pessoa já vê um valor na moeda dela. Desvantagem: é aproximado e dá trabalho de manter (tabela por oferta); se a Hotmart mudar o preço, a tabela precisa ser relida.
+> Qual você quer: 1 ou 2?
+
+Registrar a resposta no `OFERTA.md`/`FUNIL.md` (linha «Preço na página: modelo 1/2») para não perguntar de novo na mesma oferta; mudou de ideia = pergunta de novo.
+
+### MODO MOEDA LOCAL = Modelo 2 (aplicar só depois do «2» dela; se ela já pediu explicitamente «mostra na moeda local», vale como resposta e não precisa repetir a pergunta)
 ```
 118,00 MXN        ← EM CIMA: o preço da moeda da pessoa, no mesmo design/tamanho do preço de sempre
 Valor aproximado en tu moneda. El valor final se confirma en el checkout.   ← orientação de aproximado (pequena, cinza)
