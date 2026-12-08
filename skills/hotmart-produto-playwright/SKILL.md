@@ -392,3 +392,15 @@ validar com `POST /api/session` antes de entregar a credencial pra Hotmart.
 - **Entrega:** "Acesso imediato por e-mail".
 - **Banner:** gerado por `banner-checkout-gpt` (seta pequena pra baixo no rodapé da imagem, título, garantia, acesso imediato por e-mail, vitalício).
 - **Confiança no estilo azul com cards (Privacidade · Compra segura · Conteúdo aprovado) é do Hotmart; no premium é ícone preto + texto, quando o gateway permitir bloco/HTML na página; visual-base em `modelos/checkout-base/index.html`.
+
+## Criar ofertas (preços) em lote no produto — receita testada (07/12/2026)
+
+Usado para criar dezenas de ofertas por combinação (PT/EUR não aceita order bump nativo: 1 oferta por combinação, preço = soma). Script pronto: **`scripts/criar-precos.py <productId> <combos.json> [moeda] [início] [fim] [prefixo]`** (usa `HOTMART_SESSION`, grava `CODIGOS-<id>.tsv` na pasta atual — rode de dentro da pasta do projeto). `combos.json` = lista de `{"name","cents"}` (centavos: 1280 = 12,80). Pula nomes que já existem (lê a tabela paginada). Rodar em segundo plano e **repetir** até fechar (ele é idempotente).
+
+O formulário `…/products/manage/<id>/offers/add` é de web components e pegadinhas que custaram horas:
+1. **Dropdown (moeda, forma): só `mousedown` no `<hot-select-option>` funciona.** `click` por ref, mouse real e `.click()` NÃO escolhem. Receita: `[...document.querySelectorAll('hot-select-option')].find(e=>e.textContent.trim()==='Euro').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,composed:true}))` (as opções já estão no DOM, não precisa abrir a lista). Conferir no snapshot que o textbox ficou com o texto (`…: Euro`).
+2. **Ordem:** moeda → forma («Pagamento à vista») → só então o campo Valor habilita (digita em centavos, formata sozinho) → nome e descrição por último. Forma de pagamento não muda depois de criar.
+3. **Salvar fica abaixo da dobra** (seção «Conversão de moedas»): `scrollIntoView({block:'center'})`, reler as coordenadas, e clicar com mouse real **depois de ~3 s de hover** (mover de longe → perto → ponto, `sleep 3`, `down`/`up`). Clique sem hover ou `.click()` por JS não dispara; **não clique duas vezes** (cria duplicata).
+4. **Depois do clique a Hotmart mostra «Estamos criando sua oferta…» por até ~2 min.** Esperar a URL voltar a `…/offers` (até 150 s). Navegar antes disso = não sabe se criou. Se deu timeout, **conferir a tabela antes de repetir** (duplicata).
+5. Confirmar no fim: tabela «Mostrando N de M registros» + `grep` do TSV; sem nome repetido.
+6. Depois de criar: preencher o link (`https://pay.hotmart.com/<checkout>?checkoutMode=10&off=<código>`), o painel de entrega (offers.mjs/equivalente) e o Trackeador (`hotmart-combos definir`), e rodar o `hotmart-combos` do Trackeador para ver que não sobrou FALTA.
