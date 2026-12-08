@@ -37,6 +37,7 @@ Caderno/material **aberto em 2 páginas**: a espiral fica **no MEIO** (na dobra 
 Microfone de lapela/clip preto pequeno na mão, perto do queixo, falando para a câmera (selfie vertical), fundo de casa/estante, legenda grossa branca no meio. Referência: `motion-padrao-preto/ref-expert-microfone-caixinha.png`.
 
 ## Motion padrão da casa (PRETO — pessoa, 07/12/2026)
+> **Motion com voz e legenda em frases (Lua, 08/12/2026):** para motion explicativo narrado (Remotion), a receita completa e as regras de legenda/título estão em `MOTION-REMOTION.md`.
 Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho que ficou muito bom).
 - **Ferramentas:** `scripts/motion-preto.py` (cenas por especificação: desordem, pagina, grade, lombadas, linha, checklist) e `scripts/montar-motion-takes-card.py` (voz + motion + takes + legenda amarela + cena final). Cada criativo escreve seu spec com as cenas da copy dele.
 - **As animações do motion NÃO são sempre as mesmas (Lua, 08/12/2026):** a referência define só o ESTILO (preto, linha branca fina, título pequeno, legenda serifada). Os desenhos, as cenas e os números mudam a cada criativo para acompanhar a copy daquele criativo (o que a fala diz naquele trecho vira a imagem do motion); não reutilizar o mesmo motion em vários criativos.
