@@ -16,6 +16,9 @@ Todo criativo nosso tem **takes de material** (o produto na tela/papel, texto do
 | F | **Tela dividida**: material passando em CIMA, expert falando EMBAIXO, legenda amarela/branca grossa no meio; depois corta e fica só o material | remix de vídeo vencedor; reaproveita take da expert |
 | G | Expert com objeto que representa o produto (carta de nicho, nicho, estetoscópio…) → motion → material | abertura sem material na mão |
 
+## Formato F (tela dividida): a expert de baixo NÃO segura o material (Lua, 07/12/2026)
+Em cima passa o material (takes do entregável); embaixo a expert aparece SÓ ELA falando: sem caderno, sem calendário, sem capa na mão (o material já está na metade de cima; os dois juntos poluem e a metade de baixo corta o caderno). Pode ser **sem nada nas mãos** ou **com microfone de lapela/clip preto pequeno** (ver «Microfone da expert»). Mesa/cenário da profissão ao fundo, rosto base, enquadramento de peito para cima. Imagem inicial gerada ANTES do vídeo e mostrada à pessoa; só então o clipe.
+
 ## Expert: nunca só ela sobre o material
 Cenário e objeto combinam com a profissão/tema: médica com algo médico, nicho com carta, católica com nicho/terço. Material do produto aparece depois, não necessariamente na mão dela.
 
