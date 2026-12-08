@@ -160,6 +160,7 @@ Regras:
   - **Checkout de gateway** (Hotmart, Wiven, Mundpay, Cooud, Zenith, GG, Cakto, Stripe): NÃO é o modelo premium. Aplica o que o gateway permitir do mesmo padrão (timer 10 min que reinicia, texto do timer, garantia 7/15, acesso imediato por e-mail, banner) seguindo o bloco "Padrão de checkout da casa" da skill do gateway; o que o gateway não deixar configurar, avisar a pessoa. Azul de confiança é só Hotmart.
 - **Tráfego só depois do `low-gates-no-ar` inteiro**, inclusive o aviso de venda 2xx nos 2 destinos e o link
   do checkout levando a sessão. "Configurei" não é prova.
+- **Página por ângulo de criativo vencedor + checkout do Trackeador só nela + webhook de saída que libera o painel (regra de 07/12/2026):** `references/PAGINA-DE-ANGULO-E-CHECKOUT-PROPRIO-TRACKEADOR.md` (ordem, onde publicar, pixel, bônus «de X por GRÁTIS», receita do webhook, lição do caderno em branco). Formatos/motion: `criativo/references/FORMATOS-ABERTURA-REMIX-E-MOTION.md`.
 - **Entregável nunca é HTML/código:** sempre imagem A4 do GPT com a referência visual. Item de fazer/imprimir
   (exercício, pôster, folha, checklist) = **página própria** depois da explicação.
 - **Variação/remix de vídeo vencedor só pelo procedimento do remix (regra de 18/11/2026):** ler `criativo/references/VARIACAO-VIDEO-VENCEDOR.md` e `criativos-validados.md` antes de qualquer gancho/prompt/geração; ficha com mãe, tipo de gancho, mudança de corpo e de CTA aprovada pela pessoa. Nunca gancho escrito do zero. Regra completa: `criativo` § 3.

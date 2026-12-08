@@ -68,9 +68,13 @@ def criar(pid, name, descr, valor_digits, moeda="Euro"):
     ab("fill", rn, name); ab("fill", rd, descr); time.sleep(1)
     s = ab("snapshot", "-i", "-c")
     if not re.search(r'textbox "Valor"[^\n]*: %s,%s' % (valor_digits[:-2], valor_digits[-2:]), s): return "ERRO valor nao confere"
-    xy = ev("""(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Salvar');if(!b)return '';b.scrollIntoView({block:'center'});return ''})()""")
-    time.sleep(1)
-    xy = ev("""(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Salvar');if(!b)return '';const r=b.getBoundingClientRect();return Math.round(r.x+r.width/2)+' '+Math.round(r.y+r.height/2)})()""").strip().strip('"')
+    JSPOS = """(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Salvar');if(!b)return '';const r=b.getBoundingClientRect();return Math.round(r.x+r.width/2)+' '+Math.round(r.y+r.height/2)})()"""
+    ev("""[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Salvar').scrollIntoView({block:'center',behavior:'instant'})""")
+    xy = prev = None
+    for _ in range(8):  # o scroll da Hotmart é suave: só clicar quando a posição do botão parar de mudar
+        time.sleep(1); xy = ev(JSPOS).strip().strip('"')
+        if xy and xy == prev: break
+        prev = xy
     if not xy: return "ERRO sem botao salvar"
     x, y = xy.split()
     ab("mouse", "move", "1300", "500"); time.sleep(1); ab("mouse", "move", str(int(x)-12), str(int(y)-7)); time.sleep(1)
