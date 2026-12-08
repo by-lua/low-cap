@@ -106,9 +106,6 @@ export const M1: React.FC = () => {
           <rect x={1} y={1} width={BAR_W - 2} height={50} rx={8} fill="none" stroke={C.gray} strokeWidth={2} />
         </svg>
       </div>
-      <div style={{position: "absolute", left: 0, width: 1080, top: 1235, textAlign: "center", opacity: micro.opacity}}>
-        <Micro>exemplo ilustrativo</Micro>
-      </div>
     </Scene>
   );
 };
