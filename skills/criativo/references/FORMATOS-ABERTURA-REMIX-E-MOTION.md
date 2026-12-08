@@ -35,6 +35,8 @@ Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho q
 - **Legenda em serifada branca (fonte tipo Times/Georgia) embaixo**, palavra por palavra, sincronizada com a voz.
 - Um conceito por tela; elementos entram aos poucos; número grande branco para contagem («78»).
 - Fecho: o material real aparece (mockup/folhas empilhadas), texto «N mapas visuais…», botão branco arredondado «Más información» + setas «⌄» para baixo.
+- **Todo criativo de vídeo termina numa CENA EM MOTION com CTA (Lua, 07/12/2026), nunca num card parado:** fundo preto, páginas do material entrando em leque com zoom lento, linha «N mapas visuales…», botão branco arredondado e setas pulsando. Script: `scripts/card-cta-motion.py` (5 s, mudo). Vale também para os formatos com tela dividida e expert.
+- **Legenda amarela de sempre = karaokê v2:** frase branca parada, só a palavra ativa fica amarela, a 70% da altura (tela dividida: no meio, na linha da divisão). NÃO aparece sobre o trecho de motion preto (ali a legenda é a serifada branca). Fallback sem Remotion: `scripts/legenda-karaoke-ass.py`.
 - Entre motion e material entram takes do material real (tela, tablet, celular, dedo apontando).
 - Variação permitida: fundo BRANCO ou tom escuro quente com linha clara. O padrão sem pedido = preto.
 - Quando a pessoa pedir «criativo com motion» sem estilo: usar este.

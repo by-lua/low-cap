@@ -77,9 +77,12 @@ def criar(pid, name, descr, valor_digits, moeda="Euro"):
         prev = xy
     if not xy: return "ERRO sem botao salvar"
     x, y = xy.split()
-    ab("mouse", "move", "1300", "500"); time.sleep(1); ab("mouse", "move", str(int(x)-12), str(int(y)-7)); time.sleep(1)
-    ab("mouse", "move", x, y); time.sleep(3)  # Salvar só reage depois de ~3 s de hover (07/12/2026)
-    ab("mouse", "down"); time.sleep(0.3); ab("mouse", "up")
+    for tent in range(4):  # o 1º clique às vezes só tira o foco do campo: reclicar até aparecer "Estamos criando" (nunca clicar de novo depois disso)
+        ab("mouse", "move", str(900 + tent * 40), str(500 + tent * 20)); time.sleep(1)
+        ab("mouse", "move", str(int(x)-7), str(int(y)-7)); time.sleep(1.5)
+        ab("mouse", "move", x, y); time.sleep(3)  # Salvar só reage depois de ~3 s de hover (07/12/2026)
+        ab("mouse", "down"); time.sleep(0.5); ab("mouse", "up"); time.sleep(4)
+        if ev("document.body.innerText.includes('Estamos criando')").strip() == "true" or ev("location.href").strip('"\n ').endswith("/offers"): break
     for _ in range(80):  # a Hotmart mostra "Estamos criando sua oferta" por até ~2 min; navegar antes disso perde/duplica a oferta
         time.sleep(2)
         if ev("location.href").strip().strip('"').endswith("/offers"): return "ok"
