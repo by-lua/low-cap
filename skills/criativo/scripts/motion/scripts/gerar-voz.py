@@ -3,6 +3,7 @@
 
 Uso: python3 -I gerar-voz.py <pasta-do-projeto> <apelido> <voice_id> [public_owner_id]
 Saída: <projeto>/audio/<apelido>/m1.mp3 … m8.mp3 + dur.json (duração real de cada cena).
+ELEVEN_SO=3,8 regera só essas cenas (economiza caracteres).
 Modelo padrão eleven_v4_turbo (regra da casa); troque com ELEVEN_MODELO.
 Voz da biblioteca pública precisa estar na conta: se a API recusar, adiciona com public_owner_id.
 """
@@ -45,8 +46,11 @@ def adicionar():
     post(f"https://api.elevenlabs.io/v1/voices/add/{owner}/{vid}", body, h)
 
 
-durs = {}
+so = [x for x in os.environ.get("ELEVEN_SO", "").split(",") if x]  # ex.: ELEVEN_SO=8 regera só a cena 8
+durs = json.load(open(os.path.join(out, "dur.json"))) if so and os.path.exists(os.path.join(out, "dur.json")) else {}
 for n, texto in textos:
+    if so and n not in so:
+        continue
     for tentativa in (1, 2):
         try:
             resp = tts(texto)
