@@ -304,6 +304,26 @@ Erros da API que importam (doc `references/errors.txt`): `PAYMENT_PAYLOAD_FIELDS
 (forma fora do routing da conta), `IDEMPOTENCY_KEY_CONFLICT` (409: mesma chave, corpo diferente), `ENVIRONMENT_NOT_ALLOWED` (403:
 sandbox), `API_RATE_LIMIT_EXCEEDED` (429). Nenhum desses apareceu ainda em pedido real (não há pedido).
 
+## Varredura de TODAS as formas em produção — item 198 (07/12/2026, só gerar e cancelar, nada pago)
+
+Dados de teste próprios (empresa), uma cobrança por forma, `POST /integrations/checkouts/:id/cancel` em seguida. Sem sandbox na Zenith. Fato datado; reconfira antes de ligar.
+
+| País | Forma (código) | Mín–máx (moeda local) | Resultado |
+|---|---|---|---|
+| AR | bank-transfer (CVU) | 0,01–20.000.000 ARS | **gerou** (`bank_transfer`: bankName, beneficiary, accountNumber, reference) |
+| MX | oxxo | 0,01–1.000 MXN | **gerou** (`voucher`, referência em `code`) |
+| MX | spei | 0,01–20.000.000 MXN | **gerou** (`bank_transfer`: bankName, clabe); NÃO exigiu RFC/nascimento em 07/12 |
+| MX | codi | — | **não oferece** (fora do catálogo da conta) |
+| CO | pse, bre-b-llave, nequi | 10.000–20.000.000 COP | **falhou** `422 PAYMENT_DATA_INVALID` com qualquer valor, e-mail, documento ou telefone |
+| PE | bank-transfer, yape, plin, cash | 0,01–20.000.000 PEN | **falhou** `422 PAYMENT_DATA_INVALID` (igual CO) |
+| IN | upi | 200–50.000 INR | **gerou** (`redirect`) |
+| PH | gcash, maya | 300–50.000 PHP | **falhou** `424 PAYMENT_METHOD_UNAVAILABLE` |
+| BR | — | — | **não oferece** (catálogo vazio) |
+
+- 422 de CO/PE é recusa do PROVEDOR da rota, não do nosso corpo (corpo mínimo da doc e corpo completo dão o mesmo erro; MX/AR/IN passam com o mesmo código). A resposta traz `support_reference` (ZEN-…): abra chamado na Zenith com esses códigos; o app agora grava o `support_reference` no pedido. **Parar de tentar depois de 2–3 variações**: uso reiterado com dado fictício pode bloquear a conta.
+- No Trackeador: CO (PSE/Nequi/Bre-B) da Zenith ficou marcada "em manutenção" na org do projeto até a Zenith corrigir; nada de CO/PE/PH da Zenith em cadeia.
+- A Zenith cancelou o checkout (`checkout=canceled`); o pagamento no provedor continua `pending` (voucher/CLABE gerados não foram pagos).
+
 ## Zenith × Stripe para MB WAY e Portugal (pesquisa do item 146, 06/12/2026)
 
 - **Nenhuma das duas atende MB WAY a empresa só do Brasil.** Stripe: lista oficial de 40 países de conta que aceitam MB WAY **não
