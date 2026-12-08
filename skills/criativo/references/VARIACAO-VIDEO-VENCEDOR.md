@@ -3,6 +3,14 @@
 
 **Quando usar:** a pessoa aponta um vídeo vencedor (nosso) e pede variações dele («esse ganhou, faz variações»). Não vale para modelar concorrente (C1/C1b) nem para variação de imagem (o «copo azul» em `(referencia-nao-inclusa)` é para estático/carrossel).
 
+## 0. Remix com MAIS FORMATOS (Lua, 08/12/2026) — o método abaixo NÃO muda, só ganha formatos
+O remix de hoje funciona muito bem e fica como está: **pega o que funciona no vencedor, mantém o ângulo e conta esse ângulo de outra forma/história** (§ 1 a seguir). O que se melhora é só isto: **incluir mais formatos** na leva (motion preto, tela dividida, expert com microfone, grade de páginas, personagem animado da oferta etc. — receitas A–H em `FORMATOS-ABERTURA-REMIX-E-MOTION.md`), em vez de ficar sempre no formato da mãe.
+- **A lógica principal se mantém em qualquer formato** (o que vende, a ordem geral das ideias, os fatos da oferta, o CTA do mesmo tipo).
+- **Em alguns formatos a copy precisa ser adaptada** ao formato (frase mais curta no motion, fala direta na tela dividida, texto na tela no estático); adapta-se a copy, não se abandona a lógica.
+- A cada leva, escolher formatos diferentes da mãe e **dizer à pessoa qual formato cada peça usa** na ficha da leva (coluna «Receita»), como já é feito.
+- O motion preto não repete as mesmas animações em todo criativo: segue a copy de cada um.
+- Resto igual: imagem antes do vídeo, mesma voz da personagem, cena final em motion com CTA, legenda amarela karaokê.
+
 ## 1. A ideia: entender o que fez vender e NÃO sair dele
 Gancho, corpo (meio) e CTA são **os três** tratados do mesmo jeito: **manter o que funciona e fazer uma pequena mudança em cada parte**. Não se reescreve, não se troca de ângulo, não se cruza gancho de um vídeo com corpo de outro. É modelar, não inventar.
 - **Gancho:** mesmo estilo e mesma função do original («pessoa mostrando uma novidade», não anúncio tradicional), com a PRIMEIRA FALA nova (outro tipo de abertura: curiosidade, segredo, apresentação pessoal, exclusividade, reação espontânea). Enquadramento/ambiente novo.

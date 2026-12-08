@@ -14,10 +14,18 @@ Todo criativo nosso tem **takes de material** (o produto na tela/papel, texto do
 | D | Só **motion** → material | gancho conceitual (dor, método, lista de erros) |
 | E | **Caixinha de perguntas**: expert segura/lê a pergunta do seguidor (cartão branco com topo escuro, texto da pergunta) → responde → material | objeção, dúvida comum («é coisa do mal?») |
 | F | **Tela dividida**: material passando em CIMA, expert falando EMBAIXO, legenda amarela/branca grossa no meio; depois corta e fica só o material | remix de vídeo vencedor; reaproveita take da expert |
+| H | **Personagem animado da oferta** (criar e aprovar antes se não existir; aparece só na abertura, 1 cena em vídeo; depois motion → material como sempre) — ver seção abaixo | variação de formato do remix | personagem + takes do banco |
 | G | Expert com objeto que representa o produto (carta de nicho, nicho, estetoscópio…) → motion → material | abertura sem material na mão |
 
 ## Formato F (tela dividida): a expert de baixo NÃO segura o material (Lua, 07/12/2026)
 Em cima passa o material (takes do entregável); embaixo a expert aparece SÓ ELA falando: sem caderno, sem calendário, sem capa na mão (o material já está na metade de cima; os dois juntos poluem e a metade de baixo corta o caderno). Pode ser **sem nada nas mãos** ou **com microfone de lapela/clip preto pequeno** (ver «Microfone da expert»). Mesa/cenário da profissão ao fundo, rosto base, enquadramento de peito para cima. Imagem inicial gerada ANTES do vídeo e mostrada à pessoa; só então o clipe.
+
+## Formato H — PERSONAGEM ANIMADO da oferta (Lua, 08/12/2026)
+Formato novo para variar o remix (a lógica da mãe fica; ver `VARIACAO-VIDEO-VENCEDOR.md` § 0): um **personagem animado próprio da oferta** (mascote/ilustração, nada de pessoa real nem de personagem de terceiro) conta a história no lugar da expert.
+- **Personagem da oferta:** conferir antes se a oferta já tem um (`ATIVOS.md` da oferta). **Se não tem, criar e DECIDIR com a pessoa ANTES de produzir:** gerar as imagens do personagem (rosto/corpo base, 2–3 poses, na identidade visual da oferta), mostrar numa folha, só seguir com o OK dela; depois salvar o personagem como ativo da oferta (`criativos/PERSONAGEM/`) e registrar no `ATIVOS.md`, como a mulher e o homem base.
+- **Estrutura = a de sempre (Lua, 08/12/2026): personagem → material, ou personagem → motion → material.** O personagem aparece **só na abertura, numa única cena gerada em vídeo** (1 clipe curto, ele falando/se mexendo). **Não se criam outras poses nem outras imagens dele**; depois dele o criativo segue como qualquer outro: motion preto (se a receita usar) → takes do material → cena final em motion com CTA, legenda amarela karaokê.
+- Roteiro adaptado ao formato, mesma lógica e mesma pessoa gramatical da mãe; folha de roteiro aprovada antes de gerar (regra do remix com formato novo).
+- Imagem do personagem aprovada antes do clipe, como em todo vídeo.
 
 ## Expert: nunca só ela sobre o material
 Cenário e objeto combinam com a profissão/tema: médica com algo médico, nicho com carta, católica com nicho/terço. Material do produto aparece depois, não necessariamente na mão dela.
@@ -30,6 +38,8 @@ Microfone de lapela/clip preto pequeno na mão, perto do queixo, falando para a 
 
 ## Motion padrão da casa (PRETO — pessoa, 07/12/2026)
 Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho que ficou muito bom).
+- **Ferramentas:** `scripts/motion-preto.py` (cenas por especificação: desordem, pagina, grade, lombadas, linha, checklist) e `scripts/montar-motion-takes-card.py` (voz + motion + takes + legenda amarela + cena final). Cada criativo escreve seu spec com as cenas da copy dele.
+- **As animações do motion NÃO são sempre as mesmas (Lua, 08/12/2026):** a referência define só o ESTILO (preto, linha branca fina, título pequeno, legenda serifada). Os desenhos, as cenas e os números mudam a cada criativo para acompanhar a copy daquele criativo (o que a fala diz naquele trecho vira a imagem do motion); não reutilizar o mesmo motion em vários criativos.
 - Fundo **preto liso**; desenho em **linha branca fina** (wireframe: cartões com ícone de play, círculo da memória, grade de quadradinhos, constelação de pontos).
 - **Título pequeno branco centralizado no topo** com numeração («1 · El librito de la caja», «2 · Saltar de clase en clase», «3 · Un mapa para cada carta»).
 - **Legenda em serifada branca (fonte tipo Times/Georgia) embaixo**, palavra por palavra, sincronizada com a voz.
