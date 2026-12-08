@@ -83,6 +83,8 @@ Referências herdadas das skills antigas (detalhe que as filhas citam): `referen
 
 **Ângulo de comparação** (atacar o normal do mercado, não o concorrente; vale pra SaaS e low ticket): `references/(referencia-nao-inclusa)` — 4 partes do roteiro, 4 ganchos, checklist Meta, 4 referências, adaptação SaaS. Usar no C2 quando a ficha escolher esse ângulo.
 
+**🔒 «Motion» = MOTION + MATERIAL, por padrão (Lua, 08/12/2026).** Todo criativo de formato motion leva o material real da oferta em cena (takes de calendário/agenda/painel do banco, nunca parado) com o motion (texto animado, legenda em frases) por cima. Só vira motion puro, sem material, quando a pessoa disser «só motion». Na ficha da leva, escrever «motion + material» e marcar «só motion» apenas quando ela pedir.
+
 **Motion explicativo com voz (Remotion), Lua 08/12/2026:** `references/MOTION-REMOTION.md` + template `scripts/motion/`. Pipeline completo (roteiro por cena → grade aprovada → voz ElevenLabs com tempo por palavra → render), legenda em FRASES com a palavra falada em destaque (uma palavra por vez foi reprovada), headline que diz o que a voz diz, «vermelho» em vermelho sem sublinhado, número de exemplo marcado «exemplo ilustrativo». Usar para Reel/Stories de ensino e para o motion de criativo com narração. Estilo preto: `references/FORMATOS-ABERTURA-REMIX-E-MOTION.md`.
 
 **Playbook de leva em idioma novo** (caso Mappa IT, 16/11/2026, aprovado pela pessoa): `references/PLAYBOOK-LEVA-NOVO-IDIOMA.md` — ordem completa (elenco, imagens GPT, Flow, voz, telas, montagem, animadas, QA) e erros reais.
