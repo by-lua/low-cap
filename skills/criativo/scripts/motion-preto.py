@@ -3,7 +3,7 @@
 Cada criativo escolhe as cenas que acompanham a copy dele; NÃO reutilizar o mesmo motion em vários criativos.
 Uso: motion-preto.py <spec.json> <saida.mp4>
 spec.json = {"cenas":[{"tipo":"desordem|pagina|grade|lombadas|linha|checklist","titulo":"...","frase":"...","dur":4.5,"numero":"73","legenda_numero":"libros"}, ...]}
-Tipos: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
+Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
 lombadas (prateleira de livros + «?»), linha (linha do tempo que se conecta), checklist (lista com marcas que aparecem). Caminhos por argumento."""
 import sys, os, math, json, subprocess, tempfile, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -70,7 +70,80 @@ def checklist(t, d, c):
         k = ease((t - 0.9 - r * 0.28) / 0.3)
         if k > 0: d.line([212, y + 36, 236, y + 58, 270, y + 14], fill=BR(255 * k), width=6)
         if k > 0: d.line([310, y + 35, 310 + 530 * k, y + 35], fill=BR(255), width=4)
-CEN = dict(desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
+
+# ---- cenas com a nicho desenhada em linha (Lua, 08/12/2026: ilustração tem de ter a ver com a copy) ----
+def nicho_aberta(d, t, cx=540, cy=900, w=860, h=600, a=255, jit=0.0, linhas=1.0):
+    """nicho aberta: duas páginas, lombada, fita; linhas de texto aparecem. jit>0 embaralha as linhas (perdido)."""
+    import random
+    L, Rr = cx - w / 2, cx + w / 2; top, bot = cy - h / 2, cy + h / 2
+    d.polygon([(L, top + 20), (cx, top), (cx, bot), (L, bot + 20)], outline=BR(a)); d.polygon([(cx, top), (Rr, top + 20), (Rr, bot + 20), (cx, bot)], outline=BR(a))
+    d.line([(cx, top), (cx, bot)], fill=BR(a), width=4); d.line([(cx + 40, bot), (cx + 40, bot + 70)], fill=BR(a * 0.8), width=6)  # fita
+    rnd = random.Random(7)
+    for lado, (x0, <projeto-isolado>) in enumerate(((L + 50, cx - 40), (cx + 40, Rr - 50))):
+        for i in range(11):
+            q = ease((t - 0.1 * i - lado * 0.3) / 0.5) * linhas
+            if q <= 0: continue
+            dx = rnd.uniform(-1, 1) * 70 * jit * math.sin(t * 3 + i); dy = rnd.uniform(-1, 1) * 22 * jit * math.cos(t * 3 + i * 2)
+            y = top + 70 + i * 40 + dy; xe = <projeto-isolado> - (i % 4) * 30
+            d.line([x0 + dx, y, xe + dx, y], fill=BR(200 * q), width=3)
+def nicho_perdida(t, d, c):
+    nicho_aberta(d, t, jit=ease((t - 0.8) / 1.0))
+    for k, (x, y, s) in enumerate(((300, 480, 120), (760, 440, 150), (540, 380, 100), (180, 700, 90), (900, 720, 100))):
+        q = ease((t - 0.6 - k * 0.25) / 0.4) * (0.65 + 0.35 * math.sin(t * 4 + k)); d.text((x, y + 8 * math.sin(t * 3 + k)), "?", font=f(SANS, s), fill=BR(255 * q), anchor="mm")
+def nicho_mapa(t, d, c):
+    """nicho aberta e, sobre as páginas, um trajeto com pins que se conecta (o mapa nasce da nicho)."""
+    nicho_aberta(d, t, linhas=1 - 0.6 * ease((t - 1.0) / 0.8))
+    pts = [(250, 800), (380, 940), (500, 840), (640, 980), (760, 860), (860, 960)]; prog = ease((t - 1.0) / 2.2) * (len(pts) - 1)
+    for i in range(len(pts) - 1):
+        s = max(0, min(1, prog - i)); a, b = pts[i], pts[i + 1]
+        for k in range(10):  # tracejado
+            u0, u1 = k / 10, (k + 0.55) / 10
+            if u0 <= s: d.line([a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0, a[0] + (b[0] - a[0]) * min(u1, s), a[1] + (b[1] - a[1]) * min(u1, s)], fill=BR(), width=4)
+    for i, (x, y) in enumerate(pts):
+        q = ease(prog - i + 1)
+        if q > 0: d.ellipse([x - 16, y - 16, x + 16, y + 16], outline=BR(255 * q), width=4); d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=BR(255 * q))
+def nicho_73(t, d, c):
+    """Antiguo (46) + Nuevo Testamento (27) = 73 livros; lombadas sobem sobre a nicho aberta."""
+    nicho_aberta(d, t, cy=1230, w=760, h=420, linhas=0.6)
+    n1 = int(46 * ease(t / 1.6)); n2 = int(27 * ease((t - 1.3) / 1.2))
+    for i in range(46):
+        r, k = divmod(i, 12); x = 90 + k * 40; y = 500 + r * 75
+        d.rectangle([x, y, x + 28, y + 60], outline=BR(255 if i < n1 else 0), width=2)
+    for i in range(27):
+        r, k = divmod(i, 7); x = 660 + k * 40; y = 500 + r * 75
+        d.rectangle([x, y, x + 28, y + 60], outline=BR(255 if i < n2 else 0), width=2)
+    d.text((300, 450), "Antiguo Testamento  %d" % n1, font=fsm, fill=BR(), anchor="mm"); d.text((800, 450), "Nuevo Testamento  %d" % n2, font=fsm, fill=BR(255 * ease((t - 1.3) / 0.4)), anchor="mm")
+    d.text((W / 2, 340), str(n1 + n2), font=f(SANS, 130), fill=BR(), anchor="mm")
+def nicho_cerrada_sin_guia(t, d, c):
+    """nicho fechada grossa no centro e setas tracejadas apontando para todo lado (sin guía)."""
+    p = ease(t / 0.8); x0, y0, w, h = 340, 760 + (1 - p) * 80, 400, 540
+    d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 14, outline=BR(255 * p), width=4); d.line([x0 + 40, y0, x0 + 40, y0 + h], fill=BR(255 * p), width=3)
+    d.line([x0 + 220, y0 + 130, x0 + 220, y0 + 260], fill=BR(255 * p), width=6); d.line([x0 + 170, y0 + 175, x0 + 270, y0 + 175], fill=BR(255 * p), width=6)
+    for k, (dx, dy) in enumerate(((-330, -120), (330, -160), (-300, 260), (330, 300), (0, -330))):
+        q = ease((t - 0.8 - k * 0.3) / 0.5); cx, cy = x0 + w / 2, y0 + h / 2
+        ex, ey = cx + dx * q, cy + dy * q
+        for s in range(8):
+            u0, u1 = s / 8, (s + 0.5) / 8; d.line([cx + (ex - cx) * u0, cy + (ey - cy) * u0, cx + (ex - cx) * u1, cy + (ey - cy) * u1], fill=BR(180 * q), width=3)
+        d.text((ex, ey), "?", font=f(SANS, 80), fill=BR(255 * q), anchor="mm")
+def nicho_linha(t, d, c):
+    """nicho aberta com a linha do tempo atravessando as duas páginas, nó a nó."""
+    nicho_aberta(d, t, linhas=0.5)
+    pts = [(210 + i * 130, 900 + (-70 if i % 2 else 70)) for i in range(6)]; prog = ease((t - 0.6) / 2.6) * (len(pts) - 1)
+    for i in range(len(pts) - 1):
+        s = max(0, min(1, prog - i)); a, b = pts[i], pts[i + 1]; d.line([a, (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s)], fill=BR(), width=5)
+    for i, (x, y) in enumerate(pts):
+        q = ease(prog - i + 1)
+        if q > 0: d.ellipse([x - 24, y - 24, x + 24, y + 24], outline=BR(255 * q), width=4); d.text((x, y + (-62 if i % 2 else 62)), str(i + 1), font=fsm, fill=BR(255 * q), anchor="mm")
+def nicho_plan(t, d, c):
+    """nicho aberta: página esquerda com texto, página direita com 12 meses e marcas de leitura aparecendo."""
+    nicho_aberta(d, t, linhas=0.5)
+    for m in range(12):
+        r, k = divmod(m, 4); x = 600 + k * 62; y = 790 + r * 110; q = ease((t - 0.4 - m * 0.12) / 0.3)
+        d.rectangle([x, y, x + 46, y + 46], outline=BR(255 * q), width=3)
+        k2 = ease((t - 1.2 - m * 0.22) / 0.25)
+        if k2 > 0: d.line([x + 8, y + 24, x + 20, y + 38, x + 40, y + 8], fill=BR(255 * k2), width=5)
+    d.text((570, 740), "12 meses", font=fsm, fill=BR(255 * ease(t / 0.5)), anchor="mm")
+CEN = dict(nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
 tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.realpath(saida))); n = 0
 for c in spec["cenas"]:
     pal = c["frase"].split(); dur = c["dur"]

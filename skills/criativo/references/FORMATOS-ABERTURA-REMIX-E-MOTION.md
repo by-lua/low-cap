@@ -51,5 +51,15 @@ Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho q
 - Variação permitida: fundo BRANCO ou tom escuro quente com linha clara. O padrão sem pedido = preto.
 - Quando a pessoa pedir «criativo com motion» sem estilo: usar este.
 
+## Motion preto — LIÇÕES (Lua, 08/12/2026; Oferta Exemplo B AR, CT15/CT16)
+1. **A ilustração tem de ter a ver com a copy e com o produto.** Cada cena do motion mostra o que a fala daquele trecho diz, usando o objeto do produto/tema (no Oferta Exemplo B: a **nicho aberta/fechada** desenhada em linha). Desenho genérico (páginas soltas, caixinhas, grade de quadrados sem ligação com o tema) foi reprovado: «não parece ter nada a ver».
+2. **Não desenhar «a página do material» em wireframe:** ficou pobre. O material real aparece nos takes e na cena final; no motion o objeto-símbolo do tema (nicho, carta, calendário…) carrega a ideia.
+3. **Cada criativo tem as SUAS cenas;** nunca repetir o mesmo motion em dois criativos da leva. Exemplos que funcionaram: «me perdía» = nicho aberta com linhas embaralhando e «?» flutuando; «descubrí el mapa» = trajeto tracejado com pins nascendo sobre a nicho; «73 libros» = 46 (Antiguo) + 27 (Nuevo) = 73 lombadas subindo; «sin guía» = nicho fechada com setas «?» para todo lado; «línea de tiempo» = linha atravessando a nicho aberta nó a nó; «plan de lectura» = 12 meses com marcas aparecendo.
+4. **Ordem do conteúdo = a da mãe;** a fala de cada cena é a ideia correspondente da mãe (primeira pessoa se a mãe é UGC em primeira pessoa). Duração da cena = duração da voz + 0,6 s (a voz é gerada ANTES e o motion se ajusta a ela).
+5. **Layout:** título pequeno no topo (y≈200), desenho no miolo (nada acima do título), legenda serifada branca embaixo (y≈1640), número grande não pode cobrir o título.
+6. **Ferramentas (todas em `scripts/`):** `motion-preto.py` (tipos `nicho_perdida`, `nicho_mapa`, `nicho_73`, `nicho_cerrada_sin_guia`, `nicho_linha`, `nicho_plan` + genéricos; para outro tema, acrescentar o objeto-símbolo da oferta como função nova, sem texto de oferta dentro do script) e `montar-motion-takes-card.py` (voz → motion → takes com legenda amarela karaokê → cena final em motion com CTA, com gancho opcional na frente). Config por criativo em `montagem-config.json` na pasta do criativo.
+7a. **A fala do motion tem de dizer o OBJETO pelo nome (Lua, 08/12/2026):** quando o motion abre o criativo (sem gancho falado antes), a fala não pode usar pronome sem referente. «Siempre intentaba leerla» (certo no CT1, que tem gancho antes) vira «Siempre intentaba leer **la nicho**» no motion de abertura. Conferir a 1ª fala de cada motion: o produto/tema aparece por extenso.
+7. **Takes diferentes por criativo** (não repetir a ordem de takes entre criativos da mesma leva).
+
 ## Onde cada tipo entra na ficha da leva
 Na coluna «Fonte das cenas» da ficha, escrever a receita (A–G). Remix de vídeo = mãe fixa + receita diferente em cada peça.

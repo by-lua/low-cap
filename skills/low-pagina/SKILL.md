@@ -5,6 +5,8 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
 
 # low-pagina — E3, página de vendas
 
+> **Preço local por moeda (regra de 08/12/2026):** o valor em moeda local mostrado na página sai da **API do Trackeador** (`cg ofertas … listar --todas-moedas`), nunca de Hotmart, cotação do navegador ou leitura visual. Receita, script e regra de moeda não cotada: `references/PRECO-LOCAL-TRACK.md` · `scripts/gerar-hm-track.py`.
+
 > **REGRA FIXA (10/11/2026) — CONFIGURAÇÃO DA PÁGINA: IC SÓ NO CLIQUE QUE VAI PRO CHECKOUT (pixel Meta E Trackeador).** **O Modelo Padrão já vem configurado certo** (`modelos/modelo-padrao/index.html`, conferido 10/11/2026: botão do Básico `data-upsell` sem `data-tk-*`; Completo, botões do popup e saída com `data-plan` + `data-tk-value`/`data-tk-currency`; sem `fbq` de IC). Página feita a partir dele: **não reconfigurar, só CONFERIR** que isso se manteve (troca de valores, link de checkout por `data-plan`). Página fora do modelo: configurar igual.
 > - Botão do Básico que só **abre o popup** de upgrade pro Completo mais barato: **sem** `data-tk-*`, **sem** `data-plan`, **sem** href de checkout (`data-upsell="1" href="#upgradepopup" role="button"`) e sem `fbq` próprio → 0 IC.
 > - Botões do popup ("quero o Completo mais barato" / "sigo com o Básico"), botão do Completo na página e botão da oferta de saída: link real do checkout + `data-tk-value`/`data-tk-currency` com o valor DAQUELE botão → 1 IC no clique.
