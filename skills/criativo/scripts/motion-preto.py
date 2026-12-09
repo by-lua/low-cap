@@ -3,7 +3,7 @@
 Cada criativo escolhe as cenas que acompanham a copy dele; NÃO reutilizar o mesmo motion em vários criativos.
 Uso: motion-preto.py <spec.json> <saida.mp4>
 spec.json = {"cenas":[{"tipo":"desordem|pagina|grade|lombadas|linha|checklist","titulo":"...","frase":"...","dur":4.5,"numero":"73","legenda_numero":"libros"}, ...]}
-Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
+Tipos com calendário/agenda: calendario_mes, calendario_12, agenda_conectada, agenda_campos. Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
 lombadas (prateleira de livros + «?»), linha (linha do tempo que se conecta), checklist (lista com marcas que aparecem). Caminhos por argumento."""
 import sys, os, math, json, subprocess, tempfile, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -143,7 +143,59 @@ def nicho_plan(t, d, c):
         k2 = ease((t - 1.2 - m * 0.22) / 0.25)
         if k2 > 0: d.line([x + 8, y + 24, x + 20, y + 38, x + 40, y + 8], fill=BR(255 * k2), width=5)
     d.text((570, 740), "12 meses", font=fsm, fill=BR(255 * ease(t / 0.5)), anchor="mm")
-CEN = dict(nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
+# ---- cenas de CALENDÁRIO/AGENDA em linha (Lua, 08/12/2026: objeto-símbolo do calendário; sem texto de oferta) ----
+def _grade_mes(d, t, x0, y0, cw, ch, cols=7, rows=5, t0=0.0, luas=(), a=255):
+    for n in range(cols * rows):
+        r, c_ = divmod(n, cols); q = ease((t - t0 - n * 0.025) / 0.3)
+        if q <= 0: continue
+        x, y = x0 + c_ * cw, y0 + r * ch
+        d.rectangle([x, y, x + cw - 6, y + ch - 6], outline=BR(a * q), width=2)
+        if n in luas:
+            cx, cy = x + (cw - 6) / 2, y + (ch - 6) / 2; rr = min(cw, ch) * 0.28
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=BR(a * q), width=2)
+            if luas.index(n) % 2 == 0: d.pieslice([cx - rr, cy - rr, cx + rr, cy + rr], 90, 270, fill=BR(a * q))
+def calendario_mes(t, d, c):
+    q = ease(t / 0.7); d.rounded_rectangle([160, 560, 920, 1400], 14, outline=BR(255 * q), width=3)
+    d.text((540, 640), c.get("legenda_numero", ""), font=ft, fill=BR(255 * q), anchor="mm")
+    _grade_mes(d, t, 200, 720, 100, 118, t0=0.5, luas=(3, 9, 16, 22, 29))
+    r = ease((t - 2.0) / 0.5); d.ellipse([650, 1130, 770, 1250], outline=BR(255 * r), width=4)
+def calendario_12(t, d, c):
+    for m in range(12):
+        r, k = divmod(m, 3); q = ease((t - 0.25 * m) / 0.5); x0, y0 = 120 + k * 300, 520 + r * 310
+        d.rounded_rectangle([x0, y0, x0 + 270, y0 + 280], 10, outline=BR(255 * q), width=2)
+        _grade_mes(d, t, x0 + 14, y0 + 70, 34, 30, t0=0.25 * m + 0.2, luas=((m * 5) % 28, (m * 7 + 9) % 28), a=190)
+        cx, cy = x0 + 135, y0 + 34
+        if m % 4 == 0: d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], outline=BR(255 * q), width=3)
+        elif m % 4 == 1: d.polygon([(cx, cy - 18), (cx - 16, cy + 12), (cx + 16, cy + 12)], outline=BR(255 * q))
+        elif m % 4 == 2: d.line([cx - 18, cy, cx + 18, cy], fill=BR(255 * q), width=3); d.line([cx, cy - 18, cx, cy + 18], fill=BR(255 * q), width=3)
+        else: d.arc([cx - 18, cy - 18, cx + 18, cy + 18], 40, 320, fill=BR(255 * q), width=3)
+    d.text((W / 2, 1520), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.2) / 0.5)), anchor="mm")
+def _agenda_pagina(d, t, x0, y0, w, h, t0=0.0, campos=3, a=255):
+    d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 12, outline=BR(a * ease((t - t0) / 0.5)), width=3)
+    for i in range(campos):
+        q = ease((t - t0 - 0.4 - i * 0.3) / 0.4); yy = y0 + 40 + i * (h - 80) / campos
+        d.rounded_rectangle([x0 + 24, yy, x0 + w - 24, yy + (h - 110) / campos], 8, outline=BR(a * q), width=2)
+        for l in range(3): d.line([x0 + 44, yy + 30 + l * 28, x0 + w - 60 - (l % 2) * 70, yy + 30 + l * 28], fill=BR(150 * q), width=2)
+        d.rectangle([x0 + w - 70, yy + 14, x0 + w - 44, yy + 40], outline=BR(a * q), width=2)
+def agenda_conectada(t, d, c):
+    d.rounded_rectangle([90, 600, 500, 1240], 12, outline=BR(255 * ease(t / 0.5)), width=3)
+    _grade_mes(d, t, 112, 700, 56, 66, t0=0.3, luas=(4, 11, 18, 24))
+    _agenda_pagina(d, t, 580, 600, 410, 640, t0=0.8)
+    for k in range(12): d.ellipse([524, 640 + k * 48, 548, 664 + k * 48], outline=BR(255 * ease((t - 0.2 - k * 0.05) / 0.3)), width=2)  # espiral
+    p = ease((t - 2.0) / 1.2)
+    if p > 0:
+        <projeto-isolado>, y1, x2, y2 = 440, 1090, 640, 770; xm = <projeto-isolado> + (x2 - <projeto-isolado>) * p; ym = y1 + (y2 - y1) * p
+        d.line([<projeto-isolado>, y1, xm, ym], fill=BR(255), width=5); d.ellipse([xm - 10, ym - 10, xm + 10, ym + 10], fill=BR(255))
+    d.text((W / 2, 1400), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 2.8) / 0.5)), anchor="mm")
+def agenda_campos(t, d, c):
+    _agenda_pagina(d, t, 200, 560, 680, 860, t0=0.0, campos=3)
+    for i in range(3):
+        q = ease((t - 1.6 - i * 0.5) / 0.4)
+        if q > 0:
+            yy = 560 + 40 + i * (860 - 80) / 3 + 40; d.line([228, yy + 40, 250, yy + 66, 290, yy + 20], fill=BR(255 * q), width=6)
+    d.text((W / 2, 1500), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 2.6) / 0.5)), anchor="mm")
+
+CEN = dict(calendario_mes=calendario_mes, calendario_12=calendario_12, agenda_conectada=agenda_conectada, agenda_campos=agenda_campos, nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
 tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.realpath(saida))); n = 0
 for c in spec["cenas"]:
     pal = c["frase"].split(); dur = c["dur"]

@@ -5,15 +5,27 @@
 > BR→internacional e a regra da oferta de membro (1 degrau abaixo do menor preço) ficam lá — não repetir número aqui.
 
 
-## 🔒 País com valor local EXATO no checkout = página só em moeda local, certinha (regra de 08/12/2026)
-Vale para **todo país em que o checkout cobra um valor local definido**: preço **fixado** por nós (`--fixar`, ex.: Argentina, `ESCADA-DE-PRECO.md` §4d) **ou** cotado pelo Trackeador (MXN, COP, CLP, PEN, UYU, BOB, PYG, EUR: a tabela `HM`, lida da API, é o que o checkout cobra). Nesses países a página mostra **só o valor local**, em TODA a página, e nunca «aproximado»:
-- **Sem** o aviso «Valor aproximado en tu moneda…», **sem** o US$ embaixo, **sem** nenhum «US$» solto: riscado dos bônus, total riscado, botões e preços dos modais (Upgrade, Saída, roleta), faixa do topo.
-- **Sem** o texto «* El precio se convierte a tu moneda local al momento del pago» (some em toda a página).
-- **Roleta/popup:** o selo diz um percentual (ex.: -67%) e a conta tem de fechar. O riscado vem do preço local da saída ÷ (1 − desconto do selo), arredondado ao final da moeda; nunca do «valor de» em US$ convertido, senão o selo mente (caso AR: 16.900 → 6.900 = -59% com selo -67%).
-- Riscado que não existe na tabela (bônus «valor de», total) é **derivado** pela razão do Completo, terminando em 900 (ARS), 990 (milhares) ou ,90; avisar a pessoa de que é âncora derivada.
-- **Fica em US$ só** o país que o Trackeador não cota (CRC, DOP, GTQ, HNL, NIO, PAB): lá o checkout cobra em US$, então a página em US$ está certa, e o aviso «convierte» vale.
-- No script `precio-latam.js`: `FIJA` = toda moeda de `HM`; `localizarTextos()` troca os «US$ x» (cria `span`, nunca grava HTML como texto), recalcula o riscado da roleta e esconde o aviso.
-- **Teste obrigatório antes de dar por pronto** (headless, `?pais=XX` + `loc=XX` simulado, desktop e celular): zero «US$», zero «aproximado», zero «<small», roleta aberta e girada com a conta do selo fechando, botão do modal igual ao valor do checkout público (`…/<oferta>?pais=XX`). País novo com valor fixo = `--fixar` no gateway + `gerar-hm-track.py` + republicar + este teste.
+## 🔒 LÓGICA POR CASO: o que a página, o checkout e o link têm de ser (regra de 08/12/2026)
+**Primeiro classifique o país** (um país = um caso). O caso decide TUDO de uma vez: valor na página, riscado, modais, roleta, link, aviso e teste. Nunca montar «um pedaço» (só o preço, só o link) sem o resto do caso.
+
+| Caso | O que é | Valor na página | Checkout e link | Aviso «aproximado»/US$ |
+|---|---|---|---|---|
+| **A · Valor TRAVADO** | país com preço da casa fixado no checkout (`--fixar`, ex.: Argentina, tabela em `ESCADA-DE-PRECO.md` §4d) | só o valor local travado, em tudo | checkout do Trackeador; **todo link leva `?pais=XX`** | **nenhum**: sem aviso, sem US$ |
+| **B · Cotado pelo checkout** | moeda que o Trackeador cota e cobra (MXN, COP, CLP, PEN, UYU, BOB, PYG, EUR; tabela `HM` da API) | só o valor local da `HM` (é exato: o checkout cobra isso), em tudo | checkout do Trackeador; **todo link leva `?pais=XX`** | **nenhum** |
+| **C · Sem cotação** | moeda que o Trackeador não cota (CRC, DOP, GTQ, HNL, NIO, PAB) | **US$** (o checkout cobra US$) | link sem `?pais` | aviso «se convierte a tu moneda» **vale** aqui |
+| **D · Checkout DIFERENTE** | o país usa outro gateway/produto/oferta (Hotmart, Mercado Pago próprio, link de oferta própria do país…) | o valor **que ESSE checkout cobra**, lido dele (nunca a tabela do Trackeador nem conversão) | o **link próprio daquele checkout**, sem `?pais` do Trackeador; o link vem do cadastro da oferta daquele país | aviso só se o valor da página for aproximado; valor lido do checkout = sem aviso |
+
+**Regras que valem em A, B e D (valor local exato):**
+1. **Nada em dólar sobra** em toda a página: faixa, cartões, riscado dos bônus, total riscado, botões e preços de TODOS os modais (Upgrade, Saída, roleta). Sem «US$» solto e sem «Valor aproximado…». O texto «* El precio se convierte…» some.
+2. **Riscado que não existe na tabela** (bônus «valor de», total) = derivado pela razão do Completo, final 900 (ARS), 990 (milhares) ou ,90; avisar a pessoa de que é âncora derivada.
+3. **Roleta/popup de saída:** o selo diz um percentual (ex.: -67%) e a conta fecha: riscado = preço local da saída ÷ (1 − selo). Nunca o «valor de» em US$ convertido (caso AR: 16.900 → 6.900 = -59% com selo -67%).
+4. **Modal de Upgrade, «Todo esto por solo X más»:** X = **diferença real** local (preço do Upgrade − preço do Básico), nunca o «US$ 2» convertido (AR: 5.000, não 1.900).
+5. **Link do checkout fixo no país** (A e B): `?pais=XX` em todo `a[href*="pay."]` (botões, modais, roleta, saída, `retour.html`), reaplicado no `pointerdown`/`click` (o loader do Trackeador reescreve o href) e guardado em `sessionStorage` (`cm_pais`) para o `retour.html`. Assim o checkout cobra a moeda do país mesmo com VPN ou detecção por IP falhando.
+6. **O que a página mostra tem de ser igual ao que o checkout cobra:** mudou preço no gateway → rodar `gerar-hm-track.py` (lê a API) e republicar a página, senão um mostra X e o outro cobra Y.
+
+**Como montar um país novo (ordem):** (1) classificar A/B/C/D → (2) A: `--fixar MOEDA=valor` em TODA oferta do produto (front, saída, upgrade, oferta especial) e nos bumps (limite dos bumps na skill `trackeador`); D: ler preço e link do checkout daquele país e cadastrar em `OFERTA.md` → (3) `gerar-hm-track.py` (A/B) → (4) página: moeda entra em `FIJA` (A e B = toda moeda de `HM`; D = tabela própria lida do checkout) → (5) republicar → (6) teste.
+
+**Teste obrigatório antes de dar por pronto** (headless, `?pais=XX` e `loc=XX` simulado, celular e desktop): zero «US$», zero «aproximado», zero «<small»; roleta aberta e girada com a conta do selo fechando; modal Upgrade com a diferença real; botão do modal = valor do checkout público (`…/<oferta>?pais=XX`); todos os links com `pais=XX` (A e B) ou o link próprio (D); país C continua em US$ e sem `?pais`. **Implementação de referência:** `_skills/low-pagina/scripts/precio-latam-fixo.js` (funções `FIJA`, `localizarTextos`, `fijarLinks`, `redond`; a tabela `HM` é regravada por `gerar-hm-track.py`).
 
 ## 🔒 PERGUNTA FIXA ANTES DE MONTAR O PREÇO DE PÁGINA INTERNACIONAL (regra de 07/12/2026): «qual dos dois modelos?»
 Em toda página de oferta internacional (nova, clonada, adaptada ou quando ela pedir mexer no preço da página), **o agente PERGUNTA qual modelo ela quer, explicando os dois por extenso, e espera a resposta** (🛑). Nunca escolher sozinho, nunca assumir o último que ela usou. Texto da pergunta (adaptar só o exemplo):

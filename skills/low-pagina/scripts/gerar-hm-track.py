@@ -17,7 +17,7 @@ def arg(nome, padrao=None):
 if len(sys.argv) < 2 or sys.argv[1].startswith('--'):
     sys.exit(__doc__)
 js, org, mapa = sys.argv[1], arg('--org'), arg('--mapa')
-moedas = arg('--moedas', 'MXN,COP,ARS,PEN,CLP,UYU,BOB,PYG,EUR').split(',')
+moedas = arg('--moedas', 'MXN,COP,ARS,PEN,CLP,UYU,BOB,PYG,CRC,DOP,GTQ,HNL,NIO,EUR').split(',')
 if not org or not mapa:
     sys.exit('faltou --org e/ou --mapa\n' + __doc__)
 

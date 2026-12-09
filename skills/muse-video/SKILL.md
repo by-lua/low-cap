@@ -47,3 +47,14 @@ Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gera
 - **Helper pronto:** `gerar.sh <jpg> <prompt.txt> <saida.mp4>` (cola, envia, espera o `<video>` novo e baixa) em `criativos/_producao/leva-2026-12-08-ctv56-remix/muse/` da <Oferta Exemplo>; base64 por `python3`, nunca `sed` (a lista de argumentos estoura).
 - Clipes de 4–5 s saem com voz sintética em ~-19 dB; mão com microfone fica no lugar até o fim quando o prompt manda («no mesmo lugar até o fim»).
 - **Cortar o clipe na última palavra (Lua, 08/12/2026):** mesmo pedindo duração justa, o clipe pode vir com silêncio no fim (R3/R5) ou com a última palavra repetida (R4, «monde, monde»). Depois de gerar, medir o volume por 0,1 s, achar onde a fala acaba e cortar ali (+0,1 s, fade de 0,08 s no áudio) antes de montar. Conferir a transcrição do vídeo final: nenhuma palavra em dobro.
+
+## Erros típicos do Muse e como cortar (Lua, 08/12/2026) — conferir SEMPRE antes de montar
+| Erro | Como aparece | Correção |
+|---|---|---|
+| **Silêncio no fim** | fala acaba e o clipe segue 0,5–1,5 s parado (R3: fala até 3,05 s em clipe de 4 s; R5: até 3,55 s em clipe de 5 s) | cortar em «fim da última palavra + 0,1 s» |
+| **Última palavra/frase repetida** | «tout le monde, monde» (R4: 2º «monde» de 2,7 a 3,3 s) | cortar logo depois da 1ª; conferir a transcrição do vídeo FINAL (nenhuma palavra em dobro) |
+| **Duração arredondada para cima** | pedido 3,5 s vira 4 s; 4,5 vira 5 | pedir segundos inteiros e cortar depois |
+| **Reaproveita a imagem anterior** | clipe do R5 saiu com a imagem do R3 | prompt «imagem NOVA» + descrição; comparar 1º quadro com a imagem enviada |
+| **Voz sintética, sem clone** | timbre muda a cada clipe | corpo narrado usa clone ElevenLabs temporário tirado do áudio do clipe |
+
+**Como achar o ponto de corte:** medir o volume em janelas de 0,1 s (`ffmpeg … -f s16le` + RMS em python; ruído de sala ≈ 100–300, fala > 1000) e cortar onde o volume cai para o ruído de sala pela 1ª vez depois da última palavra. `silencedetect -38dB` só serve quando o clipe tem silêncio real (R5 não tinha). Corte: `ffmpeg -i clipe.mp4 -t <fim> … -af "afade=t=out:st=<fim-0,08>:d=0,08"` e `abertura.ate` = duração cortada (`producao_muse.py`, campo `fim`). Legenda do clipe cortado: palavras só até o corte.
