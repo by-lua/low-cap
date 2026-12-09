@@ -4,6 +4,10 @@
 > preço aparece na página** (moeda da oferta + aviso cinza). Piso internacional (2,90), degraus ,90, equivalência
 > BR→internacional e a regra da oferta de membro (1 degrau abaixo do menor preço) ficam lá — não repetir número aqui.
 
+
+## 🔒 Moeda com preço FIXO da casa = só o valor local (regra de 08/12/2026)
+País cujo preço é **fixo** na tabela da casa (hoje a **Argentina, ARS**, `ESCADA-DE-PRECO.md` §4d, fixado no gateway com `--fixar`) **não é cotação**: a página mostra **só o preço local** (e o riscado local), **sem** o aviso «Valor aproximado en tu moneda. El valor final se confirma en el checkout.» e **sem o US$ embaixo**. O aviso e o US$ ficam só nas moedas convertidas pela cotação (MXN, COP, CLP…). No script `precio-latam.js`: lista `FIJA = { ARS:1 }`; a moeda que entra nela esconde o `.price-note`. Moeda nova com preço fixo = entra em `FIJA` + `--fixar` no gateway + rodar `gerar-hm-track.py` e republicar. Conferir com `?pais=AR`.
+
 ## 🔒 PERGUNTA FIXA ANTES DE MONTAR O PREÇO DE PÁGINA INTERNACIONAL (regra de 07/12/2026): «qual dos dois modelos?»
 Em toda página de oferta internacional (nova, clonada, adaptada ou quando ela pedir mexer no preço da página), **o agente PERGUNTA qual modelo ela quer, explicando os dois por extenso, e espera a resposta** (🛑). Nunca escolher sozinho, nunca assumir o último que ela usou. Texto da pergunta (adaptar só o exemplo):
 

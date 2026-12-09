@@ -1,5 +1,8 @@
 # ESCADA DE PREÇO — fonte única (internacional e Brasil)
 
+> **VIGENTE × OBSOLETO (regra de 08/12/2026) — leia antes de qualquer preço.** Só valem as tabelas **§4b (bumps), §4c (saída por nível) e §4d (planos)**: moeda forte = escada **barata** (5,90 · 8,90 · 14,90 · 4,90) ou **cara** (7,90 · 12,90 · 19,90 · 6,90); Argentina = plano **mais barato** (7.900 · 12.900 · 16.900 · saída 6.900), **intermediário** ou **mais caro**. **OBSOLETOS, não usar em nada novo nem em ajuste:** o padrão de teste de 08/11/2026 (Básico 5,90 · Completo 12,90 · Popup 7,90 · Saída 4,90); em ARS o antigo 7.900 · 14.900 · 10.900 · 4.900 com bumps 3.900 e combo 5.900; e qualquer tabela de preço copiada de `OFERTA.md`/`FUNIL.md` de oferta antiga. Preço de ARS vem **sempre** daqui, nunca de oferta anterior nem de memória. Qual plano/escada a oferta usa é decisão da pessoa: sem ela, perguntar.
+
+
 **Criado em:** 23/11/2026, por ordem. **Esta é a única fonte** de preço de degrau, piso e oferta de
 membro. Onde outra skill citar preço de piso/degrau, ela aponta pra cá — não repete número.
 **Regra de dado:** aqui só há preço genérico e a lógica. Valor real de oferta mora na pasta da oferta
