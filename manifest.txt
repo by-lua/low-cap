@@ -50,6 +50,7 @@ ctv-video
 pedir-openbot-campanha
 gpt-imagem-playwright
 flow-mcp
+muse-video
 flow-video-playwright
 depoimentos-video
 embedded-captions

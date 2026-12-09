@@ -1,0 +1,48 @@
+---
+name: muse-video
+description: Gerador de vídeo do dia a dia do LOW-TICKET (entrou no workflow em 08/12/2026): clipe imagem→vídeo no Muse (muse.ai) pelo navegador, com fala sintetizada e medição do gasto no limite semanal gratuito. Use quando a pessoa pedir "gera no Muse", "usa o Muse", "testa no muse.ai" e SEMPRE que for gerar clipe falado ou cena animada de criativo, no lugar do Flow/KIE (exceto take do entregável com texto miúdo).
+---
+
+# muse-video — clipe imagem→vídeo no Muse (teste de 08/12/2026)
+
+> **Está no workflow (regra de 08/12/2026): hoje o gerador de clipe é o Muse.** Quem for gerar clipe falado/animado de criativo usa esta skill; Flow e KIE ficam de reserva. Quem pedir «usa o Muse» cai aqui.
+
+## 🔒 REGRA DE DURAÇÃO DO MUSE — SEM FOLGA (Lua, 08/12/2026)
+**O Muse NÃO precisa de respiro no fim, ao contrário do Flow.** Com folga sobrando no clipe, ele **repete as últimas palavras** (aconteceu no R3: fala de 6 palavras num clipe de 6 s repetiu o final). Portanto:
+- Duração pedida = **tempo da fala + ~0,3 s**, nunca `tela + 1,5 s de respiro` (a regra do Flow NÃO vale aqui). R3: «Je vous présente mon <Oferta Exemplo> 2027» (6 palavras) cabe em ~3–3,5 s.
+- No prompt: a frase falada **uma vez só**, termina junto com o clipe: «ela diz a frase UMA vez, termina a última palavra no último segundo e fica em silêncio, boca fechada». Nada de «continua sorrindo por mais X s».
+- Fala maior = mais palavras no mesmo clipe, não clipe mais longo. Fórmula de partida: `segundos ≈ 0,5 + palavras ÷ 2,5`, arredondado para cima em 0,5.
+- Conferir ao ouvir: nenhuma palavra repetida no fim; se repetiu, encurtar 1 s e regenerar (custa ~2 % do limite).
+
+
+Fonte única da mecânica do Muse para o sistema LOW-TICKET. Dados de conta/e-mail NÃO moram aqui (só no projeto).
+
+## O que é (medido)
+- muse.ai = app de **agente pessoal** em chat (abas Feed, Ideias, Metas, Biblioteca). O vídeo sai pedindo ao agente na conversa; o modelo é só **«Muse Video»** (sem lista de modelos).
+- Perfil de navegador: `muse` (porta <PORTA>). Sessão: `agent-browser --session muse ...`.
+- Entrega medida: imagem 941×1672 → clipe **656×1152, 24 fps, h264 + aac (com voz)**, ~6 s pedidos saíram **6,0 s** (o agente diz que o clipe «tem cerca de 10 s», mas respeitou 6 s no prompt). **720p não é escolhível** (656p).
+- **Custo: 2 a 3 % do limite semanal gratuito por clipe curto** (6 s = 2 %; 4 s = 3 % no R3 v2; ~30–49 clipes/semana; reseta no dia/hora que o agente informa). Não mostra créditos, só %.
+- Voz = **sintetizada pelo modelo**; sem clone, sem garantia de sincronia labial nem da frase exata. Para clone da expert, trocar a voz depois (`ctv-edicao`) como no clipe do Flow.
+- O agente não ouve o áudio: conferir a fala/boca com o ouvido ou com transcritor (nesta máquina não há whisper instalado).
+
+## Passo a passo
+1. `agent-browser --session muse tab` → conferir que está em `muse.ai` (aba Conversa).
+2. **Anexar = COLAR a imagem, nunca abrir seletor** (regra de 08/12/2026): `scripts/colar-imagem.js` com a imagem como JPG ≤ 1 MB (`magick ref.png -resize 720x -quality 88 ref.jpg`; `base64 -w0`). A imagem sobe sozinha e aparece na conversa. `agent-browser upload` num `input[type=file]` NÃO funcionou aqui (responde ✓ e a imagem não chega).
+3. Mandar o pedido num texto só (`keyboard inserttext` + `key Enter`): formato, duração, fala exata entre aspas, câmera parada, «sem música e sem legendas». Frase falada com números por extenso. Prompt afirmativo (o que ela faz), nunca só proibição.
+4. Esperar ~30–60 s. Conferir a conversa (`screenshot`), a tarefa «Gerar vídeo…» na lateral e perguntar «quanto do limite gratuito esse vídeo gastou?».
+5. **Baixar:** `eval` com `fetch(video.currentSrc)` → `FileReader` → base64 → gravar no projeto (o clipe gerado é o `<video>` de maior `videoWidth`). Ver o comando em `references/` do teste: `criativos/_producao/leva-2026-12-08-ctv56-remix/teste-muse/`.
+6. Conferir: `ffprobe` (656×1152, 24 fps, duração), 3 quadros (início/meio/fim) × imagem inicial, `volumedetect`. Registrar custo (% do limite) no `STATUS.md` da oferta.
+
+## Limites vistos no teste (R3, expert FR com lapela)
+- Rosto, cabelo, roupa e cenário mantidos; porém o **enquadramento fecha (zoom) e o último quadro baixa a mão com o microfone para fora do quadro**. Câmera «parada» pedida no prompt não foi 100 % obedecida.
+- Não serve para take do entregável com texto miúdo (regra da casa: Flow 720p). Serve para clipe falado curto de teste.
+
+## Regras da casa que continuam valendo
+Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gerado sem a pessoa mandar; termos neutralizados da oferta na fala; registrar a peça em `ATIVOS.md` § 4.
+
+## Lições do refazimento R3/R4/R5 (08/12/2026)
+- **Duração sai arredondada para segundo inteiro** (pedi 3,5 → 4 s; 4 → 4 s; 4,5 → 5 s). Peça já em segundos inteiros: `ceil(0,5 + palavras ÷ 2,5)`.
+- **Quadrado funciona:** pedir «vídeo quadrado 1:1» devolveu 960×960 (metade de baixo do meio a meio). Vertical = 656×1152.
+- **Imagem nova na mesma conversa pode ser ignorada:** no R5 o Muse reaproveitou a imagem do R3 (a mulher com o microfone, sem caderno). Dizer no prompt «esta é uma imagem NOVA, diferente das anteriores: <descrição do que aparece>» e conferir os quadros do clipe × imagem antes de aceitar.
+- **Helper pronto:** `gerar.sh <jpg> <prompt.txt> <saida.mp4>` (cola, envia, espera o `<video>` novo e baixa) em `criativos/_producao/leva-2026-12-08-ctv56-remix/muse/` da <Oferta Exemplo>; base64 por `python3`, nunca `sed` (a lista de argumentos estoura).
+- Clipes de 4–5 s saem com voz sintética em ~-19 dB; mão com microfone fica no lugar até o fim quando o prompt manda («no mesmo lugar até o fim»).
