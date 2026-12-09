@@ -64,3 +64,5 @@ Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho q
 
 ## Onde cada tipo entra na ficha da leva
 Na coluna «Fonte das cenas» da ficha, escrever a receita (A–G). Remix de vídeo = mãe fixa + receita diferente em cada peça.
+
+**Montagem do formato F (conferido 08/12/2026, erro da leva CTV 113):** metade de cima = material (1080×960), metade de baixo = expert (1080×960, clipe quadrado), divisão exata no meio (y=960); a **legenda da abertura fica CENTRALIZADA em y=960 (na linha da divisão)**, não a 70%; só depois da abertura corta para material em tela cheia e a legenda volta a 70% (y=1400). `montar_v2.py`: `abertura.legenda_y = 960`.
