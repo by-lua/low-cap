@@ -73,3 +73,6 @@ Mostrar o bloco pronto, depois **uma linha** com as suposições (ex.: «recap =
 
 ## A skill aprende a cada uso
 Regra nova da pessoa sobre o pedido ao OpenBot entra aqui (e em `_memoria/INSTRUCOES-SUBIR-BID-OPENBOT.md` se for dado da casa), substituindo a antiga, sem duplicar e sem dado de conta/empresa. Dizer no fecho, em uma linha, o que aprendeu (ou que não houve novidade).
+
+## Link do anúncio = página do ângulo (regra de 10/12/2026)
+No bloco para o OpenBot, o link de cada anúncio vem da seção `## Página do ângulo` do `anuncio.md` do CTV (registro em `<oferta>/PAGINAS-POR-ANGULO.md`), não da página principal. Anúncios de ângulos diferentes levam links diferentes: escrever a URL por anúncio ou por conjunto. Falta a seção ou a página não está no ar = perguntar à pessoa antes de escrever o texto.

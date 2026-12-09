@@ -15,3 +15,6 @@ Regra fixa: quando um criativo vende (Trackeador) ou a pessoa diz «faz uma pág
 
 ## Nunca
 Mexer na página em uso. Inventar número, depoimento ou funcionalidade. Esquecer o passo 5.
+
+## Registro e link do anúncio (regra de 10/12/2026)
+Antes do passo 1, ler `PAGINAS-POR-ANGULO.md` da oferta: o ângulo já tem página? Então reusa e não cria outra. Ao terminar o passo 7, gravar a linha no registro e preencher a seção `## Página do ângulo` do `anuncio.md` de cada criativo que leva a ela. Regra completa: `low-ticket/references/PAGINA-DE-ANGULO-E-CHECKOUT-PROPRIO-TRACKEADOR.md` § 11.
