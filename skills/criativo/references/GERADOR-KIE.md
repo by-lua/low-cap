@@ -1,4 +1,5 @@
 > **🔒 ORDEM DOS GERADORES DE CLIPE (Lua, 08/12/2026): 1º MUSE (`_skills/muse-video/SKILL.md`), depois o resto.** Para vídeo imagem→clipe o Muse é a primeira opção; KIE e Flow viram reserva (Flow continua para take do entregável com texto miúdo). O restante deste arquivo descreve as reservas.
+> **Atualização (Lua, 10/12/2026): para IMAGEM o KIE continua o padrão (este arquivo vale). Para VÍDEO/CLIPE o padrão agora é o Muse (`muse-video`); as partes de vídeo deste arquivo (Omni Flash, Grok, preços por segundo) valem só como reserva.**
 
 # GERADOR KIE — imagem e vídeo por API (CLI) · decidido pela pessoa em 03/12/2026
 

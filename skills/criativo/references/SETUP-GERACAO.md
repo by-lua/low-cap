@@ -1,9 +1,10 @@
 # SETUP DE GERAÇÃO — KIE (padrão) × CLÁSSICO (regra de 04/12/2026)
+> **Atualização (Lua, 10/12/2026): no setup padrão a IMAGEM sai pelo KIE e o VÍDEO/CLIPE sai pelo Muse (`muse-video`).** Onde este arquivo e os outros dizem «vídeo KIE», lê-se Muse; o KIE de vídeo vira reserva. Take do entregável com texto miúdo continua Flow 720p.
 O kit tem **dois setups**. A escolha vale para imagem, vídeo e voz juntos e fica registrada em **`_memoria/SETUP-GERACAO.md`** (dado local, não vai em skill).
 | | **KIE (padrão, custo baixo)** | **Clássico** |
 |---|---|---|
 | Imagem | KIE: GPT Image 2 1K (criativo) · GPT Image 2 2K (entregável) | GPT Playwright (ChatGPT, skill `gpt-imagem-playwright`) |
-| Vídeo | KIE: Grok Imagine Video 1.5, **sempre 720p** | Google Flow (skill `flow-mcp`) |
+| Vídeo | **Muse (skill `muse-video`), padrão desde 10/12/2026**; KIE (Omni Flash 1.2 / Grok 1.5, 720p) só de reserva | Google Flow (skill `flow-mcp`) |
 | Voz | **ElevenLabs por API** (principal) | KikiVoice |
 | Voz salva da expert | clone no ElevenLabs (por criativo, ver abaixo) | **voz da expert salva no KikiVoice: só vale neste setup** |
 | Processo | `PROCESSO-KIE-VIDEO-FALADO.md` · `PLANO-E-PRANCHA-KIE.md` · `GERADOR-KIE.md` | `ctv-video`, `ctv-edicao/references/VOZ-CLONAGEM.md`, `flow-mcp` |

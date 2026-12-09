@@ -5,7 +5,7 @@ description: Gerador de vídeo do dia a dia do LOW-TICKET (entrou no workflow em
 
 # muse-video — clipe imagem→vídeo no Muse (teste de 08/12/2026)
 
-> **Está no workflow (regra de 08/12/2026): hoje o gerador de clipe é o Muse.** Quem for gerar clipe falado/animado de criativo usa esta skill; Flow e KIE ficam de reserva. Quem pedir «usa o Muse» cai aqui.
+> **PADRÃO (Lua, 10/12/2026): imagem = KIE, vídeo = Muse, em todo criativo.** Está no workflow desde 08/12/2026: hoje o gerador de clipe é o Muse. Quem for gerar clipe falado/animado de criativo usa esta skill; Flow e KIE ficam de reserva. Quem pedir «usa o Muse» cai aqui.
 
 ## 🔒 REGRA DE DURAÇÃO DO MUSE — SEM FOLGA (Lua, 08/12/2026)
 **O Muse NÃO precisa de respiro no fim, ao contrário do Flow.** Com folga sobrando no clipe, ele **repete as últimas palavras** (aconteceu no R3: fala de 6 palavras num clipe de 6 s repetiu o final). Portanto:
