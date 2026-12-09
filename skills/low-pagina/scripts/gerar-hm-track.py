@@ -35,6 +35,13 @@ for item in mapa.split(','):
         m = re.match(r'([A-Z]{3})\s+([\d.]+)\s+', l)
         if m and atual == oferta:
             tab[m.group(1)] = float(m.group(2))
+    # moeda que o CLI não lista (CRC DOP GTQ HNL NIO): lê do checkout público, que é o que cobra
+    import urllib.request
+    for pais, moeda in (('CR','CRC'),('DO','DOP'),('GT','GTQ'),('HN','HNL'),('NI','NIO')):
+        if moeda in tab or moeda not in moedas: continue
+        h = urllib.request.urlopen('https://pay.adstrackeador.com/%s/%s?pais=%s' % (produto, oferta, pais), timeout=20).read().decode('utf8', 'ignore')
+        m = re.search(r'\\"price\\":([\d.]+),\\"currency\\":\\"%s' % moeda, h)
+        if m: tab[moeda] = float(m.group(1))
     faltam = [c for c in moedas if c not in tab]
     if faltam:
         sys.exit('Track sem %s em %s/%s' % (faltam, produto, oferta))

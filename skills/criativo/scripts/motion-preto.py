@@ -3,7 +3,7 @@
 Cada criativo escolhe as cenas que acompanham a copy dele; NÃO reutilizar o mesmo motion em vários criativos.
 Uso: motion-preto.py <spec.json> <saida.mp4>
 spec.json = {"cenas":[{"tipo":"desordem|pagina|grade|lombadas|linha|checklist","titulo":"...","frase":"...","dur":4.5,"numero":"73","legenda_numero":"libros"}, ...]}
-Tipos com calendário/agenda: calendario_mes, calendario_12, agenda_conectada, agenda_campos. Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
+Tipos da dor (calendário): desordem_apps, semana_perdida, converge. Tipos com calendário/agenda: calendario_mes, calendario_12, agenda_conectada, agenda_campos. Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
 lombadas (prateleira de livros + «?»), linha (linha do tempo que se conecta), checklist (lista com marcas que aparecem). Caminhos por argumento."""
 import sys, os, math, json, subprocess, tempfile, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -161,15 +161,15 @@ def calendario_mes(t, d, c):
     r = ease((t - 2.0) / 0.5); d.ellipse([650, 1130, 770, 1250], outline=BR(255 * r), width=4)
 def calendario_12(t, d, c):
     for m in range(12):
-        r, k = divmod(m, 3); q = ease((t - 0.25 * m) / 0.5); x0, y0 = 120 + k * 300, 520 + r * 310
-        d.rounded_rectangle([x0, y0, x0 + 270, y0 + 280], 10, outline=BR(255 * q), width=2)
-        _grade_mes(d, t, x0 + 14, y0 + 70, 34, 30, t0=0.25 * m + 0.2, luas=((m * 5) % 28, (m * 7 + 9) % 28), a=190)
+        r, k = divmod(m, 3); q = ease((t - 0.25 * m) / 0.5); x0, y0 = 120 + k * 300, 470 + r * 250
+        d.rounded_rectangle([x0, y0, x0 + 270, y0 + 232], 10, outline=BR(255 * q), width=2)
+        _grade_mes(d, t, x0 + 14, y0 + 62, 34, 30, t0=0.25 * m + 0.2, luas=((m * 5) % 28, (m * 7 + 9) % 28), a=190)
         cx, cy = x0 + 135, y0 + 34
         if m % 4 == 0: d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], outline=BR(255 * q), width=3)
         elif m % 4 == 1: d.polygon([(cx, cy - 18), (cx - 16, cy + 12), (cx + 16, cy + 12)], outline=BR(255 * q))
         elif m % 4 == 2: d.line([cx - 18, cy, cx + 18, cy], fill=BR(255 * q), width=3); d.line([cx, cy - 18, cx, cy + 18], fill=BR(255 * q), width=3)
         else: d.arc([cx - 18, cy - 18, cx + 18, cy + 18], 40, 320, fill=BR(255 * q), width=3)
-    d.text((W / 2, 1520), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.2) / 0.5)), anchor="mm")
+    d.text((W / 2, 1530), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.2) / 0.5)), anchor="mm")
 def _agenda_pagina(d, t, x0, y0, w, h, t0=0.0, campos=3, a=255):
     d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 12, outline=BR(a * ease((t - t0) / 0.5)), width=3)
     for i in range(campos):
@@ -195,7 +195,41 @@ def agenda_campos(t, d, c):
             yy = 560 + 40 + i * (860 - 80) / 3 + 40; d.line([228, yy + 40, 250, yy + 66, 290, yy + 20], fill=BR(255 * q), width=6)
     d.text((W / 2, 1500), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 2.6) / 0.5)), anchor="mm")
 
-CEN = dict(calendario_mes=calendario_mes, calendario_12=calendario_12, agenda_conectada=agenda_conectada, agenda_campos=agenda_campos, nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
+# ---- cenas da DOR da compradora de calendário/agenda (Lua, 08/12/2026: o motion mostra a dor, depois o material é a solução) ----
+def desordem_apps(t, d, c):  # celular com apps + caderno + arquivos soltos = tudo espalhado
+    q = ease(t / 0.6); d.rounded_rectangle([110, 600, 400, 1120], 30, outline=BR(255 * q), width=3)
+    for i in range(3):
+        a = ease((t - 0.5 - i * 0.35) / 0.4); x, y = 150 + (i % 2) * 120, 660 + (i // 2) * 130 + (i % 2) * 40
+        d.rounded_rectangle([x, y, x + 90, y + 90], 20, outline=BR(255 * a), width=3); d.line([x + 22, y + 45, x + 68, y + 45], fill=BR(200 * a), width=3)
+    a = ease((t - 1.6) / 0.5); L, R = 470, 960
+    d.polygon([(L, 640), (715, 620), (715, 960), (L, 980)], outline=BR(255 * a)); d.polygon([(715, 620), (R, 640), (R, 980), (715, 960)], outline=BR(255 * a))
+    for i in range(5): d.line([L + 30, 690 + i * 48, 690, 680 + i * 48], fill=BR(150 * a), width=2); d.line([740, 680 + i * 48, R - 30, 690 + i * 48], fill=BR(150 * a), width=2)
+    for k in range(9):
+        a = ease((t - 2.2 - k * 0.15) / 0.4); x = 130 + (k % 5) * 190 + (k * 37) % 40; y = 1160 + (k // 5) * 150 + (k * 53) % 40
+        d.polygon([(x, y), (x + 70, y), (x + 90, y + 20), (x + 90, y + 110), (x, y + 110)], outline=BR(220 * a)); d.line([x + 14, y + 50, x + 76, y + 50], fill=BR(150 * a), width=2)
+    d.text((W / 2, 1540), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.5) / 0.5)), anchor="mm")
+def semana_perdida(t, d, c):  # semanas cheias, a lua passa sem marca, «?»
+    for r in range(4):
+        for k in range(7):
+            n = r * 7 + k; q = ease((t - 0.04 * n) / 0.3)
+            d.rectangle([150 + k * 110, 640 + r * 130, 150 + k * 110 + 96, 640 + r * 130 + 116], outline=BR(255 * q), width=2)
+            if (n * 5) % 3 != 1:
+                for l in range(3): d.line([160 + k * 110, 664 + r * 130 + l * 26, 150 + k * 110 + 84 - (l % 2) * 30, 664 + r * 130 + l * 26], fill=BR(140 * q), width=3)
+    mx = 150 + ease((t - 1.4) / 2.4) * 780; a = ease((t - 1.2) / 0.4); d.ellipse([mx - 40, 540 - 40, mx + 40, 540 + 40], outline=BR(255 * a), width=4)
+    q = ease((t - 2.8) / 0.5) * (0.6 + 0.4 * math.sin(t * 6)); d.text((W / 2, 1300), "?", font=fb, fill=BR(255 * q), anchor="mm")
+    d.text((W / 2, 1500), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.2) / 0.5)), anchor="mm")
+def converge(t, d, c):  # tudo converge para um calendário + agenda
+    p = ease(t / 1.4)
+    for k in range(8):
+        ang = k * math.pi / 4; x = 540 + math.cos(ang) * 420 * (1 - p); y = 960 + math.sin(ang) * 520 * (1 - p)
+        if p < 1: d.rounded_rectangle([x - 40, y - 50, x + 40, y + 50], 10, outline=BR(255 * (1 - p)), width=2)
+    d.rounded_rectangle([90, 640, 500, 1280], 12, outline=BR(255 * ease((t - 0.8) / 0.5)), width=3)
+    _grade_mes(d, t, 112, 740, 56, 66, t0=1.2, luas=(4, 11, 18, 24))
+    _agenda_pagina(d, t, 580, 640, 410, 640, t0=1.6)
+    for k in range(12): d.ellipse([524, 680 + k * 48, 548, 704 + k * 48], outline=BR(255 * ease((t - 1.0 - k * 0.05) / 0.3)), width=2)
+    d.text((W / 2, 1440), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.0) / 0.5)), anchor="mm")
+
+CEN = dict(desordem_apps=desordem_apps, semana_perdida=semana_perdida, converge=converge, calendario_mes=calendario_mes, calendario_12=calendario_12, agenda_conectada=agenda_conectada, agenda_campos=agenda_campos, nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
 tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.realpath(saida))); n = 0
 for c in spec["cenas"]:
     pal = c["frase"].split(); dur = c["dur"]

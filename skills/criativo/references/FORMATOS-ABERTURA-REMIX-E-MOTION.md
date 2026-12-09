@@ -66,3 +66,12 @@ Referência: `motion-padrao-preto/ref-grade-motion-preto.jpg` (vídeo de nicho q
 Na coluna «Fonte das cenas» da ficha, escrever a receita (A–G). Remix de vídeo = mãe fixa + receita diferente em cada peça.
 
 **Montagem do formato F (conferido 08/12/2026, erro da leva CTV 113):** metade de cima = material (1080×960), metade de baixo = expert (1080×960, clipe quadrado), divisão exata no meio (y=960); a **legenda da abertura fica CENTRALIZADA em y=960 (na linha da divisão)**, não a 70%; só depois da abertura corta para material em tela cheia e a legenda volta a 70% (y=1400). `montar_v2.py`: `abertura.legenda_y = 960`.
+
+## «Motion» = motion PRETO, e a copy é NOVA: a DOR da compradora → o material é a solução (Lua, 08/12/2026, CTV 111 FR)
+Erro real: o remix «motion + material» saiu com a MESMA fala da mãe e texto animado por cima dos takes. Reprovado duas vezes. Regra:
+1. **Começa com motion preto, depois material** (depois o CTA em motion). Nunca texto/título animado sobre os takes e nunca a copy da mãe só reescrita.
+2. **Antes de escrever, responder por escrito:** quem compra (público do ângulo, `OFERTA.md` § Pra quem), qual a DOR/cena dela (§ Dor) e o que a mãe vende. A fala do motion conta a DOR em desenho (como o motion do nicho: «memorizar», «saltar de clase en clase», «demasiadas técnicas → confundida», «un solo método»); só na última cena do motion entra o produto como solução; o material depois PROVA com takes reais.
+3. **Mostrar a copy nova + as cenas (tabela cena · desenho · fala FR/PT) à pessoa ANTES de gerar voz e vídeo.**
+4. **Remix mantém o ângulo da mãe** mas a narrativa muda de forma (dor → solução), e o corpo em material fica curto (identidade, agenda, extras, fecho), sem repetir a fala inteira da mãe.
+5. Cada criativo tem as suas cenas de dor/objeto-símbolo (calendário: `desordem_apps`, `semana_perdida`, `converge`, `calendario_mes`, `calendario_12`, `agenda_conectada`, `agenda_campos` em `scripts/motion-preto.py`). Montagem: `producao_preto.py` da leva (troca o trecho das primeiras linhas do corpo por motion, legenda serifada no motion e karaokê amarela só nos takes).
+6. **Expert → motion → material (receita B) só quando a pessoa pedir;** quando ela diz «só pessoa e material» não se insere motion.

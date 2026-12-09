@@ -5,11 +5,12 @@
    Sin país reconocido o sin cotización: la página queda solo en US$, como antes. Prueba: ?pais=MX */
 (function () {
   'use strict';
+  var USDC = { PA:1, EC:1, SV:1, PR:1, US:1 };  /* ya usan US$ */
   var CUR = { MX:'MXN', CO:'COP', AR:'ARS', PE:'PEN', CL:'CLP', UY:'UYU', BO:'BOB', PY:'PYG', CR:'CRC', DO:'DOP', GT:'GTQ', HN:'HNL', NI:'NIO',
-    PA:'PAB', ES:'EUR', PT:'EUR', IT:'EUR', FR:'EUR', DE:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', IE:'EUR', FI:'EUR', GR:'EUR', LU:'EUR', SK:'EUR', SI:'EUR', EE:'EUR', LV:'EUR', LT:'EUR', MT:'EUR', CY:'EUR', HR:'EUR' };
+    ES:'EUR', PT:'EUR', IT:'EUR', FR:'EUR', DE:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', IE:'EUR', FI:'EUR', GR:'EUR', LU:'EUR', SK:'EUR', SI:'EUR', EE:'EUR', LV:'EUR', LT:'EUR', MT:'EUR', CY:'EUR', HR:'EUR' };
   /* Moneda con precio FIJO de la casa (no cotización): solo el valor local, sin aviso «aproximado» y sin US$ debajo. */
   var FIJA = {};  /* se llena abajo: toda moneda de la tabla HM (= lo que cobra el checkout, exacto) */
-  var SEM_COTIZACION = { CRC:1, DOP:1, GTQ:1, HNL:1, NIO:1, PAB:1 };
+  var SEM_COTIZACION = {};  /* el Trackeador cotiza todo LATAM; PA y EC usan US$ de verdad (no están en CUR) */
   var TZ = {
     'America/Mexico_City':'MX','America/Cancun':'MX','America/Monterrey':'MX','America/Merida':'MX','America/Tijuana':'MX','America/Chihuahua':'MX','America/Hermosillo':'MX','America/Mazatlan':'MX',
     'America/Bogota':'CO','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Argentina/Cordoba':'AR','America/Argentina/Mendoza':'AR',
@@ -19,7 +20,7 @@
   };
   /* Valores que la Hotmart muestra en el checkout, por precio en US$ y moneda (se completa con la lectura de la Hotmart).
      Ejemplo: HM['5.90'] = { MXN: 118, EUR: 5.4 }. Moneda/precio ausente: se usa la cotización. */
-  var HM = {"5.90": {"MXN": 116.9, "COP": 20990.0, "ARS": 7900.0, "PEN": 20.9, "CLP": 6090.0, "UYU": 242.9, "BOB": 70.9, "PYG": 36990.0, "EUR": 5.9}, "4.90": {"MXN": 97.9, "COP": 16990.0, "ARS": 6900.0, "PEN": 16.9, "CLP": 4990.0, "UYU": 201.9, "BOB": 58.9, "PYG": 30990.0, "EUR": 4.9}, "8.90": {"MXN": 176.9, "COP": 30990.0, "ARS": 12900.0, "PEN": 30.9, "CLP": 9190.0, "UYU": 365.9, "BOB": 106.9, "PYG": 55990.0, "EUR": 7.9}, "14.90": {"MXN": 296.9, "COP": 51990.0, "ARS": 16900.0, "PEN": 51.9, "CLP": 14990.0, "UYU": 612.9, "BOB": 179.9, "PYG": 93990.0, "EUR": 13.9}};  /* leitura Hotmart 07/12/2026, imposto incluso (trabalho/HOTMART-VALORES-MOEDA-07-12.md) */
+  var HM = {"5.90": {"MXN": 116.9, "COP": 20990.0, "ARS": 7900.0, "PEN": 20.9, "CLP": 6090.0, "UYU": 242.9, "BOB": 70.9, "PYG": 36990.0, "CRC": 2612.9, "DOP": 361.9, "GTQ": 44.9, "HNL": 158.9, "NIO": 216.9, "EUR": 5.9}, "4.90": {"MXN": 97.9, "COP": 16990.0, "ARS": 6900.0, "PEN": 16.9, "CLP": 4990.0, "UYU": 201.9, "BOB": 58.9, "PYG": 30990.0, "CRC": 2169.9, "DOP": 300.9, "GTQ": 37.9, "HNL": 131.9, "NIO": 179.9, "EUR": 4.9}, "8.90": {"MXN": 176.9, "COP": 30990.0, "ARS": 12900.0, "PEN": 30.9, "CLP": 9190.0, "UYU": 365.9, "BOB": 106.9, "PYG": 55990.0, "CRC": 3941.9, "DOP": 546.9, "GTQ": 67.9, "HNL": 238.9, "NIO": 327.9, "EUR": 7.9}, "14.90": {"MXN": 296.9, "COP": 51990.0, "ARS": 16900.0, "PEN": 51.9, "CLP": 14990.0, "UYU": 612.9, "BOB": 179.9, "PYG": 93990.0, "CRC": 6599.9, "DOP": 914.9, "GTQ": 113.9, "HNL": 400.9, "NIO": 547.9, "EUR": 13.9}};  /* leitura Hotmart 07/12/2026, imposto incluso (trabalho/HOTMART-VALORES-MOEDA-07-12.md) */
 
   Object.keys(HM['14.90'] || {}).forEach(function (c) { FIJA[c] = 1; });
   var notes = document.querySelectorAll('.price-note[data-usd]');
@@ -41,8 +42,8 @@
   }
   function getCountry() {
     var forced = /[?&]pais=([A-Za-z]{2})\b/.exec(location.search);
-    if (forced && CUR[forced[1].toUpperCase()]) return Promise.resolve(forced[1].toUpperCase());
-    return countryFromTrace().catch(function () { return ''; }).then(function (c) { return CUR[c] ? c : countryGuess(); });
+    if (forced && (CUR[forced[1].toUpperCase()] || USDC[forced[1].toUpperCase()])) return Promise.resolve(forced[1].toUpperCase());
+    return countryFromTrace().catch(function () { return ''; }).then(function (c) { return (CUR[c] || USDC[c]) ? c : countryGuess(); });
   }
   function getRates() {
     try {
@@ -159,6 +160,11 @@
   }
   getCountry().then(function (country) {
     var code = CUR[country];
+    /* País que ya usa US$ (Panamá, Ecuador, El Salvador, Puerto Rico): la página queda en US$, sin aviso de «se convierte». */
+    if (USDC[country]) {
+      Array.prototype.forEach.call(document.querySelectorAll('.price-note'), function (e) { e.style.display = 'none'; });
+      return;
+    }
     if (!code || SEM_COTIZACION[code]) return;  /* el Trackeador no cotiza esta moneda: el checkout cobra en US$, la página queda en US$ */
     if (FIJA[code]) fijarLinks(country);
     return getRates().then(function (rates) {

@@ -6,13 +6,15 @@
 
 
 ## 🔒 LÓGICA POR CASO: o que a página, o checkout e o link têm de ser (regra de 08/12/2026)
+**Regra de ouro (regra de 08/12/2026): todo país LATAM aparece na MOEDA LOCAL, em todo lugar da página (faixa, cartões, riscados, botões de Upgrade/Saída/roleta, modais).** US$ só onde o país usa US$ (caso C). Nunca «aproximado» e nunca US$ solto em país de moeda local. **Erro que não se repete:** supor que o Trackeador «não cota» uma moeda porque o CLI não a lista. `cg ofertas … listar --todas-moedas` **não lista** CRC, DOP, GTQ, HNL, NIO (só aparecem se editadas), mas o checkout os cobra em moeda local; **a verdade é o checkout público** (`https://pay…/<produto>/<oferta>?pais=XX`, campo `price`/`currency`). Antes de dizer que um país fica em US$, abrir o checkout dele.
+
 **Primeiro classifique o país** (um país = um caso). O caso decide TUDO de uma vez: valor na página, riscado, modais, roleta, link, aviso e teste. Nunca montar «um pedaço» (só o preço, só o link) sem o resto do caso.
 
 | Caso | O que é | Valor na página | Checkout e link | Aviso «aproximado»/US$ |
 |---|---|---|---|---|
 | **A · Valor TRAVADO** | país com preço da casa fixado no checkout (`--fixar`, ex.: Argentina, tabela em `ESCADA-DE-PRECO.md` §4d) | só o valor local travado, em tudo | checkout do Trackeador; **todo link leva `?pais=XX`** | **nenhum**: sem aviso, sem US$ |
-| **B · Cotado pelo checkout** | moeda que o Trackeador cota e cobra (MXN, COP, CLP, PEN, UYU, BOB, PYG, EUR; tabela `HM` da API) | só o valor local da `HM` (é exato: o checkout cobra isso), em tudo | checkout do Trackeador; **todo link leva `?pais=XX`** | **nenhum** |
-| **C · Sem cotação** | moeda que o Trackeador não cota (CRC, DOP, GTQ, HNL, NIO, PAB) | **US$** (o checkout cobra US$) | link sem `?pais` | aviso «se convierte a tu moneda» **vale** aqui |
+| **B · Cotado pelo checkout** | **TODA a LATAM** que o Trackeador cobra em moeda local: MXN, COP, CLP, PEN, UYU, BOB, PYG, **CRC, DOP, GTQ, HNL, NIO** (+ EUR na zona euro). Tabela `HM` | só o valor local da `HM` (exato: o checkout cobra isso), em tudo | checkout do Trackeador; **todo link leva `?pais=XX`** | **nenhum** |
+| **C · País que já usa US$** | Panamá, Equador, El Salvador, Porto Rico, EUA | **US$** (é a moeda deles; o checkout cobra US$) | link sem `?pais` | **sem** aviso «se convierte» (esconde) |
 | **D · Checkout DIFERENTE** | o país usa outro gateway/produto/oferta (Hotmart, Mercado Pago próprio, link de oferta própria do país…) | o valor **que ESSE checkout cobra**, lido dele (nunca a tabela do Trackeador nem conversão) | o **link próprio daquele checkout**, sem `?pais` do Trackeador; o link vem do cadastro da oferta daquele país | aviso só se o valor da página for aproximado; valor lido do checkout = sem aviso |
 
 **Regras que valem em A, B e D (valor local exato):**
