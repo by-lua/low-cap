@@ -3,7 +3,7 @@
 Cada criativo escolhe as cenas que acompanham a copy dele; NÃO reutilizar o mesmo motion em vários criativos.
 Uso: motion-preto.py <spec.json> <saida.mp4>
 spec.json = {"cenas":[{"tipo":"desordem|pagina|grade|lombadas|linha|checklist","titulo":"...","frase":"...","dur":4.5,"numero":"73","legenda_numero":"libros"}, ...]}
-Tipos da dor (calendário): desordem_apps, semana_perdida, converge. Tipos com calendário/agenda: calendario_mes, calendario_12, agenda_conectada, agenda_campos. Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
+Tipos da dor (calendário): desordem_apps, semana_perdida, converge. Tipos com calendário/agenda: calendario_mes, calendario_12, agenda_conectada, agenda_campos. Tipos dos 4 Evangelhos: evang_marcadores, evang_rey, evang_siervo, evang_salvador, evang_dios, evang_convergen. Tipos com a nicho (preferir; ilustração tem de ter a ver com a copy): nicho_perdida, nicho_mapa, nicho_73, nicho_cerrada_sin_guia, nicho_linha, nicho_plan. Outros: desordem (páginas soltas), pagina (uma página do material desenhada em linha), grade (contador + grade de quadradinhos),
 lombadas (prateleira de livros + «?»), linha (linha do tempo que se conecta), checklist (lista com marcas que aparecem). Caminhos por argumento."""
 import sys, os, math, json, subprocess, tempfile, glob
 from PIL import Image, ImageDraw, ImageFont
@@ -143,6 +143,76 @@ def nicho_plan(t, d, c):
         k2 = ease((t - 1.2 - m * 0.22) / 0.25)
         if k2 > 0: d.line([x + 8, y + 24, x + 20, y + 38, x + 40, y + 8], fill=BR(255 * k2), width=5)
     d.text((570, 740), "12 meses", font=fsm, fill=BR(255 * ease(t / 0.5)), anchor="mm")
+# ---- cenas dos 4 EVANGELHOS em linha (Lua, 09/12/2026: uma cena por ideia da fala; objeto-símbolo = nicho; sem texto de oferta aqui) ----
+def _cruz(d, x, y, s, a=255, wd=3):
+    d.line([x, y - s, x, y + s], fill=BR(a), width=wd); d.line([x - s * 0.6, y - s * 0.35, x + s * 0.6, y - s * 0.35], fill=BR(a), width=wd)
+def _coroa(d, cx, cy, w, a=255):
+    h = w * 0.55; L, Rr = cx - w / 2, cx + w / 2
+    d.polygon([(L, cy + h / 2), (L, cy - h / 2), (cx - w / 4, cy), (cx, cy - h / 2 - h * 0.25), (cx + w / 4, cy), (Rr, cy - h / 2), (Rr, cy + h / 2)], outline=BR(a))
+    d.line([L, cy + h / 2, Rr, cy + h / 2], fill=BR(a), width=4)
+    for (x, y) in ((L, cy - h / 2), (cx, cy - h / 2 - h * 0.25), (Rr, cy - h / 2)): d.ellipse([x - 9, y - 9, x + 9, y + 9], outline=BR(a), width=3)
+def evang_marcadores(t, d, c):
+    """nicho FECHADA e 4 fitas (marcadores) que descem uma a uma: quatro evangelhos dentro de um só livro."""
+    cx, cy, w, h = 540, 880, 520, 720; q = ease(t / 0.7)
+    d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 10, outline=BR(255 * q), width=4)
+    d.line([cx - w / 2 + 60, cy - h / 2, cx - w / 2 + 60, cy + h / 2], fill=BR(255 * q), width=3); _cruz(d, cx + 30, cy - 120, 110, 255 * q, 5)
+    for k in range(4):
+        p = ease((t - 0.9 - k * 0.45) / 0.5)
+        if p <= 0: continue
+        x = cx - 150 + k * 100; y0 = cy + h / 2; y1 = y0 + 40 + 190 * p
+        d.polygon([(x - 28, y0), (x + 28, y0), (x + 28, y1), (x, y1 - 24), (x - 28, y1)], outline=BR(255 * p)); d.text((x, y0 + 70), str(k + 1), font=ft, fill=BR(255 * p), anchor="mm")
+def evang_rey(t, d, c):
+    """Genealogia nasce em linha sobre a nicho aberta e uma coroa acende no topo (o Rei, a linhagem profetizada)."""
+    nicho_aberta(d, t, cy=1150, w=760, h=520, linhas=0.5)
+    nodes = [(540, 560), (330, 700), (540, 700), (750, 700), (210, 840), (450, 840), (630, 840), (870, 840)]
+    for i, (a, b) in enumerate([(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (3, 6), (3, 7)]):
+        s = ease((t - 0.5 - i * 0.22) / 0.4)
+        if s > 0: x0, y0 = nodes[a]; <projeto-isolado>, y1 = nodes[b]; d.line([x0, y0, x0 + (<projeto-isolado> - x0) * s, y0 + (y1 - y0) * s], fill=BR(), width=3)
+    for i, (x, y) in enumerate(nodes):
+        q = ease((t - 0.3 - i * 0.2) / 0.3)
+        if q > 0: d.ellipse([x - 14, y - 14, x + 14, y + 14], outline=BR(255 * q), width=3)
+    _coroa(d, 540, 430, 200, 255 * ease((t - 2.2) / 0.6))
+def evang_siervo(t, d, c):
+    """Número grande de capítulos (o mais curto) e setas rápidas correndo: urgência, ação."""
+    nicho_aberta(d, t, cy=1230, w=760, h=460, linhas=0.6)
+    d.text((540, 620), str(int(int(c.get("numero", "16")) * ease(t / 1.0))), font=fb, fill=BR(), anchor="mm")
+    d.text((540, 790), c.get("legenda_numero", ""), font=fsm, fill=BR(200 * ease((t - 0.8) / 0.4)), anchor="mm")
+    for k in range(3):
+        off = (t * 380 + k * 120) % 360; x = 330 + off; a = 255 * (1 - abs(off - 180) / 180)
+        d.line([x, 900, x + 50, 940, x, 980], fill=BR(a), width=6)
+def evang_salvador(t, d, c):
+    """Coração em linha acolhido por uma concha de mãos (misericórdia, o Salvador de todos) + número de capítulos."""
+    nicho_aberta(d, t, cy=1250, w=760, h=460, linhas=0.6)
+    hx, hy = 380, 640; pts = []
+    for k in range(101):
+        u = k / 100 * 2 * math.pi; x = 16 * math.sin(u) ** 3; y = 13 * math.cos(u) - 5 * math.cos(2 * u) - 2 * math.cos(3 * u) - math.cos(4 * u); pts.append((hx + x * 11, hy - y * 11))
+    n = int(len(pts) * ease((t - 0.4) / 0.8))
+    if n > 1: d.line(pts[:n], fill=BR(), width=4)
+    s = ease((t - 1.2) / 0.8); d.arc([hx - 190, 700, hx + 190, 960], 15, 165, fill=BR(255 * s), width=4)
+    d.arc([hx - 190, 740, hx - 90, 900], 90, 200, fill=BR(255 * s), width=3); d.arc([hx + 90, 740, hx + 190, 900], 340, 90, fill=BR(255 * s), width=3)
+    d.text((810, 660), str(int(int(c.get("numero", "24")) * ease(t / 1.0))), font=fb, fill=BR(), anchor="mm")
+    d.text((810, 800), c.get("legenda_numero", ""), font=fsm, fill=BR(200 * ease((t - 0.8) / 0.4)), anchor="mm")
+def evang_dios(t, d, c):
+    """Raios saem de um círculo no alto (revelação) e 7 pontos acendem em fila (os sete sinais)."""
+    nicho_aberta(d, t, cy=1250, w=760, h=460, linhas=0.6)
+    cx, cy = 540, 760
+    for k in range(24):
+        ang = math.pi + math.pi * k / 23; q = ease((t - 0.3 - k * 0.04) / 0.4)
+        if q > 0: d.line([cx + 100 * math.cos(ang), cy + 100 * math.sin(ang), cx + (100 + 230 * q) * math.cos(ang), cy + (100 + 230 * q) * math.sin(ang)], fill=BR(255 * q), width=3)
+    d.ellipse([cx - 70, cy - 70, cx + 70, cy + 70], outline=BR(), width=4)
+    for k in range(7):
+        x = 300 + k * 80; q = ease((t - 2.0 - k * 0.3) / 0.3)
+        d.ellipse([x - 12, 980 - 12, x + 12, 980 + 12], outline=BR(150), width=2)
+        if q > 0: d.ellipse([x - 12, 980 - 12, x + 12, 980 + 12], fill=BR(255 * q))
+def evang_convergen(t, d, c):
+    """Quatro linhas vindas dos cantos convergem num só ponto (uma só pessoa) sobre a nicho."""
+    nicho_aberta(d, t, cy=1300, w=760, h=440, linhas=0.5)
+    px, py = 540, 800
+    for i, (x, y) in enumerate([(150, 480), (930, 480), (150, 1060), (930, 1060)]):
+        s = ease((t - 0.4 - i * 0.4) / 0.9); d.line([x, y, x + (px - x) * s, y + (py - y) * s], fill=BR(), width=4)
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], outline=BR(255 * ease((t - 0.2 - i * 0.4) / 0.3)), width=3)
+    q = ease((t - 2.4) / 0.6); d.ellipse([px - 46, py - 46, px + 46, py + 46], outline=BR(255 * q), width=4); _cruz(d, px, py + 8, 26, 255 * q, 4)
+
 # ---- cenas de CALENDÁRIO/AGENDA em linha (Lua, 08/12/2026: objeto-símbolo do calendário; sem texto de oferta) ----
 def _grade_mes(d, t, x0, y0, cw, ch, cols=7, rows=5, t0=0.0, luas=(), a=255):
     for n in range(cols * rows):
@@ -230,6 +300,7 @@ def converge(t, d, c):  # tudo converge para um calendário + agenda
     d.text((W / 2, 1440), c.get("legenda_numero", ""), font=fsm, fill=BR(255 * ease((t - 3.0) / 0.5)), anchor="mm")
 
 CEN = dict(desordem_apps=desordem_apps, semana_perdida=semana_perdida, converge=converge, calendario_mes=calendario_mes, calendario_12=calendario_12, agenda_conectada=agenda_conectada, agenda_campos=agenda_campos, nicho_perdida=nicho_perdida, nicho_mapa=nicho_mapa, nicho_73=nicho_73, nicho_cerrada_sin_guia=nicho_cerrada_sin_guia, nicho_linha=nicho_linha, nicho_plan=nicho_plan, desordem=desordem, pagina=pagina, grade=grade, lombadas=lombadas, linha=linha, checklist=checklist)
+CEN.update(evang_marcadores=evang_marcadores, evang_rey=evang_rey, evang_siervo=evang_siervo, evang_salvador=evang_salvador, evang_dios=evang_dios, evang_convergen=evang_convergen)
 tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.realpath(saida))); n = 0
 for c in spec["cenas"]:
     pal = c["frase"].split(); dur = c["dur"]

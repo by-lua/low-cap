@@ -28,5 +28,5 @@ Origem: 10 imagens iniciais de takes do Flow que funcionaram bem (regra de 28/11
 1. Ler `ATIVOS.md` da oferta (capa OFICIAL, forma física § 5, páginas reais, props do nicho).
 2. Escolher no catálogo a técnica da cena (1 por take do banco) e anexar ao GPT SÓ: capa oficial plana + 1–3 páginas reais do produto (nunca a imagem do catálogo como conteúdo). Descrever a composição por palavras, copiando a técnica (ângulo de cima, props no terço superior, mão apontando); o GPT recusa às vezes imagem com mão como referência (política): descrever por texto resolve.
 3. Props do NICHO da oferta no lugar dos props do catálogo; capa e páginas do PRODUTO.
-4. Imagem aprovada → clipe no Flow (movimento: dedo/caneta apontando e repousando; página não muda). Banco da oferta em `produto/banco-takes-<mercado>/`.
+4. Imagem aprovada → clipe no Flow (movimento: dedo/caneta apontando e repousando; página não muda — **dedo é o padrão; caneta vira do nada no meio do clipe (09/12/2026): só com a regra e o QA de quadros em `ctv-imagem`**). Banco da oferta em `produto/banco-takes-<mercado>/`.
 Já aplicado: <Oferta Exemplo> PT (`<slug-da-oferta>/produto/banco-takes-pt/`, props de nicho). Banco do <Oferta Exemplo> (takes antigos de folhas soltas) continua como está até a pessoa mandar refazer.

@@ -2,7 +2,7 @@
 """Monta [gancho opcional] → motion preto → takes do material (legenda amarela karaokê) → cena final em motion com CTA.
 Uso: montar-motion-takes-card.py <config.json> <pasta-trabalho> <saida.mp4>
 config.json = {"voz_id":"...", "gancho":"caminho.mp4|null", "motion":[{"tipo":"..","titulo":"..","frase":"..","fala":"texto falado","legenda_numero":"..","numero":"73"}, ...],
- "takes":[{"arquivo":"caminho.mp4","ss":0}, ...], "falas_takes":["linha 1","linha 2"], "card":"caminho-card.mp4"}
+ "takes":[{"arquivo":"caminho.mp4","ss":0}, ...] (cada take dura (soma das falas + gaps)/n: não pode passar da duração do take), "motion":[] = criativo só de takes com narração, "falas_takes":["linha 1","linha 2"], "card":"caminho-card.mp4"}
 Precisa de ELEVENLABS_API_KEY no ambiente. Caminhos por argumento/config; nada fixo da oferta aqui."""
 import sys, os, json, subprocess, re, urllib.request, uuid
 cfg = json.load(open(sys.argv[1], encoding="utf8")); W = os.path.realpath(sys.argv[2]); out = os.path.realpath(sys.argv[3]); os.makedirs(W, exist_ok=True)
@@ -21,8 +21,9 @@ dt = [tts(t, W + "/t%d" % i) for i, t in enumerate(cfg["falas_takes"])]
 cenas = []
 for c, d in zip(cfg["motion"], dm): x = dict(c); x["dur"] = round(d + 0.6, 2); cenas.append(x)
 json.dump({"cenas": cenas}, open(W + "/spec.json", "w"), ensure_ascii=False)
-subprocess.run(["python3", HERE + "/motion-preto.py", W + "/spec.json", W + "/motion.mp4"], check=True)
-dmot = dur(W + "/motion.mp4")
+if cenas:  # sem motion (criativo só de takes com narração): "motion": [] no config
+    subprocess.run(["python3", HERE + "/motion-preto.py", W + "/spec.json", W + "/motion.mp4"], check=True)
+dmot = dur(W + "/motion.mp4") if cenas else 0.0
 # 3) takes cobrindo as falas do corpo
 dtk = sum(dt) + 0.4 * len(dt) + 0.4; n = len(cfg["takes"]); each = dtk / n
 for i, t in enumerate(cfg["takes"]):
@@ -40,7 +41,8 @@ fil += "".join("[a%d]" % i for i in range(len(ins))) + "amix=inputs=%d:normalize
 args = ["ffmpeg", "-y"]
 for p in ins: args += ["-i", p]
 R(*args, "-filter_complex", fil, "-map", "[o]", "-t", "%.2f" % total, "-ar", "44100", W + "/audio.wav")
-R("ffmpeg", "-y", "-i", W + "/motion.mp4", "-i", W + "/takes.mp4", "-filter_complex", "[0:v]fps=30,setsar=1[a];[1:v]fps=30,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", W + "/video.mp4")
+if cenas: R("ffmpeg", "-y", "-i", W + "/motion.mp4", "-i", W + "/takes.mp4", "-filter_complex", "[0:v]fps=30,setsar=1[a];[1:v]fps=30,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", W + "/video.mp4")
+else: R("ffmpeg", "-y", "-i", W + "/takes.mp4", "-vf", "fps=30,setsar=1", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", W + "/video.mp4")
 # 5) legenda amarela karaokê só nos takes (ASS) via scribe
 R("ffmpeg", "-y", "-i", W + "/audio.wav", "-ac", "1", "-ar", "44100", W + "/audio.mp3")
 bd = uuid.uuid4().hex; corpo = b""
@@ -48,7 +50,7 @@ for k, v in {"model_id": "scribe_v1", "language_code": "spa", "timestamps_granul
 corpo += ("--%s\r\nContent-Disposition: form-data; name=\"file\"; filename=\"audio.mp3\"\r\nContent-Type: audio/mpeg\r\n\r\n" % bd).encode() + open(W + "/audio.mp3", "rb").read() + ("\r\n--%s--\r\n" % bd).encode()
 r = urllib.request.Request("https://api.elevenlabs.io/v1/speech-to-text", data=corpo, headers={"xi-api-key": key, "Content-Type": "multipart/form-data; boundary=" + bd})
 open(W + "/scribe.json", "wb").write(urllib.request.urlopen(r, timeout=180).read())
-subprocess.run(["python3", "-I", HERE + "/legenda-karaoke-ass.py", W + "/scribe.json", W + "/leg.ass", "%.2f" % (dmot - 0.1), "%.2f" % (total + 1), "1344"], check=True)
+subprocess.run(["python3", "-I", HERE + "/legenda-karaoke-ass.py", W + "/scribe.json", W + "/leg.ass", "%.2f" % max(0.0, dmot - 0.1), "%.2f" % (total + 1), "1344"], check=True)
 t = open(W + "/leg.ass", encoding="utf8").read().replace("Montserrat Black", "DejaVu Sans"); open(W + "/leg.ass", "w", encoding="utf8").write(t)
 R("ffmpeg", "-y", "-i", W + "/video.mp4", "-i", W + "/audio.wav", "-vf", "ass=" + W + "/leg.ass", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-t", "%.2f" % total, W + "/corpo.mp4")
 # 6) [gancho] + corpo + card final em motion
