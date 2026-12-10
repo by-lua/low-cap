@@ -38,6 +38,8 @@ Responder, com os dados:
 Gravar o resultado em `criativos-validados.md` («Leitura de padrões») e apresentar à pessoa **junto** das perguntas.
 
 ## 1b. Composição da leva 1-3-9 (regra, 19/11/2026) — sai da análise da OFERTA, não de número fixo
+> **SUPERADA em 09/12/2026 como forma de montar a leva:** a estrutura vigente é `TESTE-POR-ANGULO-ESTRUTURAS-1-3-9-E-1-1-5.md` (cada conjunto/campanha = 1 ângulo + 1 página). Esta seção só vale como leitura de qual formato a oferta vende.
+
 A leva de teste 1-3-9 tem **9 criativos**. O formato que a oferta VENDE ocupa 5 dos 9; o outro formato ocupa 4.
 1. **Formato dominante = o que vendeu na oferta** (somar vendas por formato nos validados e no Trackeador):
    - vende mais vídeo → **5 vídeos + 4 imagens**;
@@ -73,6 +75,8 @@ Ao mostrar os criativos, agrupar por campanha/conjunto e, **para cada peça, diz
 Marcar o que é rascunho (ex.: gancho ainda a aprovar) e o que depende de decisão.
 
 ## 1e. TESTE = 9 CRIATIVOS: 6 REMIX DE VENCEDOR + 3 DE TESTE ISOLADO (regra, 26/11/2026; corrige a composição da § 1b)
+> **SUPERADA em 09/12/2026:** montar o teste por ângulo, conforme `TESTE-POR-ANGULO-ESTRUTURAS-1-3-9-E-1-1-5.md` (1-3-9 com 3 formatos por conjunto, ou 3 × 1-1-5).
+
 Motivo: o 1-3-9 de 22/11 misturou remix, ângulo novo e imagem e nenhuma peça teve gasto para dar sinal. Estrutura: **1-3-9** (1 campanha, 3 conjuntos) **ou 3 campanhas × 3 (1-1-3)**; a conta é sempre **9 criativos**.
 - **6 criativos = remix de vencedor no formato vencedor** (2 grupos de 3, mãe vencedora diferente por grupo). Outro formato só em 1 ou outra peça quando o teste precisar.
 - **3 criativos = conjunto (ou campanha) SEPARADO que testa UMA coisa:** ângulo novo **ou** formato novo (nunca os dois). Ângulo novo nasce **de uma mãe vencedora com o ângulo trocado**, não do zero (do zero só depois de validar o ângulo em aquecimento). Ângulo que a pessoa já viu não funcionar (ex.: ritual do mês no <Oferta Exemplo>) não repete.

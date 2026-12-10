@@ -9,7 +9,7 @@ Pré-requisito: `low-gates-no-ar` inteiro (ver SKILL.md § 3, «Tráfego só dep
 
 | Fase | O que é | Onde mora a regra |
 |---|---|---|
-| **T1 — Teste de criativo** | Teste da comunidade 1-1-3 (3 campanhas a cada 3 dias), leva 1-3-9, 3 ângulos em todo teste | `gestao-de-trafego` |
+| **T1 — Teste de criativo** | **Teste por ângulo (regra de 09/12/2026): 1-3-9 (3 conjuntos × 3 criativos de formatos diferentes, 1 ângulo e 1 página por conjunto) ou 3 × 1-1-5 (3 campanhas × 5 criativos, 1 ângulo e 1 página cada); ângulo validado = mãe + página + 5 remix.** Teste da comunidade 1-1-3 continua como mecânica de Meta | `criativo/references/TESTE-POR-ANGULO-ESTRUTURAS-1-3-9-E-1-1-5.md` · `gestao-de-trafego` |
 | **T2 — Virar para BidCap** | Pixel com ~30–50 vendas; a melhor CBO vira BidCap; 1 BidCap por conta | `metodo-franklim-gui` › `references/estrutura-e-bidcap.md` |
 | **T3 — Montar a BidCap** | **Receita obrigatória** (abaixo) | `metodo-franklim-gui` › `references/receita-montar-bidcap.md` |
 | **T4 — Ler, cortar e escalar** | Corte por 3× o lance; leitura 30d + 7d; subir orçamento 1×/dia à meia-noite; criativo novo = conjunto novo | `metodo-franklim-gui` › `references/teste-corte-e-escala.md` |

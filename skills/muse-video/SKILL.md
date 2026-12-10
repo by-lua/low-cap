@@ -44,7 +44,7 @@ Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gera
 - **Duração sai arredondada para segundo inteiro** (pedi 3,5 → 4 s; 4 → 4 s; 4,5 → 5 s). Peça já em segundos inteiros: `ceil(0,5 + palavras ÷ 2,5)`.
 - **Quadrado funciona:** pedir «vídeo quadrado 1:1» devolveu 960×960 (metade de baixo do meio a meio). Vertical = 656×1152.
 - **Imagem nova na mesma conversa pode ser ignorada:** no R5 o Muse reaproveitou a imagem do R3 (a mulher com o microfone, sem caderno). Dizer no prompt «esta é uma imagem NOVA, diferente das anteriores: <descrição do que aparece>» e conferir os quadros do clipe × imagem antes de aceitar.
-- **Helper pronto:** `gerar.sh <jpg> <prompt.txt> <saida.mp4>` (cola, envia, espera o `<video>` novo e baixa) em `criativos/_producao/leva-2026-12-08-ctv56-remix/muse/` da <Oferta Exemplo>; base64 por `python3`, nunca `sed` (a lista de argumentos estoura).
+- **Helper pronto (agora na skill): `scripts/gerar.sh <jpg> <prompt.txt> <saida.mp4>`** (cola, envia, espera o `<video>` novo até 10 min, recusa clipe repetido, imprime resolução e o % do limite). A versão antiga estava em `criativos/_producao/leva-2026-12-08-ctv56-remix/muse/` da <Oferta Exemplo>; base64 por `python3`, nunca `sed` (a lista de argumentos estoura).
 - Clipes de 4–5 s saem com voz sintética em ~-19 dB; mão com microfone fica no lugar até o fim quando o prompt manda («no mesmo lugar até o fim»).
 - **Cortar o clipe na última palavra (Lua, 08/12/2026):** mesmo pedindo duração justa, o clipe pode vir com silêncio no fim (R3/R5) ou com a última palavra repetida (R4, «monde, monde»). Depois de gerar, medir o volume por 0,1 s, achar onde a fala acaba e cortar ali (+0,1 s, fade de 0,08 s no áudio) antes de montar. Conferir a transcrição do vídeo final: nenhuma palavra em dobro.
 
@@ -58,3 +58,14 @@ Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gera
 | **Voz sintética, sem clone** | timbre muda a cada clipe | corpo narrado usa clone ElevenLabs temporário tirado do áudio do clipe |
 
 **Como achar o ponto de corte:** medir o volume em janelas de 0,1 s (`ffmpeg … -f s16le` + RMS em python; ruído de sala ≈ 100–300, fala > 1000) e cortar onde o volume cai para o ruído de sala pela 1ª vez depois da última palavra. `silencedetect -38dB` só serve quando o clipe tem silêncio real (R5 não tinha). Corte: `ffmpeg -i clipe.mp4 -t <fim> … -af "afade=t=out:st=<fim-0,08>:d=0,08"` e `abertura.ate` = duração cortada (`producao_muse.py`, campo `fim`). Legenda do clipe cortado: palavras só até o corte.
+
+## Lições da leva do CT 14 (Lua, 10/12/2026) — erros reais e correção
+| Erro | O que aconteceu | Correção na skill |
+|---|---|---|
+| **Perfil parado** | `browsers.sh status` mostrava o `muse` «parada» | Subir antes de tudo: `~/.claude/bin/browsers.sh muse` e conferir `agent-browser --session muse tab` |
+| **Download do clipe anterior** | R4 baixou idêntico ao R3: o Muse ainda gerava, o loop de espera acabou (4 min) e o script baixou o último vídeo da tela | `scripts/gerar.sh` agora espera até 10 min, **não baixa se o vídeo novo não aparecer** (exit 3) e **recusa arquivo com md5 igual a outro `.mp4` da pasta** (exit 4). Antes de aceitar um lote: `md5sum *.mp4` (tem que ter um hash por clipe) e conferir resolução (vertical 656×1152, quadrado 960×960) e duração pedida |
+| **Rosto trocou no quadrado** | R3 (1:1) saiu com uma mulher mais velha, fisionomia diferente da imagem aprovada, embora o 1º quadro de entrada fosse certo | Comparar o rosto de 3 quadros (início, meio, fim) com a imagem inicial, não só o cenário. Quadrado/meio a meio é onde mais deriva: prompt reforça «mesmo rosto, mesmo cabelo cacheado ruivo e a corrente dourada da imagem, sem mudar a idade nem os traços», e regerar se a pessoa não for a mesma |
+| **Fila de vários clipes** | rodar 4 clipes seguidos esconde falha de um deles | Rodar em fila (`rodar.sh`), mas ao fim conferir cada clipe: md5 único, resolução, duração, janela de fala (RMS por 0,1 s) e uma grade com 3 quadros por clipe aberta para a pessoa |
+| **Custo** | o % do limite não aparecia no script | `gerar.sh` agora imprime a última frase «limite agora está em N % usado» da conversa; registrar o % no `STATUS.md` da oferta (R3 quadrado de 7 s = 3 %) |
+
+**Ritmo de fala medido (10/12/2026, francês, voz sintética):** vertical ≈ 2,7 palavras/s (R1 15 palavras em 5,5 s; R2 11 palavras em 4,0 s; R4 13 palavras em 5,5 s); quadrado ≈ 2,1 palavras/s (R3 14 palavras em 6,7 s). Em segundos inteiros, sobrou 0,9 a 1,1 s de silêncio no fim dos verticais: cortar na última palavra + 0,1 s. Para o quadrado, a fórmula de partida fica `ceil(0,5 + palavras ÷ 2,0)`.
