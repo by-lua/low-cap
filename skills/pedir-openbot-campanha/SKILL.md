@@ -62,6 +62,9 @@ AINDA SEM VÍDEO (não subir): <CTV, motivo>
 DEPOIS: reler cada anúncio (texto, link, parâmetros, lance, otimizações; desmarcar títulos de IA que voltarem). Devolver resumo: nome e id da campanha, conjuntos e anúncios criados, o que ficou de fora.
 ```
 
+## Lance (regra de 10/12/2026)
+Se a pessoa não ditou o lance, ele é o CPA dos conjuntos que já rodam e vendem em volume: rodar `_skills/bidcap/scripts/lance-por-conjunto.py` e escrever esse valor no bloco, dizendo a janela e o CPA em uma linha. Nunca copiar lance de memória ou de rascunho antigo.
+
 ## Entrega
 Mostrar o bloco pronto, depois **uma linha** com as suposições (ex.: «recap = BidCap»). Pendência real = já foi perguntada antes (regra da dúvida), não sobra para o fim. Sem explicação do que cada regra faz. Não executar o upload: quem sobe é o OpenBot.
 
