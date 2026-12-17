@@ -1,3 +1,6 @@
+# ⚠️ 13/12/2026: o modo WORK NÃO EXISTE MAIS no ChatGPT
+O seletor do topo agora é `button "Alternar modo, modo atual: ChatGPT"` com só 2 opções: **ChatGPT** e **Codex** (sem Chat/Work, sem `button[role=radio]`). Entregável em imagem = **modo ChatGPT normal, UMA página por mensagem** (chat novo cada vez) com `gpt-imagem-playwright/scripts/gerar-1-imagem.sh <prompt> <saida.png> <capa.jpg> <pagina-exemplo.jpg>`: ~80 s por página, 1024×1536, qualidade boa (medido no Oferta Exemplo B ES: 16 páginas de bônus em sequência por script, `trabalho/bonos-paginas/run-lote.sh`). Prompt numa linha só, sem aspas duplas; anexar a capa aprovada + 1 página já pronta como exemplo de formato.
+
 # chatgpt.com — WORK MODE: lote de páginas de entrega (imagens individuais)
 
 Validado 2026-09-21 (Oferta Exemplo, bônus 1-4, perfil gpt-conta / 9229).

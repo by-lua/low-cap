@@ -9,7 +9,7 @@ Origem: 10 imagens iniciais de takes do Flow que funcionaram bem (regra de 28/11
 3. **Divisão do quadro:** o terço de cima = objetos do NICHO (props); os 2/3 de baixo = o material, grande, legível; mãos entram por baixo ou pelo lado.
 4. **Material = objeto físico impresso**, caderno ESPIRAL (A4 deitado ou em pé), com espessura real e sombra na mesa; a página ocupa o centro e o texto/arte fica legível.
 5. **Mãos naturais (uma ou duas), nunca mais de duas:** dedo indicador apontando um ponto da página, caneta apontando, ou mão espalmada em repouso ao lado. Há versão com mão de homem (relógio de pulso) e com mão de mulher (anel fino).
-6. **Props do nicho no terço de cima** (nessas 10: livro sagrado de capa preta/marrom, crucifixo, terço, copo d'água). Em outro nicho troca o conjunto pelo que combina com o público (ex.: nicho = vela, cristais, planta, caneca; ver <Oferta Exemplo> PT).
+6. **Props do nicho no terço de cima** (nessas 10: livro sagrado de capa preta/marrom, elementos do nicho, terço, copo d'água). Em outro nicho troca o conjunto pelo que combina com o público (ex.: nicho = vela, cristais, planta, caneca; ver <Oferta Exemplo> PT).
 7. **Variar entre takes:** livro do nicho fechado, aberto ou sob as mãos; capa plana ou página por dentro; mão do lado direito, esquerdo ou duas; ângulo e posição dos props mudam a cada take (cena diferente em cada peça).
 
 ## Catálogo (arquivo → o que mostra → quando usar)

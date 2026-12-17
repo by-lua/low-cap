@@ -2,7 +2,7 @@
 
 > Fonte da verdade visual e de comportamento: o checkout próprio do Trackeador
 > (`web/app/pagar/[slug]/[[...plano]]/`: `BuyerCheckout.tsx`, `CountryPicker.tsx`,
-> `InlineCardForm.tsx`, `buyer.css`) e os prints da pessoa em `references/img/`.
+> `InlineCardForm.tsx`, `buyer.css`) e os prints da pessoa em `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 > **Todo preset desta skill implementa as 5 regras abaixo** — premium nacional,
 > estilo Cakto, Hotmart (cartão no link e cartão na página) e qualquer modelo novo.
 > Gateway de terceiro que não é nosso (Hotmart hospedado, Wiven, Cakto painel) não
@@ -13,9 +13,9 @@ Imagens de referência (copiadas para dentro da skill):
 
 | Regra | Print |
 |---|---|
-| 1. Seletor de país com bandeiras | `references/img/seletor-pais-bandeiras.png` |
-| 2. Blocos de pagamento + cartão aberto embaixo | `references/img/pagamento-blocos-cartao.png` |
-| 4. Telefone com bandeira + DDI | `references/img/telefone-ddi.png` |
+| 1. Seletor de país com bandeiras | `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)` |
+| 2. Blocos de pagamento + cartão aberto embaixo | `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)` |
+| 4. Telefone com bandeira + DDI | `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)` |
 
 ---
 
@@ -150,7 +150,7 @@ Ordem do bloco de dados (topo do formulário, antes dos bumps e do pagamento):
 Não esconder telefone atrás da forma de pagamento.)
 
 **Telefone com bandeira + DDI à esquerda, número à direita** (print
-`references/img/telefone-ddi.png`):
+`(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`):
 
 - Um único controle visual: `[bandeira ▾ +DDI] | [número]`, mesma altura dos
   outros inputs, borda única.

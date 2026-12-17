@@ -3,6 +3,11 @@ name: depoimentos-video
 description: Gera um vídeo de depoimentos — N pessoas diferentes falando do produto em câmera, uma atrás da outra, formato 9:16 com legenda queimada dentro da safe area de stories. Orquestra o pipeline (personas, falas, imagem de referência, clipe, montagem, pós) e delega a mecânica de browser para gpt-imagem-playwright (imagens no ChatGPT) e hub-video-playwright (vídeo no TTS, Veo 3.1 Quality). Use quando o usuário pedir vídeo de depoimento, prova social em vídeo, "gente falando do produto", UGC de cliente, testimonial, ou pedir N pessoas dando depoimento.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 > **HUB DESATIVADO (02/10/2026, ordem da usuária):** TTS está SEM COTA e os perfis `hub`/`hubv2`/`hubts` foram removidos (backup em `~/.agent-profiles/_removidos-hub-2026-10-02/`). NÃO use Hub, NÃO rode `hub-livre.sh` (sai com erro), NÃO espere perfil do Hub liberar. Imagem: ChatGPT — se a cota de upload de uma conta acabar, troque de CONTA: `gpt-conta*` ↔ `gpt-conta*`. Vídeo: Google Flow (`flow-video-playwright`).
 
 

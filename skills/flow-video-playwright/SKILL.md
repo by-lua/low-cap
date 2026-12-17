@@ -3,6 +3,11 @@ name: flow-video-playwright
 description: RESERVA do Google Flow — o caminho oficial é a skill flow-mcp; use esta só quando ela falhar ou dentro de scripts que já chamam o flow.sh. Mecânica (flow.google.com) — gera imagem e vídeo (Omni Flash/Veo, Nano Banana), inclusive com imagem de referência anexada (cenário, produto, frame inicial), pelo wrapper scripts/flow.sh (gflow-cli no Chrome real do perfil flow-gflow + anexo + ritmo compartilhado entre agentes + freio de bloqueio). Use quando a flow-mcp falhar, ou para as regras de prompt de movimento, cena e QA (valem para os dois caminhos). NUNCA gere no Flow por agent-browser nem pelos perfis flow-enovalabs-pro* (dá "atividade incomum").
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Google Flow — mecânica (reescrita 22/10/2026)
 
 > **Desde 07/11/2026 esta skill é a RESERVA.** O caminho oficial é a skill **`flow-mcp`** (MCP `google-flow`):
@@ -60,7 +65,7 @@ $F video i2v --project <id> --initial-frame cena.png --model omni-flash --durati
 - **Outro perfil (perfil principal ocupado ou deslogado):** `FLOW_PROFILE=flow-gflow-2 $F ...`.
   Ritmo e fila continuam compartilhados (mesma conta); login caído e resfriamento ficam POR PERFIL
   (`login-needed-flow-gflow-2`, `cooldown-until-flow-gflow-2`). `novo-projeto` só cria no perfil
-  principal: no perfil 2, reuse um `--project` existente (Projeto Exemplo: `<id>`).
+  principal: no perfil 2, reuse um `--project` existente (Projeto Exemplo: `e20d861b-d86e-485b-b90e-3503d563b944`).
 
 ## Lições de 22/10/2026 (tarde — Projeto Exemplo, 7 vídeos)
 
@@ -95,7 +100,7 @@ $F video i2v --project <id> --initial-frame cena.png --model omni-flash --durati
 
 | Proteção | Como |
 |---|---|
-| Rodízio de perfis (igual `gpt-livre.sh`) | perfis = todo `~/.local/share/gflow-cli/profile_*` (hoje `flow-gflow` e `flow-gflow-2`, mesma conta `contato.minhaconta` → projetos valem pros dois). Cada envio pega o perfil logado, fora de resfriamento, livre e com menos envios. **Não passe `--profile`.** Perfil novo: `gflow auth login --browser chrome --profile flow-gflow-N` e pronto |
+| Rodízio de perfis (igual `gpt-livre.sh`) | perfis = todo `~/.local/share/gflow-cli/profile_*` (hoje `flow-gflow` e `flow-gflow-2`, mesma conta `contato.minhaempresa` → projetos valem pros dois). Cada envio pega o perfil logado, fora de resfriamento, livre e com menos envios. **Não passe `--profile`.** Perfil novo: `gflow auth login --browser chrome --profile flow-gflow-N` e pronto |
 | Login checado de verdade | `gflow auth status` ERRA (diz deslogado com sessão boa). `flow.sh check` abre o Flow: caiu em `/about` = deslogado (marca e pula o perfil). Perfil que cai no meio de um envio é marcado e o envio repete no próximo |
 | Fila entre agentes | `flock` por perfil (`~/.cache/pov-flow/<perfil>.lock`): 1 envio por vez em cada perfil; com 2 perfis, 2 agentes geram em paralelo |
 | Ritmo humano da CONTA | 45–120s entre envios e máx. 8 por 30 min **somando todos os perfis** (`~/.cache/pov-flow/<perfil>.sends`) — os perfis são o mesmo login, então o Google vê a soma. Contar por perfil foi o furo de 04/11 |

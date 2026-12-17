@@ -327,3 +327,17 @@ Rodar **nesta ordem**, com a página servida localmente e de novo **no domínio 
    valendo; a primeira dobra não pode passar do orçamento de bytes por causa do loop.
 
 Colar o resultado no `STATUS.md` da oferta. Reprovou → corrige e roda de novo; nunca "depois a gente vê".
+
+## 7. Erro real (regra de 09/12/2026): loop com faixas pretas e com caneta que vira — e como não repetir
+Print da pessoa: o loop do meio da página aparecia com **faixa preta nos dois lados** e mostrava a mão com a **caneta** (a caneta vira/deforma no take). Passou despercebido porque a página nova era **cópia de uma página já no ar** e eu só conferi o texto, os links e uma captura do desktop; o defeito veio junto da cópia.
+**Causas e regras:**
+1. **`object-fit:cover` é obrigatório nos vídeos de loop** (`.hero-mock video, .mid-pitch-media video`, e em qualquer `<video>` de loop). A caixa fica mais baixa que o `aspect-ratio` quando há `max-height` por tela; sem `cover` o vídeo encaixa (`contain`) e o `background` do `<video>` (preto) aparece nos lados. Colocar a regra no CSS-fonte que injeta o bloco dos loops (no script de build da oferta) **e** nas páginas já geradas; um `<video>` com fundo escuro e sem `cover` é defeito.
+2. **Take com caneta não entra em loop** (nem escrevendo, nem apontando): a caneta troca de lado/orientação no meio do clipe (`ctv-imagem` § «Caneta que vira»). Ao montar ou remontar o loop, conferir CADA take escolhido em quadros a cada 0,5 s (`criativo/scripts/qa-take-quadros.sh`) e preferir take só de mão/dedo apontando.
+3. **O loop é compartilhado**: o arquivo do loop e o CSS valem para todas as páginas da oferta que o usam (principal, página de ângulo, cópias). Corrigiu um: republicar **todas** e conferir cada URL (`curl` com a regra do CSS e a data do `.mp4`).
+4. **Página clonada herda os defeitos da origem.** Antes de publicar uma página copiada de outra, rodar o portão do § 6 inteiro nela, inclusive o item novo abaixo.
+**Portão de QA — itens que faltavam (somar ao § 6):**
+5. **Faixas:** captura da página em 3 larguras (celular ~390 px, tablet ~768 px, notebook ~1280 px com altura baixa ~720 px) e olhar o hero e o loop do meio: nenhuma faixa preta/escura nos lados nem em cima/embaixo do vídeo. Ver o loop tocando (e o pôster) em cada largura, não só a página parada.
+6. **Takes do loop sem caneta que vira e sem mão trocando de lado**, conferidos em quadros (item 2).
+7. **Trocou o loop? Troque o NOME do arquivo (`mid-v2.mp4`, `mid-v2-poster.webp`) e as referências das páginas (regra de 09/12/2026: «os sites ainda tão com problema»).** `/img/*` fica em cache por 1 hora no navegador e na borda: o arquivo novo com o mesmo nome NÃO chega a quem já abriu a página, e a pessoa continuou vendo o loop antigo com caneta depois do deploy. Versionar o nome força o download novo na hora. Depois do deploy, conferir que o HTML de cada página aponta para o nome novo (`curl | grep`).
+Registrar no `STATUS.md` da oferta o que foi corrigido e em quais páginas.
+

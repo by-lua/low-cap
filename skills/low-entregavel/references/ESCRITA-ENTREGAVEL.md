@@ -23,7 +23,7 @@ precisa estar certo:
 | Tipo (exemplos do portfólio) | Especialista | Fonte de autoridade | Fato que não pode errar |
 |---|---|---|---|
 | Técnico com risco (mapas nicho-h, nicho-h) | nicho-h/engenheiro | norma do país (NBR 5410 no BR, norma local fora) e fabricante | bitola, disjuntor, ligação, aterramento, segurança |
-| Saúde e terapia (auriculoterapia, nicho, oferta-exemplo-g, oferta-exemplo-g, oferta-exemplo-i) | terapeuta da área, fisioterapeuta, TO, neuropsicólogo | livro-texto, associação profissional, artigo científico | ponto/músculo/exercício certo, faixa de idade, contraindicação, sem promessa de cura |
+| Saúde e terapia (auriculoterapia, kinesiologia, oferta-exemplo-g, oferta-exemplo-g, atlas movimiento) | terapeuta da área, fisioterapeuta, TO, neuropsicólogo | livro-texto, associação profissional, artigo científico | ponto/músculo/exercício certo, faixa de idade, contraindicação, sem promessa de cura |
 | Esporte (Oferta Exemplo D) | professor faixa preta | federação (IBJJF), livro técnico | nome da técnica, passos, regra por graduação |
 | Ofício manual (costura) | profissional do ofício com ateliê | manual técnico, curso de especialista | medida, material, ordem de montagem |
 | Idioma (atividades de espanhol) | professor nativo do idioma | RAE, Cervantes, livro didático | gramática, acento, gabarito, nível (A1–C2) |

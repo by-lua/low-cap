@@ -110,7 +110,7 @@ ${JSON.stringify(diagnostico)}
 ANUNCIANTE: ${oferta.nome} (${oferta.pais_origem || 'país de busca: Todos'})
 ${landingBlock(landing)}
 
-Agora avalie se vale a pena levar esta oferta pra fora do mercado de origem. Siga esta ordem: (1) a dor/desejo é universal ou local (cultura, religião, sistema escolar, datas, leis, moeda, referências locais)? (2) cada alavanca se sustenta fora (prova social local, prazo/forma de entrega, idioma, pagamento)? (3) dê nota 0-10 pra cada mercado candidato (nunca escolha automaticamente o país de origem); (4) o que não se traduz e os riscos; (5) estime se alguém já levou essa oferta pra fora e dê 5 termos de busca por mercado.
+Agora avalie se vale a pena levar esta oferta pra fora do mercado de origem. Siga esta ordem: (1) a dor/desejo é universal ou local (cultura, categoria sensível, sistema escolar, datas, leis, moeda, referências locais)? (2) cada alavanca se sustenta fora (prova social local, prazo/forma de entrega, idioma, pagamento)? (3) dê nota 0-10 pra cada mercado candidato (nunca escolha automaticamente o país de origem); (4) o que não se traduz e os riscos; (5) estime se alguém já levou essa oferta pra fora e dê 5 termos de busca por mercado.
 Devolva JSON exatamente neste formato:
 {"dor_universal_ou_local":{"veredito":"universal|local|mista","por_que":""},
 "alavancas_fora":{"transformacao":{"nota":0,"sustenta_fora":""},"probabilidade":{"nota":0,"sustenta_fora":""},"tempo":{"nota":0,"sustenta_fora":""},"esforco":{"nota":0,"sustenta_fora":""}},

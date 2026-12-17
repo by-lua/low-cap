@@ -50,7 +50,7 @@ pular, não fazer fora de sequência. A ordem inteira em memória `ordem-execuca
        Mecânica de lote/Work em `browser-workspace/domain-skills/chatgpt.com/work-mode-lote-entrega.md`;
        memória `entregavel-gerar-com-referencia-visual`;
    (e) **área de membros** sempre a NOSSA (skill `area-membros-netflix`), não a do concorrente.
-   (e2) **SEQUÊNCIA DO MVP DOS ENTREGÁVEIS (dono, 27/09/2026 — oferta-exemplo):**
+   (e2) **SEQUÊNCIA DO MVP DOS ENTREGÁVEIS (dono, 27/09/2026 — mapas-visuais-nicho-h):**
        1. **Texto de TUDO primeiro:** analisar página de vendas (nossa + original), o checkout original (order
           bumps) e cada entregável prometido → escrever o texto de principal (essencial + completo), bônus e
           order bumps — **texto INTEGRAL de TODAS as páginas do completo** (não só do MVP; dono 27/09) — ANTES de
@@ -72,7 +72,7 @@ pular, não fazer fora de sequência. A ordem inteira em memória `ordem-execuca
    (f) **COMPLETAR A ENTREGA (pós-MVP / pós-venda) — UM ITEM POR VEZ** (decisão do dono 27/09/2026,
        depois de um orquestrador abrir 6 panes em paralelo e virar bagunça):
        1. **Inventário primeiro:** contar páginas na área de membros por item × o que a página de vendas
-          promete (ex.: "nicho", "150+ combinações"). Tabela item | tem | promessa | falta.
+          promete (ex.: "itens do nicho", "150+ combinações"). Tabela item | tem | promessa | falta.
        2. **Ordem:** item que ainda NÃO TEM NADA → faz o MVP dele (10 págs) e publica na área de membros.
           Depois completa item a item: **principal → nível completo/upgrade → bônus → order bumps.**
        3. **Sequencial, não paralelo:** UM item em produção por vez (no máximo 1 pane gerando + 1
@@ -136,7 +136,7 @@ que o dono **grava no celular passando cada um** (vídeo mostrando o material po
 vídeo-walkthrough **entra DENTRO da entrega** (área de membros) como parte do produto. Além disso os PDFs
 sobem no **Drive Innova** (rclone remote `tsdrive:`) na estrutura FIXA (verificada 21/09/2026):
 `tsdrive:PROJETOS/INTERNOS/LOW TICKET/<Nome do Produto>/` → 1 PDF por bloco. Sequência: PROJETOS → INTERNOS → LOW TICKET (uppercase) → pasta do produto.
-Ex real: `tsdrive:PROJETOS/INTERNOS/LOW TICKET/Oferta Exemploasil/oferta-exemplot-PRINCIPAL.pdf`. Sempre esse padrão,
+Ex real: `tsdrive:PROJETOS/INTERNOS/LOW TICKET/Oferta Exemploasil/oferta-exemplo-PRINCIPAL.pdf`. Sempre esse padrão,
 repetível pra todo produto low ticket. Subir com
 `rclone copy <arquivo> "tsdrive:PROJETOS/INTERNOS/LOW TICKET/<produto>/"`. Nota: o remote antigo `drive:` é outro drive (raiz com INTERNOS+minhaconta DIGITAL) — NÃO usar pra low ticket.
 
@@ -144,8 +144,8 @@ repetível pra todo produto low ticket. Subir com
 
 ## PADRÕES DE LOW TICKET VENCEDOR (aplicam a página + criativo + funil)
 
-Cinco padrões que toda oferta low ticket que vende tem (ref transcrição Mentor mentor
-`MINERACAO/referencia-Mentormentor/metodo-mentor-EUROPA.md`, vídeo 4). Universal — vale BR e
+Cinco padrões que toda oferta low ticket que vende tem (ref transcrição Mentor
+`MINERACAO/referencia-MentorMentor/METODO-Mentor-EUROPA.md`, vídeo 4). Universal — vale BR e
 cross-market. Checar na página, no criativo e no funil:
 
 1. **Promessa clara** — a pessoa bate o olho e sabe EXATO o que recebe ("1000 sermões prontos"), sem

@@ -3,6 +3,11 @@ name: auditar-entregaveis-oferta
 description: "Audita uma oferta low ticket: o que a página de vendas promete × o que existe escrito (TEXTO) × o que está publicado na área de membros (painel). Atualiza o registro vivo de entregáveis, aponta o que falta e permite gerar/redigir o que falta. Use quando disser: 'olha a área de membros e faz o que falta', 'audita a entrega da oferta', 'o que já está pronto', 'promete × entregue'."
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Auditar entregáveis de uma oferta
 
 Responde sempre a mesma pergunta, sem depender de memória:
@@ -45,7 +50,7 @@ nicho + nicho) — sem estas 3 linhas o audit mente:
 
 | Declaração no `MANIFESTO-ENTREGAVEIS.md` | Para quê |
 |---|---|
-| `> **Painel desta auditoria:** \`../oferta-exemplot/site/painel\`` | oferta que mora no painel de OUTRA (o nicho vive no painel do nicho). Sem ela o script lê a cópia parada em `site/painel/` e diz que está tudo VAZIO |
+| `> **Painel desta auditoria:** \`../oferta-exemplo/site/painel\`` | oferta que mora no painel de OUTRA (o nicho vive no painel do nicho). Sem ela o script lê a cópia parada em `site/painel/` e diz que está tudo VAZIO |
 | `> **Escopo desta auditoria:** ... Fora: \`principal\`, \`completo\`` | quando duas ofertas dividem o mesmo `/painel`: o card do outro não é "vendido sem registro". `x-*` = família, `x` = item |
 | `> **Texto desta auditoria:** \`item\` = \`caminho\`` (`—` = não escrito) | oferta que guarda o manuscrito fora de `produto/TEXTO/` (nicho: um arquivo único + um `TEXTO.md` por bump; nicho: o pacote de páginas). Sem ela a coluna `txt` diz "ausente" no que já está escrito |
 

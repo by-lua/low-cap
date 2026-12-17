@@ -3,6 +3,11 @@ name: popup-saida-low-ticket
 description: Monta, publica e testa o popup de saída (exit-intent) de página de vendas low ticket com oferta mais barata (ex.: básico R$27,90 → R$17,90) — oferta "Exit" no checkout (Wiven), modal no index.html, gatilhos desktop/mobile sem disparo falso, InitiateCheckout com valor certo e bateria de 8 cenários com prova visual. Use quando o usuário pedir popup de saída, exit popup, intenção de saída, "oferta pra quem vai sair", ou reclamar que o popup aparece na hora errada.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Popup de saída — low ticket
 
 > **TROCAR PÁGINA (14/10/2026):** publicar index.html novo com o popup = rodar
@@ -49,7 +54,7 @@ var KEY='<oferta>_exit_shown', START=Date.now(), MIN_DELAY=8000, INACTIVITY_MS=4
    - **Nunca filtrar a guarda por seletor de classe** (`a.btn, button.btn`) — bateu no Oferta Exemplo D/nicho (usam `.btn` próprio) mas falhou silenciosamente na nicho-h (Tailwind, sem `.btn`). Guarda em QUALQUER clique, sem seletor.
    BUG real (Oferta Exemplo D Sem Força → Oferta Exemplo/PT/ES → nicho-h, 14/10/2026): clicar só no CTA da 1ª dobra abria o popup na hora — reproduzido com teste headed (stack trace via `window.openExitPopup` wrapped confirmou `popstate` como gatilho, não `mouseleave`). Corrigido em todos os arquivos das 3 ofertas; teste headed desktop + mobile (iPhone 14 emulado) confirmou falso-positivo bloqueado e exit-intent real preservado nos 3 domínios.
 
-Código completo de referência: `OFERTAS/oferta-exemplot/site/index.html` (bloco "Exit-intent popup").
+Código completo de referência: `OFERTAS/oferta-exemplo/site/index.html` (bloco "Exit-intent popup").
 
 ## 4. Pixel (gate de eventos do projeto)
 

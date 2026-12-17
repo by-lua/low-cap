@@ -6,7 +6,7 @@ out = sys.argv[1]
 lines = sys.argv[2:]  # cada linha; emoji no fim marcado com |EMOJI
 W, H = 720, 1280
 SIZE = 38
-font = ImageFont.truetype("~/.local/share/fonts/minhaconta/Inter.ttf", SIZE)
+font = ImageFont.truetype("~/.local/share/fonts/minhaempresa/Inter.ttf", SIZE)
 try:
     font.set_variation_by_axes([700])
 except Exception:

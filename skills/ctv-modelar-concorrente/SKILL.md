@@ -3,6 +3,11 @@ name: ctv-modelar-concorrente
 description: Modela criativos de concorrente (ou de oferta vizinha) pra nossa oferta no sistema LOW-TICKET — transcreve os vídeos, identifica o formato (POV, demonstração, expert, UGC…), entende por que converte e refaz trocando só a oferta. Também analisa criativos que a pessoa trouxer. Use para "modela os criativos dele", "transcreve os vídeos do anunciante", "olha esse anúncio e faz o nosso".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # ctv-modelar-concorrente — ideias a partir de criativo dos outros
 
 > **Regra (09/11/2026) — adaptar = refazer cena a cena com o NOSSO material:** cada cena/take do original vira referência de composição e é refeita com o nosso produto oficial do mercado (ATIVOS.md) e texto no idioma do mercado; vídeo = imagem do take no GPT → clipe no Flow com o mesmo movimento; fala, legenda e anuncio.md adaptados; pessoa = elenco do produto+idioma de destino (`ATIVOS.md` § 7) — se ainda não existir, criar e registrar; nunca puxar pessoa/expert/voz de outro produto. Nunca reaproveitar cena com produto/texto de outro idioma ou oferta. Texto completo: skill `criativo` § 3.
@@ -15,7 +20,7 @@ nossa de Alzheimer), ou vídeos/imagens que a pessoa mandou. `OFERTA.md` da noss
 0. **Fontes de concorrente:** o original (Modelador) + os anunciantes **validados** da `pesquisa/VALIDACAO-*.md`
    (diretos e ofertas vizinhas, achados pelos termos PT/ES/EN).
 1. **Já tem análise?** `criativos_analise` do `modelador-*.json` cobre os criativos do original — partir dela.
-2. **Baixar** os vídeos/imagens em `~/midia/CRIATIVOS-CONCORRENTES/<SLUG>-<assunto>/`
+2. **Baixar** os vídeos/imagens em `~/Documentos/TRAMPO/midia/CRIATIVOS-CONCORRENTES/<SLUG>-<assunto>/`
    (mídia de terceiro fora da pasta sincronizada) + symlink em `pesquisa/referencia/`. Material da pessoa: salvar
    cru em `pesquisa/da-pessoa/` primeiro.
 3. **Transcrever** cada vídeo: `yt-transcricao` (YouTube) ou whisper local (`watch` faz frames + transcrição).

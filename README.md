@@ -160,7 +160,12 @@ rm -rf ~/.claude/plugins/cache/engenheirodevideo ~/.local/share/low-cap
 
 ## Notas
 
-- Imagens de exemplo de produtos reais não são distribuídas: anexe as suas quando uma skill pedir referência.
+- 🔒 **Gate anti-vazamento.** Este pacote é modelo: não traz imagem, nome, copy, preço, domínio nem conta de nenhuma
+  oferta real, e as skills proíbem o agente de gravar isso em skill, template ou pacote. Imagens de exemplo de
+  produtos reais **não são distribuídas**: onde uma skill pedir uma referência visual, o agente descreve o que você
+  precisa trazer (`skills/low-ticket/references/REFERENCIAS-VISUAIS.md`) e pergunta; anexe a sua (ela fica na pasta
+  da sua oferta) ou peça uma imagem nova sem marca. A regra completa e o checklist de saída estão em
+  `skills/low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
 - Login de teste da área de membros: `teste-demo@teste.com`.
 
 - Skills de terceiros incluídas para o pacote funcionar sozinho: `agent-browser` (Vercel Labs),

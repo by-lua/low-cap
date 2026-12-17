@@ -3,6 +3,11 @@ name: low-validar
 description: Etapa E2b do sistema LOW-TICKET — valida o caminho de modelagem que a pessoa escolheu ANTES de virar ficha e página. Gera os termos de busca em português, espanhol e inglês, acha na Biblioteca de Anúncios os concorrentes com oferta parecida (validados pelo tempo no ar), mede a demanda orgânica (YouTube + Google Trends) e dá o veredito verde/amarelo/vermelho. Use depois da escolha no low-modelador, ou quando a pessoa pedir "valida essa ideia", "acha concorrentes", "termos de busca", "tem demanda?".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-validar — E2b, validar o caminho escolhido
 
 **Entrada:** `pesquisa/modelador-<data>-etapa2.json` (ou a ideia escolhida: `direcao.ideia`) · mercado escolhido.

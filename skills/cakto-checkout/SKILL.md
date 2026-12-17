@@ -369,8 +369,8 @@ o país pedido antes de ler a taxa** — nunca confiar que Enter funcionou sem e
 - **Sem mensalidade, sem adesão** em nenhuma moeda. Cobrança só por venda aprovada.
 - Saque BRL: R$ 4,59. Saque USD: Payoneer (taxa não conferida ainda).
 - Taxa efetiva pesa mais em produto barato (ticket R$27 → ~14% efetivo no cartão BR; ticket R$997 →
-  ~5,2%) — mesma lógica vale em dólar: ticket $4,90-5,90 (padrão Mentor mentor,
-  `metodo-mentor`) tem taxa % efetiva bem mais alta que ticket $29,90+.
+  ~5,2%) — mesma lógica vale em dólar: ticket $4,90-5,90 (padrão Mentor,
+  `metodo-Mentor-Mentor`) tem taxa % efetiva bem mais alta que ticket $29,90+.
 
 ## Próximos passos se for usar de verdade
 
@@ -396,7 +396,7 @@ do erro de moeda documentado acima). IDs fictícios — o registro real fica em
 - **Oferta combo/completo ($12,90):** `abc1234` → `pay.cakto.com.br/abc1234`
 - **Oferta saída/exit popup ($4,90):** `abc1234` → `pay.cakto.com.br/abc1234`
 
-Régua decidida com a pessoa usando o método `metodo-mentor` (ticket de validação, mais barato
+Régua decidida com a pessoa usando o método `metodo-Mentor-Mentor` (ticket de validação, mais barato
 que o ticket de escala já no ar no checkout principal). **Os 3 order bumps da oferta
 ($4,90/$5,90/$6,90) ainda não foram criados aqui** — pelo modelo real (seção acima), cada um precisa
 virar produto próprio + vínculo via `bumps/`, não uma oferta do produto principal. Próximo passo

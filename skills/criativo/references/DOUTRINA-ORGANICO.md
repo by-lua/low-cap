@@ -66,7 +66,7 @@ performa:
   (xícara de café, óculos, caneta, luz de janela), leve grão e enquadramento torto, legenda de
   Story por cima. Parece que a pessoa comprou, imprimiu e fotografou — não render de catálogo.
   Refs reais em `references/organico-iphone/` (ref-entregavel-impresso-mesa.png,
-  ref-mockup-tablet-mesa.png — tutorial mentor, "criativos em imagem totalmente
+  ref-mockup-tablet-mesa.png — tutorial Mentor, "criativos em imagem totalmente
   orgânicos"). Anexe essas refs no GPT + a capa/página real do produto como conteúdo.
 
 

@@ -6,7 +6,7 @@ Verificado em 2026-08-30.
 
 Trends devolve **429 Too Many Requests** para qualquer perfil deslogado, em
 qualquer porta. Não é rate limit de sessão — é por IP + ausência de conta. Trocar
-de perfil anônimo não resolve; testado em `adslib`, `mentor` e `trends` novo.
+de perfil anônimo não resolve; testado em `adslib`, `Mentor` e `trends` novo.
 
 Os atores do Apify também não resolvem:
 - `apify/google-trends-scraper` → roda 8+ min, termina SUCCEEDED com **0 itens**

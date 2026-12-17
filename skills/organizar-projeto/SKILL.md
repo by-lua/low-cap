@@ -8,7 +8,7 @@ description: Organiza uma pasta grande de trabalho no padrão "sistema operacion
 Transforma uma pasta bagunçada num sistema: o agente que abrir qualquer subpasta sabe
 **o que é, em que pé está, onde guardar cada coisa e qual skill é obrigatória pra cada tarefa**.
 
-Referência viva já aplicada: `<pasta-do-projeto> - INTERNOS/LOW-TICKET/`
+Referência viva já aplicada: `~/Documentos/TRAMPO/PROJETOS/WORKING/PROJETOS - INTERNOS/LOW-TICKET/`
 (leia o `CLAUDE.md` dela quando estiver em dúvida de como fica pronto).
 
 Arquivos desta skill:

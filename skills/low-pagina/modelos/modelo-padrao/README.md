@@ -129,7 +129,7 @@ Antes × depois: só quando material técnico vira visual.
 22. **HOSPEDAGEM = PÁGINA ESTÁTICA NO CLOUDFLARE PAGES, DINÂMICO NO COOLIFY (regra de 29/11/2026 — regra dura).**
    Toda oferta nova hospeda a **página de vendas, as páginas legais e os assets (`img/`) como asset do
    Cloudflare Pages** (borda) e deixa **só o dinâmico** na origem Coolify — `/painel`, `/api`, `/offre-app`,
-   `/app`, `/reves`, webhooks e qualquer rota fora dos assets. O `_worker.js` serve o HTML do binding `ASSETS`
+   `/app`, `/Produto Exemplo`, webhooks e qualquer rota fora dos assets. O `_worker.js` serve o HTML do binding `ASSETS`
    e repassa o resto para a origem. por quê: na oferta piloto o HTML atravessava Cloudflare → Alemanha (TTFB
    ~0,6 s, picos 2–3 s); na borda caiu para ~0,15 s sem picos. A oferta nova **sai com `pages-proxy/`
    copiado deste modelo** — o worker genérico (placeholders) e o `publicar-estatico.sh`, que **falha se o HTML
@@ -188,7 +188,7 @@ rode `scripts/qa-loops.py` na URL — 27 verificações, incluindo 0 mídia abai
 ## Página no Cloudflare Pages + dinâmico no Coolify — modelo pronto (regra 22)
 Toda oferta nova copia `pages-proxy/` deste modelo (`_worker.js` + `publicar-estatico.sh` + `README.md`) e troca
 só os `{{PLACEHOLDERS}}` (origem, projeto/contas ficam em `_memoria/`/oferta). O `_worker.js` serve HTML/legais/
-`img/` do binding `ASSETS` e repassa `/painel`, `/api`, `/offre-app`, `/app`, `/reves`, webhooks e o resto para a
+`img/` do binding `ASSETS` e repassa `/painel`, `/api`, `/offre-app`, `/app`, `/Produto Exemplo`, webhooks e o resto para a
 origem. O `publicar-estatico.sh` publica o HEAD no Pages e **falha antes do deploy** se o HTML do Pages divergir
 do da origem; guarda o deployment anterior para rollback.
 Regra que não pode voltar a quebrar: mídia sai com `Range`/`206` **sem compressão** e com `Content-Length`
@@ -213,3 +213,5 @@ O defeito antigo (206 comprimido → `ERR_CONTENT_DECODING_FAILED` / `MediaError
 28. **Headline em duas partes (regra de 02/12/2026):** a 2ª parte (`<em>`) liga à 1ª com **vírgula e minúscula**, nunca ponto («Você não perde o rola por falta de força, <em>você perde por decidir errado.</em>»). Ponto só no fim.
 
 29. **Bônus SEMPRE «de $X por GRÁTIS» (regra de 07/12/2026):** todo card de bônus mostra o valor cheio riscado (`<s>{{BONUS_N_VALOR}}</s>`) e ao lado «GRÁTIS» no idioma da oferta («GRATIS HOY», «OFFERT AUJOURD'HUI»…), nunca só «incluído». O valor X vem de `FUNIL.md` (referência: preço do bump individual da escada do mercado); sem valor definido, perguntar à pessoa antes de publicar. Vale para toda página nova e para as de ângulo.
+30. **🔒 Capa do bónus GRANDE, preenchendo o card (Lua, 15/12/2026: «a capa dos bónus está um pouco pequena, tem espaço e não está usando»).** A imagem do bónus (`img/bonus/NN.webp`, 900×900, produto quase de ponta a ponta) ocupa o topo do card inteiro: `.bonus-art img{width:100%;height:100%;object-fit:contain}`, `.bonus-art` 262 px e `.bonus-card-top` min 270 px no PC; celular 330 px / 340 px. Nunca a capa fixa em 150×190 com margem vazia em volta. Conferir com screenshot do `.bonus-grid` em 1280 e 390 de largura: a capa preenche o topo do card e o título não é cortado.
+

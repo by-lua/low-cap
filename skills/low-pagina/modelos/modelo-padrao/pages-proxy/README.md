@@ -2,7 +2,7 @@
 
 **Modelo padrão da casa (regra de 29/11/2026):** toda oferta nova hospeda a **página de vendas, as páginas
 legais e os assets** como **asset estático do Cloudflare Pages** (borda) e deixa **só o dinâmico** na origem
-Coolify — `/painel`, `/api`, `/offre-app`, `/app`, `/reves`, webhooks e qualquer rota fora dos assets.
+Coolify — `/painel`, `/api`, `/offre-app`, `/app`, `/Produto Exemplo`, webhooks e qualquer rota fora dos assets.
 O `_worker.js` serve o HTML do binding `ASSETS` e repassa o resto para `{{ORIGEM_HOST}}`.
 
 **Por quê:** na oferta piloto o HTML atravessava Cloudflare → Alemanha (TTFB ~0,6 s, picos de 2–3 s).
@@ -24,7 +24,7 @@ Dados reais (domínio da origem, projeto e conta Cloudflare, token) moram na ofe
 | Placeholder | O que é | Onde mora o valor real |
 |---|---|---|
 | `{{ORIGEM_HOST}}` | URL da origem Coolify da oferta | `CLAUDE.md`/`STATUS.md` da oferta · `_memoria/empresa.md` |
-| `{{ROTAS_DINAMICAS}}` | rotas que ficam no servidor, ex.: `"/painel","/api","/offre-app","/app","/reves"` | rotas do `site/server/` da oferta |
+| `{{ROTAS_DINAMICAS}}` | rotas que ficam no servidor, ex.: `"/painel","/api","/offre-app","/app","/Produto Exemplo"` | rotas do `site/server/` da oferta |
 | `{{CAMINHOS_HTML}}` | HTML servido do Pages, ex.: `"/","/index.html","/mentions-legales.html",…` | páginas do `site/` |
 | `{{PREFIXOS_ESTATICOS}}` | prefixos de assets, ex.: `"/img/"` | pastas do `site/` |
 | `{{PROJETO_PAGES}}` | nome do projeto Cloudflare Pages | `_memoria/empresa.md` |

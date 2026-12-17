@@ -13,6 +13,9 @@ description: Etapa E9 do sistema LOW-TICKET — prova no ar que a oferta está p
 > - Prova: `node scripts/audit-eventos-pagina.cjs` (Gate 1) com contagem por botão colada no `STATUS.md`. Sem essa prova, não se diz "pixel entregue".
 
 Nada vai pra tráfego sem os gates (eventos, página leve, download, checkout) com **prova colada** no `STATUS.md` da oferta. Nunca "deve estar funcionando".
+**🔒 PRODUTO NOVO, CLONADO OU DE TESTE DE PREÇO (`cg produtos clonar`, `t790`, `-teste`, página `/offre`…) NASCE FORA DOS FILTROS DOS WEBHOOKS (regra de 12/12/2026). Os webhooks de SAÍDA do Trackeador (entrega/painel e medição) filtram por produto (`product_ids` = `checkout.id` de `cg links <slug> --json`); clone não entra sozinho, vende e NÃO libera acesso (caso FR `/offre`, produtos `cal-mag-fr-t790-*`: vendia sem entregar e sem upsell). No MESMO ato de criar/clonar: (1) `trackeador webhooks editar <id> --produtos <ids antigos + novos>` em TODOS os webhooks de entrega e de medição da oferta; (2) `cg funil <slug> ligar --upsell … --downsell …` igual ao produto de origem; (3) conferir `cg produtos status <slug> --entrega webhook` = «Compra aprovada… sim» + linha «Webhooks:»; (4) rodar `_skills/low-checkout/scripts/gate-pt-hotmart.py` (G8 = entrega, G6 = funil; `--sem-hotmart` para oferta só no Trackeador, ex. FR). Produto sem esses 4 itens não pode receber tráfego nem link de página.**
+
+**Oferta de Portugal (híbrida Hotmart + Trackeador), pessoa 12/12/2026: gate extra obrigatório** `_skills/low-checkout/scripts/gate-pt-hotmart.py` (combos sem FALTA, escada de saída em oferta visível, valor Hotmart = Trackeador, códigos no painel, página × Trackeador, funil). Saída ≠ 0 = não vai pra tráfego. Detalhe: `low-checkout` passos 5 e 9.
 
 ## Gate 0 — Domínio autorizado no pixel Meta (antes de liberar tráfego)
 Aprendido com a pessoa em 06/11/2026, na primeira operação do <Oferta Exemplo> FR. Vale para toda oferta nova e depois de trocar domínio/pixel.
@@ -24,9 +27,9 @@ Aprendido com a pessoa em 06/11/2026, na primeira operação do <Oferta Exemplo>
 - Registrar no `STATUS.md`: ID do conjunto, domínio autorizado, data e evidência da configuração persistida. Sem conferir esse gate, não declarar a oferta pronta para tráfego.
 
 ## Gate 0c — Pixel cadastrado no dashboard + script com `?pixel=` + PERGUNTA obrigatória (regra de 07/12/2026)
-Agentes se atrapalharam ao instalar pixel e script numa página (Oferta Exemplo E ES/PT). Receita única, passo a passo e comandos: skill `trackeador` › « Instalar numa página: pixel do Meta e script do Trackeador são DUAS coisas ». Aqui só o gate; **dado da oferta (organização, dashboard, uuid, dataset) mora no `OFERTA.md`/`_memoria/` da oferta**, nunca nesta skill.
-1. **Duas peças, nunca trocadas:** `fbq('init','<dataset do Meta>')` + `PageView` **e** `<script src="https://<instância>/api/pixel?pixel=<uuid do cadastro no dashboard DESTA oferta>" async>`. O uuid vem de `trackeador --org <org> pixel list` (coluna ID da linha cujo dashboard é o da oferta), **não** é o id do Meta. Script sem `?pixel=` = reprovado.
-2. **Dataset reaproveitado de outra oferta:** hoje um cadastro por dashboard (uuid novo, mesmo id do Meta). Não existe cadastro para o dashboard desta oferta? Vai para o passo 3.
+Agentes se atrapalharam ao instalar pixel e script numa página (Oferta Exemplo E/PT). Receita única, passo a passo e comandos: skill `trackeador` › « Instalar numa página: pixel do Meta e script do Trackeador são DUAS coisas ». Aqui só o gate; **dado da oferta (organização, dashboard, uuid, dataset) mora no `OFERTA.md`/`_memoria/` da oferta**, nunca nesta skill.
+1. **Duas peças, nunca trocadas:** `fbq('init','<dataset do Meta>')` **e** `<script src="https://<instância>/api/pixel?pixel=<uuid do cadastro no dashboard DESTA oferta>" async>`. O uuid vem de `trackeador --org <org> pixel list` (coluna ID da linha cujo dashboard é o da oferta), **não** é o id do Meta. Script sem `?pixel=` = reprovado. O Trackeador dispara o PageView. Retire o `fbq('track','PageView')` manual.
+2. **Dataset reaproveitado de outra oferta:** vincule o cadastro existente ao dashboard da oferta com `trackeador pixel ligar <pixel> --dashboard <oferta>` após confirmar o vínculo. Para um dataset novo, siga para o passo 3.
 3. 🛑 **Pergunta obrigatória à pessoa, numa só vez, antes de ir ao ar** (mesma pergunta onde se oferece cadastrar a conexão de checkout e ligar o envio):
    - **(a) Cadastrar o pixel do dashboard?** Mostre por extenso: organização · dashboard · nome do cadastro · id do dataset. O agente **pode** rodar `trackeador --org <org> pixel create … --dashboard <oferta>`, mas **só depois do "sim" explícito**. Sem "sim", nada é criado (nem com `--yes`).
    - **(b) Cadastrar a conexão do checkout?** (dados em `_memoria/contas-e-codigos.md`).
@@ -48,10 +51,9 @@ página**, provar:
 - Se o servidor injeta algo por visita (UTM/idioma/pixel/variante), a página **não** pode ser asset fixo —
   conferir antes de hospedar e registrar a decisão.
 
-## Gate 1 — Eventos (página)**`trackeador verificar-site` sozinho NÃO prova o lado Meta** (06/11/2026). Ele bloqueia o `fbevents.js`, não vê nenhum
-evento do fbq e mesmo assim responde "Sem falhas" (correção em andamento: PR fix/verificar-site-ve-fbq). Até o PR entrar,
-a prova é um navegador real que deixa o `fbevents.js` CARREGAR e só captura e aborta `facebook.com/tr`,
-`/api/track`, `/api/collect` e a navegação ao gateway. Script pronto (nada chega ao Meta nem ao servidor), na raiz LOW-TICKET:
+## Gate 1 — Eventos da página
+
+Rode `trackeador verificar-site <url>` com navegador. Ele carrega o SDK do Meta e intercepta os eventos. Exija um PageView por carga por dataset, com o mesmo ID na coleta do Trackeador e no Meta. Se precisar simular botões específicos, use também o script da raiz LOW-TICKET:
 `node scripts/audit-eventos-pagina.cjs <url> '<botão direto ao checkout>' '<botão que só abre popup>' '<botão dentro do popup>'`
 (iPhone; cenários com UTM, só com `fbclid` e popup). Esperado: PageView e ViewContent na carga; 0 IC no botão do popup;
 1 IC com `value`/`currency` e `eid` em cada botão que navega; e a URL do gateway com `utm_*` + id da visita.
@@ -85,6 +87,9 @@ Capturar requests `facebook.com/tr` no ar (headed + rede, skill `trackeador`):
 - **Funil mostra queda entre Cliques e "Vis. Página"?** (aprendido 06/11/2026) Antes de culpar a página: (1) rodar este
   gate; (2) trocar o toggle do funil de **Meta** para **Trackeador** e comparar; (3) só concluir com ≥ 100 cliques
   (23 cliques não é amostra). "Vis. Página" do Meta só conta se o `fbevents.js` carregar antes de a pessoa sair.
+
+## Gate 1c — Loops da página sem faixa preta e sem caneta que vira (regra de 09/12/2026)
+Captura do hero e do loop do meio em celular, tablet e notebook baixo: nenhuma faixa escura nos lados; `object-fit:cover` nos `<video>` de loop; take do loop conferido em quadros (sem caneta que vira). Página copiada de outra roda este gate antes de publicar. Detalhe e causa: `low-pagina/references/LOOPS-E-CARGA-PROGRESSIVA.md` § 7.
 
 ## Gate 2 — Download (área de membros)
 - **TODO SKU novo (produto novo, upsell, downsell, assinatura, oferta final) testado no download com conta de

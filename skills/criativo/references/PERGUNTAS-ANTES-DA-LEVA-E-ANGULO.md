@@ -121,7 +121,7 @@ inimigo, outra crença contrariada, outro risco, outra prova, outro «por que ag
   (3) propor ângulos que os vencedores só citam de passagem ou nunca citam, **cada um com bolha própria, diferente dos vencedores
   e entre si**; (4) gatilho diferente do dos vencedores quando der.
 - **Gate (antes de propor):** o ângulo tem bolha própria; não é o inventário, nem outro aspecto da mesma característica, nem
-  sinônimo. **Erro real 19/11/2026 (Oferta Exemplo E FR):** o agente impôs duas definições rígidas seguidas («emoção e inimigo
+  sinônimo. **Erro real 19/11/2026 (Oferta Exemplo E):** o agente impôs duas definições rígidas seguidas («emoção e inimigo
   diferentes», depois «só característica»); a pessoa preferiu a proposta por público/emoção e disse que depende. Mostrar as vias
   possíveis e deixar a pessoa escolher, sem travar numa só.
 

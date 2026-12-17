@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { firstName } from "@/lib/nicho";
-import { BUMP_SKUS, BUMP_DESCRIPTION, BUMP_PUNTOS, BUMP_CATEGORIA, product, formatMoney, type Sku } from "@/lib/pricing";
+import { BUMP_SKUS, BUMP_DESCRIPTION, BUMP_PUNTOS, BUMP_CATEGORIA, product, type Sku } from "@/lib/pricing";
 import { t } from "@/lib/copy";
 import Modal from "@/components/Modal";
 
@@ -15,10 +15,22 @@ import Modal from "@/components/Modal";
 
 const SOPORTE_EMAIL = "{{EMAIL_SUPORTE}}"; // valor real em _memoria/empresa.md
 
+type MemberOffer = { href: string; price: string; was?: string; value: number; currency: string };
+
+function memberHref(href: string, sku: Sku) {
+  const url = new URL(href);
+  url.searchParams.set("utm_source", "area-membros");
+  url.searchParams.set("utm_medium", "membro");
+  url.searchParams.set("utm_campaign", `area-membros-${sku}`);
+  return url.toString();
+}
+
 interface Props {
   nombre: string;
   /** SKUs de todas las órdenes aprobadas de esta persona (unión, sin duplicados). */
   skusComprados: string[];
+  /** Precios y links activos, leídos de las ofertas de miembro del checkout. */
+  memberOffers: Record<Exclude<Sku, "core">, MemberOffer>;
 }
 
 interface Modulo {
@@ -62,7 +74,7 @@ const MODULOS: Modulo[] = [
     title: product(sku).title,
     subtitle: BUMP_DESCRIPTION[sku] ?? "",
     image: `/checkout/bump-${sku}.png`,
-    // "Produto Exemplo" y "El Audio de tu Produto Exemplo" ya tienen
+    // "nicho" y "El Audio de tu nicho" ya tienen
     // contenido propio (cálculo del año / audio grabado) y página en el
     // panel — misma lógica que "apellido" arriba.
     href: sku === "anio" ? "/panel/anio" : "/panel/audio-angel",
@@ -77,22 +89,16 @@ const MODULOS: Modulo[] = [
  * con explicación breve y el precio, no la deja mandada a otra pantalla sin
  * contexto.
  *
- * El CTA de "comprar" en ese modal manda a /soporte y no a un checkout propio
- * de re-compra: agregar un módulo después de la venta principal dispara la
- * MISMA maquinaria de aprobación que el núcleo (deliverAt, email de
- * confirmación, Purchase de la CAPI con el valor completo), y esa maquinaria
- * da por hecho que toda orden aprobada entrega la lectura completa. Sin
- * adaptarla primero, vender el add-on por acá reenviaría el PDF entero como
- * si fuera una compra nueva del núcleo. La venta post-compra sigue el canal
- * que YA existe (carga manual en /admin, `source: "whatsapp"`), no uno nuevo
- * sin esa guarda.
+ * Cada card bloqueado muestra el precio de miembro. El botón del modal abre
+ * la oferta activa del mismo SKU con ese valor.
  */
-export default function PanelHub({ nombre, skusComprados }: Props) {
+export default function PanelHub({ nombre, skusComprados, memberOffers }: Props) {
   const comprados = new Set(skusComprados);
   const primero = firstName(nombre);
   const router = useRouter();
   const [modalSku, setModalSku] = useState<Sku | null>(null);
   const modulo = modalSku ? MODULOS.find((m) => m.sku === modalSku) : undefined;
+  const modalOffer = modulo && modulo.sku !== "core" ? memberOffers[modulo.sku] : undefined;
 
   async function salir() {
     await fetch("/api/session", { method: "DELETE" });
@@ -222,6 +228,7 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
         {MODULOS.map((m) => {
           const desbloqueado = m.siempreDesbloqueado || comprados.has(m.sku);
 
+          const offer = m.sku !== "core" ? memberOffers[m.sku] : undefined;
           const tarjeta = (
             <div
               style={{
@@ -260,9 +267,7 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
                       background: "rgba(255,255,255,0.15)",
                     }}
                   >
-                    {/* Candado propio en vez del emoji — el emoji rompe el
-                        tono "premium" del resto de la tarjeta. El precio NO
-                        va acá: se ve recién al hacer clic, en el modal. */}
+
                     <span
                       aria-hidden
                       style={{
@@ -311,6 +316,11 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
                 <p style={{ fontSize: "0.76rem", color: "var(--color-mist)", lineHeight: 1.35 }}>
                   {m.subtitle}
                 </p>
+                {!desbloqueado && offer && (
+                  <p style={{ marginTop: "0.5rem", fontWeight: 700 }}>
+                    {t("Ver oferta de miembro", "Ver oferta de miembro")} · {offer.price}
+                  </p>
+                )}
               </div>
             </div>
           );
@@ -361,7 +371,7 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
        * tiene que vender acá también — es la misma decisión de compra.
        */}
       <Modal open={!!modulo} title={modulo?.title ?? ""} onClose={() => setModalSku(null)}>
-        {modulo && (
+        {modulo && modalOffer && (
           <div className="space-y-5">
             <div className="space-y-3 text-center">
               <p className="eyebrow text-gold uppercase">
@@ -386,11 +396,9 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
 
             <div className="modal-actions space-y-3">
               <div className="flex items-center justify-center gap-2 text-sm">
-                <span className="text-mist/60 line-through">
-                  {formatMoney(product(modulo.sku as Exclude<Sku, "core">).compareAt)}
-                </span>
+                {modalOffer.was && <span className="text-mist/60 line-through">{modalOffer.was}</span>}
                 <span className="display text-2xl text-gold-soft">
-                  {formatMoney(product(modulo.sku as Exclude<Sku, "core">).price)}
+                  {modalOffer.price}
                 </span>
               </div>
               <p className="text-center text-mist text-sm">
@@ -400,10 +408,12 @@ export default function PanelHub({ nombre, skusComprados }: Props) {
                 )}
               </p>
               <a
-                href={`/panel/comprar/${modulo.sku}`}
+                href={memberHref(modalOffer.href, modulo.sku)}
+                data-tk-value={modalOffer.value}
+                data-tk-currency={modalOffer.currency}
                 className="btn-gold w-full inline-flex items-center justify-center"
               >
-                {`Lo quiero por ${formatMoney(product(modulo.sku as Exclude<Sku, "core">).price)}`}
+                {`Lo quiero por ${modalOffer.price}`}
               </a>
             </div>
           </div>

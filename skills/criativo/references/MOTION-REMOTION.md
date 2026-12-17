@@ -4,6 +4,8 @@ Para vídeo curto de ensino/explicação (Reel, Stories, parte de criativo) feit
 Estilo visual e regras gerais do motion preto: `FORMATOS-ABERTURA-REMIX-E-MOTION.md` § «Motion padrão da casa». Esta receita cobre o pipeline completo (roteiro → quadros → voz → render) e as correções que a Lua pediu.
 
 ## Template pronto
+> **09/12/2026:** o pipeline por especificação com cenas ricas está em `MOTION-KIT-REMOTION.md` (`scripts/motion-kit/`); este arquivo descreve o template antigo de um vídeo só.
+
 `scripts/motion/` (Remotion 4, 1080×1920, 30 fps). Copiar a pasta inteira para dentro do projeto (nunca trabalhar em `/tmp`), ligar `node_modules` (`npm install`, ou symlink para um projeto Remotion que já tenha) e trocar os textos.
 | Arquivo | Para quê |
 |---|---|

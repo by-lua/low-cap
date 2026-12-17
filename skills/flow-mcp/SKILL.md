@@ -3,6 +3,11 @@ name: flow-mcp
 description: Gera vídeo/imagem no Google Flow (Omni Flash) pelo gerador do google-flow-mcp ligado a um PERFIL DO SISTEMA por conta (porta CDP própria), com `scripts/flow-gen.mjs`. Use sempre que for animar uma imagem de cena no Flow, gerar clipe de take/abertura, baixar clipe do projeto ou diagnosticar erro do Flow (UI_NOT_FOUND, atividade incomum, sem crédito, 403).
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Google Flow — caminho único (reescrita 13/11/2026)
 
 **Só existe UM jeito: o gerador `scripts/flow-gen.mjs` (código do `google-flow-mcp`) dirigindo o perfil de navegador do sistema da conta.**
@@ -74,7 +79,7 @@ FLOW_MCP_AUTHUSER=<N> FLOW_MCP_CDP_PORT=<PORTA> FLOW_PROJECT_URL=https://flow.go
 ```
 - Sem `send` = **prévia**: abre, anexa, digita e para na tela pronta (0 crédito, ~80 s). Com `send` = gera (~2,5 min; 6 s = 18 créditos, 8 s = 24, 10 s = 30).
 - Caminhos sempre entre aspas (pasta de projeto tem espaço). Imagem: `magick in.png -strip -quality 92 up/in.jpg` (< 1 MB, sem metadados).
-- Referência entra como **Elementos** (não Frames). Modelo: Omni Flash (a conta mostra "Omni 1.2 Flash"; não trocar por Veo sem a pessoa pedir). Conferir resolução e <projeto-isolado> na prévia.
+- **(Atualizado 12/12/2026: a imagem agora entra COLANDO no composer, ver seção «Anexar a imagem = COLAR»; o fluxo de Elementos/seletor abaixo é o antigo, reserva.)** Referência entra como **Elementos** (não Frames). Modelo: Omni Flash (a conta mostra "Omni 1.2 Flash"; não trocar por Veo sem a pessoa pedir). Conferir resolução e <projeto-isolado> na prévia.
 - Saída: `flow_*.mp4` na pasta (h264 720×1280, 24 fps, faixa aac) → renomear `<id>-flow-v<N>.mp4`.
 - Lote: `scripts/flow-lote.modelo.sh` (copiar para a pasta da oferta; ids, `dur-<id>.txt`, `prompt-<id>.txt`, `up/<id>.jpg`; 100-120 s entre envios; aborta em atividade incomum/sem crédito).
 - Baixar tudo que já existe no projeto (sem crédito): `scripts/flow-dl-all.mjs <pasta-saida>` (mesmas variáveis). **Antes de gerar de novo um clipe que "faltou", conferir o grid: se há tile de vídeo, é só baixar.**
@@ -136,5 +141,6 @@ Se o `dist/` não existir, `cd ~/.local/share/google-flow-mcp && npm ci && npm r
 - **Conferência do 1º quadro:** 3 quadros (0 s, meio, fim) lado a lado com `ffmpeg … hstack`; no fim do clipe a boca está fechada e a pessoa parada (respiro).
 - **«Falha ao baixar a mídia» no 1080p (22/11/2026, conta Lead Go, clipes novos):** o menu mostra `270p · 720p · 1080p Aprimorada · 4K (upgrade)`; ao clicar `1080p` o Flow responde com o aviso «Falha ao baixar a mídia» e o script estoura 240 s esperando o `download` (nenhum arquivo cai). É erro do lado do Flow. Antes de culpar o script: abrir 1 clipe em `/edit/<id>`, clicar `download` → `1080p` e **ler o aviso na tela**. Tentar de novo depois de alguns minutos e em outra conta; se persistir, seguir com o 720p (montagem sobe para 1080×1920) e registrar «1080p indisponível» no `BIDCAP.md`.
 
-## Anexar imagem COLANDO no campo de prompt (regra de 08/12/2026) — a testar no Flow
-Em vez de abrir o seletor de mídia e escolher o arquivo, **colar a imagem direto no campo de prompt já sobe e deixa a imagem anexada**, na hora. Provado no ChatGPT-like (Muse): `ClipboardEvent("paste")` com `DataTransfer` contendo `File` JPG ≤ 1 MB no `textarea`/`contenteditable`. Snippet pronto: `~/.claude/skills/muse-video/scripts/colar-imagem.js` (trocar `__B64__` pelo base64 do JPG). No Flow: tentar primeiro a colagem no campo de prompt e conferir a miniatura da referência (e `comparar-quadro.py` depois); se não anexar, cair no fluxo atual do seletor. Registrar aqui o resultado do 1º teste real.
+## 🔒 Anexar a imagem = COLAR no campo de prompt (Lua, 12/12/2026) — vale no Flow como no Muse
+**Não abrir seletor de mídia, não subir para a biblioteca e depois escolher como Elemento.** Faz como no chat do Muse: clicar no campo de prompt do composer, **colar a imagem** (`ClipboardEvent("paste")` com `DataTransfer` contendo o `File` JPG ≤ 1 MB: `~/.claude/skills/muse-video/scripts/colar-imagem.js`, trocando `__B64__` pelo base64 do JPG). Colar já faz o upload e a miniatura já fica anexada no composer; em seguida só digitar o prompt (uma linha). Passos: 1) JPG da cena (`magick in.png -strip -quality 92 up/in.jpg`, < 1 MB); 2) colar no composer; 3) conferir UMA miniatura (a da cena) no print; 4) digitar o prompt; 5) conferir 720p · duração · 9:16 · <projeto-isolado> e enviar. Se a colagem não anexar (nenhuma miniatura), aí sim cair no seletor antigo e avisar. **O `scripts/flow-gen.mjs` ainda anexa pelo seletor de mídia (fluxo antigo): enquanto ele não for trocado pela colagem, a colagem manual no composer (agent-browser) é o caminho preferido; o gerador antigo fica de reserva.** Conferir sempre o 1º quadro do clipe × imagem (`comparar-quadro.py`).
+

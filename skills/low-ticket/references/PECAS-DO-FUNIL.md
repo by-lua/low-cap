@@ -36,7 +36,7 @@ Alimenta: `SKILL.md` (GATE 6, T13.24) · `CONSTRUCAO.md` §5 (padrões) · `mvt-
 > **Ordem (22/11/2026): « vamos fazer a regra do Escada, pode pôr na skill ».** Esta seção manda no
 > desenho da escada. Onde houver conflito com texto anterior deste arquivo, o trecho marcado
 > **[SUBSTITUÍDO 22/11/2026]** fica só como histórico — não se executa.
-> Fonte do método: skill `metodo-franklim-gui` › `references/oferta-copy-e-funil.md` §6 (funil) e §9 (micro-SaaS).
+> Fonte do método: skill `metodo-escada-gui` › `references/oferta-copy-e-funil.md` §6 (funil) e §9 (micro-SaaS).
 
 ### 0.1 Grafo (teto: 2 upsells + 1 downsell + 1 oferta final)
 
@@ -85,7 +85,7 @@ depois do entregável. Não ocupa U1 nem U2. Mecânica: skill `low-upsell-app`.
 6. **Sem urgência falsa**: escassez só real.
 
 Modelo de página: `low-upsell-app` › `references/PAGINA-UPSELL-PADRAO.md` e
-`modelos/modelo-curto/court-Escada.html` (upsell) + `court-Escada-derniere.html` (downsell).
+`modelos/modelo-curto/court-escada.html` (upsell) + `court-escada-derniere.html` (downsell).
 
 ---
 
@@ -126,7 +126,7 @@ checkout → UPSELL 1 (barato) ─ aceitou → UPSELL 2 (cara) ─ aceitou → P
   30/09/2026, 4 produtos de bônus R$12,90 criados na Wiven e o webhook não os reconhecia (pagou e
   não recebeu). Regra completa: `criacao-low-ticket-mvt` › `## REGRA DO BÔNUS × PLANO × BUMP`.
 - Nunca pular o downsell: quem recusa o caro ainda recebe uma oferta (achado do diagnóstico do nicho
-  `OFERTAS/oferta-exemplot/produto/UPSELL-nicho/DIAGNOSTICO-UPSELL-WIVEN.md` — "recusa ia direto pra
+  `OFERTAS/oferta-exemplo/produto/UPSELL-nicho/DIAGNOSTICO-UPSELL-WIVEN.md` — "recusa ia direto pra
   página final, não apresentava segunda proposta").
 
 ## 2 · Regra da PRÓXIMA dor (vale pra tudo: bônus, bump, up/downsell)
@@ -177,7 +177,7 @@ na hora de projetar o funil.
 > **Nota 22/11/2026 (§0.3):** a assinatura/app **não é degrau da escada**. Ela vende **fora do grafo**
 > (área de membros + orgânico), mesmo quando é o produto de maior LTV. U1/U2/downsell/oferta final seguem a §0.
 
-### 3.1b Trial grátis no microSaaS de assinatura (Mentor mentor, método Clube do Dólar — pesquisa 29/10/2026)
+### 3.1b Trial grátis no microSaaS de assinatura (Mentor, método Clube do Dólar — pesquisa 29/10/2026)
 
 > **[SUBSTITUÍDO em parte 22/11/2026 — §0.3.]** O trial de 1-2 dias **não** é degrau do funil nem
 > « variante do Upsell 2 »: no Escada a assinatura/app fica **fora do grafo**. O teste grátis continua
@@ -221,7 +221,7 @@ ferramenta — `obrigatorio: oferta_app`); área sensível (cálculo regulado: N
 25/09/2026, sem revisor contratado).
 Stack nossa: HTML/JS servidos do `/painel` (rota isolada), login só por e-mail da compra, webhook Wiven
 liberando o SKU, deploy Coolify. Exemplos prontos: `painel/treino-nicho/`, `painel/treino-es/`
-(`OFERTAS/oferta-exemplo/STATUS.md` 05/10).
+(`OFERTAS/mapa-do-nicho/STATUS.md` 05/10).
 
 ### 3.4 Proibido aqui
 

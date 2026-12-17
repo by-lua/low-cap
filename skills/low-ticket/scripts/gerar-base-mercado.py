@@ -1,5 +1,5 @@
 """Gera as duas bases de dados que os trabalhadores usam para adaptar o calendário/agenda a Portugal.
-Uso: python3 -I gerar-base-portugal.py <pasta oferta-exemplo-e-pt>
+Uso: python3 -I gerar-base-portugal.py <pasta Oferta Exemplo E>
 Saída em <pasta>/trabalho/: eventos-2027-lisboa.json (UTC → hora de Lisboa) e datas-portugal-2027.json (feriados e tradições, calculados)."""
 import sys, re, json, pathlib, datetime as dt
 from zoneinfo import ZoneInfo

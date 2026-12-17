@@ -3,6 +3,11 @@ name: modelar-perfil-social
 description: Modela um perfil de Instagram ou TikTok que está crescendo (persona de IA, vídeo sem fala, música em alta) e recria com uma persona NOSSA de rosto fixo, vídeo por vídeo, no Google Flow, com a mesma música do original, texto de story no topo e legenda orgânica com CTA leve pra oferta. Use quando a pessoa mandar um @ ou link de perfil e pedir "modela esse perfil", "cria uma persona igual", "refaz os vídeos dela com a nossa", "perfil orgânico pra oferta X", ou citar abuelabelica / Projeto Exemplo como exemplo.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # modelar-perfil-social
 
 Referência viva: **Projeto Exemplo** (`LOW-TICKET/PERFIS-INSTAGRAM/la-jefa-rosa/`, ficha em `PERSONA.md`),
@@ -28,7 +33,7 @@ modelada de @abuelabelica em 22/10/2026. Abra a ficha dela antes de começar: é
 - Tabela na ficha: código, duração, curtidas, cena, legenda dela. **O mais antigo é o V01** (valida a persona).
 
 ### 2. Persona
-- Ler a oferta antes (CLAUDE.md da raiz: Gate 0): persona compradora, dor, mecanismo, vocabulário permitido/proibido (ex.: VSL LATAM: "dinero", nunca "plata"; sem carga religiosa pesada).
+- Ler a oferta antes (CLAUDE.md da raiz: Gate 0): persona compradora, dor, mecanismo, vocabulário permitido/proibido (ex.: VSL LATAM: "dinero", nunca "plata"; sem neutralidade de categoria sensível).
 - Reaproveitar o rosto de uma persona nossa já existente quando houver (ex.: Rosa da VSL), pra quem vem do perfil reconhecer na VSL.
 - Ficha `PERSONA.md`: nome pan-mercado, @ livre (checar no IG pelo título da página: "Profile não está disponível" = livre), bio com CTA leve, link da bio com UTM, CANON visual, plano dos vídeos.
 - Imagem-base: `flow.sh image i2i` com a foto da persona → 2 opções → pessoa escolhe.

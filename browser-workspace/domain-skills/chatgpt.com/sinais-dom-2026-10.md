@@ -1,6 +1,6 @@
 # ChatGPT: sinais de DOM que mudaram (verificado 02/10/2026, conta gpt-conta)
 
-Script completo e testado: `OFERTAS/oferta-exemplo/pagina-mundpay/scripts/traduzir-pagina-es.sh`
+Script completo e testado: `OFERTAS/mapa-do-nicho/pagina-mundpay/scripts/traduzir-pagina-es.sh`
 (anexa imagem, manda prompt, espera, baixa pelo navegador, valida com PIL, só grava se válido).
 
 - **Anexo pronto:** a prévia NÃO é mais `<img src=backend-api>`. É `blob:` com `alt="Anexo do usuário"`.

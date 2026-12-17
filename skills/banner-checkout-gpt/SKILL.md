@@ -3,6 +3,11 @@ name: banner-checkout-gpt
 description: Gera banner de produto pro checkout (imagem via GPT/ChatGPT) sempre com título, objetivo/produto real, garantia, entrega imediata, acesso vitalício e — quando fizer sentido — mockup do produto. Sai em desktop (16:9) e mobile (1:1/retrato). Use quando o usuário pedir "banner de checkout", "banner do produto", "arte pro checkout", ou mencionar título+garantia+entrega+vitalício numa imagem. Também a CAPA DE PRODUTO de upgrade (UPGRADE PARA COMPLETO), combo (COMBO ESPECIAL) e order bump — receita em references/CAPA-PRODUTO-UPGRADE-COMBO.md.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # banner-checkout-gpt
 
 Gera a arte de banner que fica no topo do checkout — a imagem em si carrega texto (não é só decoração com overlay em HTML por cima). Executa, não explica: o usuário conhece o fluxo.
@@ -11,6 +16,8 @@ Gera a arte de banner que fica no topo do checkout — a imagem em si carrega te
 só depois do **MVP entregue**. Sem mockup do produto, não tem banner. Ordem completa da oferta em
 memória `ordem-execucao-oferta`. Sair sempre organizado, os 3: **checkout desktop** (16:9), **checkout
 mobile** (1:1/retrato) e **imagem do produto**.
+
+**Order bump NUNCA com fundo preto (regra de 14/12/2026, vale pra todo idioma e todo checkout):** capa de bump/bônus sai sobre fundo creme claro (`251,244,232`), nunca preto nem transparente (transparente achatado em JPEG vira caixa preta). Pedir no prompt «fundo creme liso, sem preto»; antes de subir, conferir o canto da imagem e, se vier preto, rodar `banner-checkout-gpt/scripts/fundo-creme-bump.py`. Detalhe e caso real em `banner-checkout-gpt/references/CAPA-PRODUTO-UPGRADE-COMBO.md` (final do arquivo).
 
 **Capa de produto de UPGRADE, COMBO ou BUMP (imagem do item no checkout):** receita única em
 `references/CAPA-PRODUTO-UPGRADE-COMBO.md` — ler antes de gerar. Imagem inteira nasce no GPT com o

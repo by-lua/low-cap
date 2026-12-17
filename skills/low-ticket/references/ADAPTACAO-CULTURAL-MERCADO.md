@@ -1,6 +1,6 @@
 # Adaptação cultural a um mercado — quando a pessoa diz «não só traduza, adapte» (06/12/2026)
 
-Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pessoa manda **adaptar ao mercado** (não só traduzir). Caso real: Oferta Exemplo E → Portugal (PT-PT). Pasta do caso: `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/` (modelo de tudo abaixo).
+Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pessoa manda **adaptar ao mercado** (não só traduzir). Caso real: Oferta Exemplo E → Portugal (PT-PT). Pasta do caso: `LOW-<ORGANIZAÇÃO>-NOVA/Oferta Exemplo E/` (modelo de tudo abaixo).
 
 ## Como isto convive com `OFERTA-ESPELHO-IDIOMA.md`
 - **Estrutura continua espelhada:** mesmas secções, mesma ordem, mesmo número de caixas/itens, mesmo visual. A contagem origem × novo ainda se confere.
@@ -21,7 +21,7 @@ Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pess
 3. **Gerar as duas bases por script, nunca de cabeça ou à mão:**
    - **Hora local:** converter todo evento astronómico (UTC) para o fuso do mercado com `zoneinfo` (`Europe/Lisbon` etc.), gravar `trabalho/eventos-<ano>-<mercado>.json` (UTC, hora local, dia muda?, mês/dia locais). **Evento que muda de dia muda de célula no calendário** e em todo texto do mês. UTC sai do texto do produto do mercado local único.
    - **Datas do mercado:** feriados nacionais/municipais e tradições calculados por script (Páscoa pelo algoritmo gregoriano; Carnaval = Páscoa − 47 d; Corpo de Deus = Páscoa + 60 d), `trabalho/datas-<mercado>-<ano>.json` com dia da semana. Nenhum trabalhador inventa data fora deste arquivo.
-   - Modelo dos dois scripts: `_skills/low-ticket/scripts/gerar-base-mercado.py <pasta da oferta>` (copiar e trocar fuso/feriados; versão original em `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/trabalho/gerar-base-portugal.py`).
+   - Modelo dos dois scripts: `_skills/low-ticket/scripts/gerar-base-mercado.py <pasta da oferta>` (copiar e trocar fuso/feriados; versão original em `LOW-<ORGANIZAÇÃO>-NOVA/Oferta Exemplo E/trabalho/gerar-base-portugal.py`).
 4. **Tabela «âncora cultural de cada mês»** no briefing (mês → tradição do mercado → ligação ao tema da roda). Calendário, agenda e bônus usam a MESMA âncora; sem tabela, cada trabalhador inventa a sua.
 5. **Briefing em arquivo** (`trabalho/BRIEFING-ADAPTACAO-CULTURAL-<MERCADO>.md`): o que fica igual, o que muda, regras de língua, segurança (fogo/vela com alternativa LED), entrega obrigatória (relatório com contagens antes × depois, lista de adaptações, «a confirmar com a pessoa», `grep` final). Trabalhadores recebem **caminhos absolutos** (caminho relativo `produto/texto/...` foi resolvido contra a pasta da origem no aviso do Overclock).
 6. **Trabalhadores em paralelo, um arquivo por trabalhador** (calendário · agenda · bônus e apoio), cada um acrescenta fontes a `trabalho/FONTES-CULTURAIS-<MERCADO>.md` marcando **«certo» / «a confirmar com a pessoa»**. Costume popular nunca vira facto histórico.
@@ -44,3 +44,12 @@ Vale quando a oferta nova é o **mesmo produto** de uma oferta nossa, mas a pess
 - **Mensagem da pessoa no meio do trabalho (ex.: regra de checkout PT) vai para a skill certa na hora** (aqui `low-checkout`: oferta por variação × combinação de bump; cartão direto na Hotmart = a confirmar).
 - **`CLAUDE.md` da oferta nova nasce de modelo e envelhece em minutos:** ao mudar uma decisão (expert, adaptação cultural), reescrever as linhas antigas, não só acrescentar.
 - **Texto adaptado + prompts + página de teste → lote → conferência por recorte.** Detalhe e causas de palavra errada: `_skills/low-entregavel/SKILL.md` § «Palavra errada na imagem».
+
+
+## REGRA GERAL — TERMO QUE PEDE ADAPTAÇÃO CULTURAL SEMPRE SE ADAPTA (Lua, 15/12/2026)
+Vale para toda oferta, todo idioma e todo país, em criativo, página, anúncio, voz, legenda e texto na imagem, **sem a pessoa ter de pedir «adapte»**. Ao passar uma oferta/peça para outro idioma ou país, o agente procura os termos que têm carga cultural ou que a comunidade local diz de outro jeito (nome de festa, ritual, prática, objeto, unidade, feriado, tratamento, medida, moeda, expressão) e **adapta ao uso local em vez de traduzir ou deixar o original**.
+- **Termo que ficou no original só vale se o mercado usa o original** (ex.: palavra que a comunidade local já diz assim). Na dúvida, perguntar com a lista na mão; nunca deixar passar.
+- **Glossário do mercado:** cada oferta/idioma mantém `GLOSSARIO-CULTURAL.md` (termo de origem → termo do mercado → onde vale: fala, legenda, texto, imagem). O agente lê antes de escrever roteiro, copy ou prompt de imagem e acrescenta cada termo novo na hora. Termo da pessoa vira linha do glossário no mesmo ato.
+- **Texto na imagem também:** prompt de imagem leva o termo adaptado (a imagem com o termo antigo é regerada).
+- Convive com as exceções por oferta (ex.: página europeia neutralidade de categoria sensível) e com o texto do entregável, que só muda quando a pessoa mandar.
+- **Caso 1 (15/12/2026): Oferta Exemplo E** — «nicho» vira «festividades» nos criativos novos (fala, legenda, anúncio, imagem). Registrado no `CLAUDE.md` da oferta.

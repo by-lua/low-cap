@@ -41,7 +41,7 @@ ainda (ver bloco "Testar" abaixo).
 - **Nome do produto no dropdown ≠ nome exibido em Produtos do painel**: o
   produto com id na URL bate pelo campo "Nome do produto" da página
   `/products/edit-product/<id>/geral`, não pelo nome do link do checkout.
-  Ex.: produto `<id>` = "Oferta Exemplo
+  Ex.: produto `01a0d98a-e8f5-72a6-b1d4-43b36f5ee190` = "Oferta Exemplo
   Essencial - PT" no dropdown, não "Oferta Exemplo - PT".
 - **Botão "Testar" (dentro de Editar) tem bug de automação**: abre o modal
   "Testar Webhook" certo, mas QUALQUER clique real (mouse down+up) num rádio

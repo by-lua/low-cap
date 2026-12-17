@@ -1,6 +1,6 @@
 """Gera os prompts das páginas 2027 (calendário e agenda), edição Norte, em PT-PT, a partir de ../../texto/.
 
-Adaptado de oferta-exemplo-e/produto/lote-imagens/paginas-2027/gerar_prompts.py (06/12/2026).
+Adaptado de Oferta Exemplo E/produto/lote-imagens/paginas-2027/gerar_prompts.py (06/12/2026).
 Uso: python3 gerar_prompts.py   (lê ../../texto, grava ./prompts/norte-cal-MM.txt e norte-agenda-MM.txt)
 Caminhos relativos a este arquivo (pasta com espaço: não usar cd/aspas soltas).
 """
@@ -46,7 +46,7 @@ def corto(sym, txt):
     if sym == "✦":
         return re.split(r"\s*·", txt)[0].strip()
     if sym == "🔥":
-        return re.sub(r",.*$", "", txt.replace("Sabbat — ", "")).strip()
+        return re.sub(r",.*$", "", txt.replace("nicho — ", "")).strip()
     if sym == "◐":
         if "Sol" in txt:
             return "Eclipse anular do Sol" if "anular" in txt else "Eclipse total do Sol"

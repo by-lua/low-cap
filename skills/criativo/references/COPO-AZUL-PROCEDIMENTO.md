@@ -1,6 +1,6 @@
 # Copo azul — procedimento de variação de criativo validado (regra de 13/11/2026)
 
-Quando a pessoa pedir «variação / copo azul / faz variações do CT X» (método do Mentor, `(referencia-nao-inclusa)` § «A variação que ele AUTORIZA»):
+Quando a pessoa pedir «variação / copo azul / faz variações do CT X» (método do Mentor, `(referência não incluída no pacote público)` § «A variação que ele AUTORIZA»):
 
 1. **Pegar o criativo ORIGINAL VALIDADO, inteiro, como está** (a imagem final do CT de origem; se a variação será animada, a **peça COMPLETA** — headline, nota, selo e botão na arte — porque a base da animação é derivada dela depois, só sem botão/seta/valor; vídeo vencedor → um frame/cena). Ele é a única referência anexada.
 2. **PRIMEIRO pensar as modificações** (com pessoa: preencher a ficha de cena — local, roupa, pose, câmera, material, luz; `PERSONA-EXPERT-VOZ-POR-PRODUTO.md` § Ficha de cena; vale em imagem estática e animada) e escrevê-las (arquivo `nossa/modificacoes.md` do CT novo): o que muda — QUEM, ONDE (outro cenário/superfície), DESIGN (composição, ângulo) e FORMATO (imagem↔carrossel↔vídeo). **QUEM = o elenco do produto+idioma (`ATIVOS.md` § 7):** a variação mantém expert/UGC/voz; trocar pessoa só com autorização da pessoa e registro de novo membro do elenco — nunca pessoa de outro produto, nem no mesmo idioma. O que NÃO muda: produto, copy, cores, páginas/material da arte.

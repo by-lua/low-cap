@@ -5,7 +5,7 @@ COMO USAR ESTE TEMPLATE
 
 Um arquivo por FLUXO, nao por site. Nome do arquivo em kebab-case:
   domain-skills/chatgpt.com/gerar-imagem-com-referencia.md
-  domain-skills/(servico-de-tts)
+  (referência não incluída no pacote público)/imagem-para-video-veo.md
 
 Regra: gravou uma receita = proxima sessao nao re-explora o site.
 So grave o que voce EXECUTOU e viu funcionar. Nada de suposicao.

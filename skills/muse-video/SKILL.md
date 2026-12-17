@@ -3,9 +3,23 @@ name: muse-video
 description: Gerador de vídeo do dia a dia do LOW-TICKET (entrou no workflow em 08/12/2026): clipe imagem→vídeo no Muse (muse.ai) pelo navegador, com fala sintetizada e medição do gasto no limite semanal gratuito. Use quando a pessoa pedir "gera no Muse", "usa o Muse", "testa no muse.ai" e SEMPRE que for gerar clipe falado ou cena animada de criativo, no lugar do Flow/KIE (exceto take do entregável com texto miúdo).
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # muse-video — clipe imagem→vídeo no Muse (teste de 08/12/2026)
 
 > **PADRÃO (Lua, 10/12/2026): imagem = KIE, vídeo = Muse, em todo criativo.** Está no workflow desde 08/12/2026: hoje o gerador de clipe é o Muse. Quem for gerar clipe falado/animado de criativo usa esta skill; Flow e KIE ficam de reserva. Quem pedir «usa o Muse» cai aqui.
+
+## 🔒 FLUXO SIMPLES (Lua, 13/12/2026) — é só isto, nesta ordem, um clipe por vez
+**Cola a imagem + cola o prompt JUNTOS → envia → o vídeo sai → baixa → próximo.** Comando: `scripts/gerar.sh <jpg> <prompt.txt> <saida.mp4>`; vários: `scripts/rodar-fila.sh <pasta-do-lote> <id1> <id2> ...` (pasta com `jpg/<id>.jpg`, `prompts/<id>.txt`; saída `clipes/<id>-muse.mp4`; **para no 1º erro**, não gasta clipe em cima de falha). O script já faz sozinho:
+1. fecha o visualizador de clipe (Esc e botão «Descartar») e espera o chat ficar livre (sem «Animando»);
+2. limpa anexos e texto do rascunho (o rascunho sobrevive ao reload);
+3. cola a imagem e o prompt; **trava: tem de haver EXATAMENTE 1 anexo antes do Enter** (senão sai com erro 6, nada enviado);
+4. envia, rola o chat até o fim e abre o pôster novo (o clipe fica no fim da lista virtualizada);
+5. baixa, recusa arquivo repetido e **compara o 1º quadro com a imagem enviada** (RMSE < 0,20; clipe de outra pessoa/cena é apagado).
+Depois de cada lote: transcrever (Scribe) e olhar 3 quadros por clipe. Medido em 13/12/2026: ct17/21/29/30/33 saíram com RMSE 0,012–0,019, 720×1280, ~1 min por clipe.
 
 ## 🔒 REGRA DE DURAÇÃO DO MUSE — SEM FOLGA (Lua, 08/12/2026)
 **O Muse NÃO precisa de respiro no fim, ao contrário do Flow.** Com folga sobrando no clipe, ele **repete as últimas palavras** (aconteceu no R3: fala de 6 palavras num clipe de 6 s repetiu o final). Portanto:
@@ -33,9 +47,22 @@ Fonte única da mecânica do Muse para o sistema LOW-TICKET. Dados de conta/e-ma
 5. **Baixar:** `eval` com `fetch(video.currentSrc)` → `FileReader` → base64 → gravar no projeto (o clipe gerado é o `<video>` de maior `videoWidth`). Ver o comando em `references/` do teste: `criativos/_producao/leva-2026-12-08-ctv56-remix/teste-muse/`.
 6. Conferir: `ffprobe` (656×1152, 24 fps, duração), 3 quadros (início/meio/fim) × imagem inicial, `volumedetect`. Registrar custo (% do limite) no `STATUS.md` da oferta.
 
+## Situação em 12/12/2026 (teste PT): o Muse voltou a gerar vídeo
+- Em 9/12 à noite o agente do Muse recusou vídeo («não disponível para a sua conta no seu país ou região»). **Em 12/12/2026 gerou de novo** o clipe c1-2 do PT (lapela, 4 s, 656×1152, h264+aac, fala PT-PT correta em 0,26–3,02 s, boca fechada depois). Se voltar a recusar, é bloqueio da conta: trocar para o KIE Omni Flash.
+- **O clipe sai em ~30 s (regra de 12/12/2026).** `gerar.sh` olha a cada 2 s, imprime «vídeo apareceu em N s» e desiste só em 4 min (antes: a cada 6 s, teto 10 min). Passou de 4 min sem vídeo = não é espera, é falha (recusa do agente, pôster não detectado ou conta bloqueada): abrir `screenshot` da sessão e ler a resposta do Muse antes de repetir.
+- **Aprendido em 12/12/2026 (fila de 12 clipes do PT), vale para todo agente:**
+  1. **Detectar o clipe novo pelo ENDEREÇO do pôster (blob), nunca por contagem de pôsteres.** A lista do chat é virtualizada (aparecem 24, depois 11 pôsteres) e a contagem engana; o `gerar.sh` guarda os endereços ANTES do envio e clica no pôster cujo endereço é novo.
+  2. **Antes de uma fila, limpar o campo de mensagem.** Fila interrompida (kill, TaskStop) deixa imagens coladas e texto no rascunho; as próximas mensagens saem com várias imagens. Recarregar a página do Muse (`location.reload()`) descarta o rascunho. Conferir 0 «Remover anexo» no `snapshot -i`.
+  3. **Nunca matar a fila com `pkill -f` do nome do script:** casa com o próprio shell e derruba o comando. Parar pela ferramenta de tarefas.
+  4. **Falha de detecção não é falha de geração:** o clipe pode existir no Muse. Antes de regenerar (gasta ~2 % do limite), olhar o `screenshot`; um clipe já gerado se baixa clicando no pôster.
+  5. **O tamanho do clipe varia** (656×1152 e 704×1216 vistos no mesmo dia): usar `LARG=656` como piso, nunca igualdade.
+  6. Os 2 `<video>` 480×480 de 4,96 s da página são o mascote; nunca baixar.
+- **O clipe agora chega como PÔSTER (imagem) e só vira `<video>` (656×1152) ao clicar nele.** Os dois `<video>` 480×480 de 4,96 s que existem na página são o mascote do Muse, não o clipe. `gerar.sh` clica no pôster sozinho (só quando há 2 pôsteres verticais novos: a imagem colada e o clipe); use `LARG=656`.
+
 ## Limites vistos no teste (R3, expert FR com lapela)
 - Rosto, cabelo, roupa e cenário mantidos; porém o **enquadramento fecha (zoom) e o último quadro baixa a mão com o microfone para fora do quadro**. Câmera «parada» pedida no prompt não foi 100 % obedecida.
 - Não serve para take do entregável com texto miúdo (regra da casa: Flow 720p). Serve para clipe falado curto de teste.
+  - **Confirmado em 12/12/2026 (UK, take 2 agenda+prancheta, 6 s):** o Muse fechou o enquadramento (zoom/recorte, a prancheta de baixo sai do quadro) e re-desenhou textos miúdos da coluna lateral; o KIE Omni Flash manteve o enquadramento e o texto. Take de material (câmera parada + texto) = KIE ou Flow, não Muse. Ao abrir o chat o `gerar.sh` pode clicar na imagem colada e abrir o visualizador («Descreva as alterações»): fechar com Esc e baixar o clipe pelo player.
 
 ## Regras da casa que continuam valendo
 Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gerado sem a pessoa mandar; termos neutralizados da oferta na fala; registrar a peça em `ATIVOS.md` § 4.
@@ -75,3 +102,21 @@ Imagens aprovadas pela pessoa antes de animar (`APROVADO-PESSOA.txt`); nada gera
 ## Lição do CT20 do Oferta Exemplo B AR (09/12/2026) — baixou clipe ANTIGO em outro idioma
 O `gerar.sh` antigo pegava o último `<video>` com largura > 600 do DOM; a conversa do Muse tinha vídeos de outros projetos (um quadrado 960×960 em francês) e o clipe baixado foi o errado, enquanto o certo (656×1152) estava na conversa. Correção: o script agora guarda a lista de `src` dos vídeos ANTES de enviar e baixa o vídeo cujo `src` não estava nela. **Conferir sempre** antes de aceitar: resolução esperada (vertical 656×1152), duração pedida e **a transcrição (ElevenLabs Scribe `timestamps_granularity=word`) = a fala pedida, no idioma certo**. Se o baixado vier errado, NÃO gerar de novo (custa ~3 %): listar os `<video>` da página (`videoWidth`, duração, `src`) e baixar o certo. Perfil parado: `~/.claude/bin/browsers.sh muse` antes. Fala de 10 palavras num vertical de 5 s: 0,9 → 3,94 s, cortar em fim da palavra + 0,1 s. Voz do clipe sintética: clone temporário (amostra de ~3 s do próprio clipe) pelo `voz-elevenlabs.py clonar` serve para o resto da narração; apagar o clone depois (`DELETE /v1/voices/<id>`).
 
+**Download automático falha com «sem video» (09/12/2026, CT23/CT24):** a lista de `<video>` da conversa é lazy e se reordena; o `gerar.sh` pode dizer «sem video» MESMO com a geração em andamento. **Não reenviar o prompt** (cada envio custa ~2 %): esperar o Muse terminar (tarefa «Animando imagem nova» na lateral), listar os `<video>` (`videoWidth/Height`, duração, `src`), baixar o vertical novo por `eval` e **identificar pela transcrição** (Scribe) qual é o seu; a conversa tem clipes de outros projetos. **Não mexer na janela do Muse enquanto o script roda:** tirar a imagem do anexo antes do Enter manda o pedido sem imagem (clipe quadrado errado, limite gasto).
+
+
+## Lição da fila das 5 aberturas UK (13/12/2026) — Muse gerou clipes SEM a imagem certa e o download pegou clipe de outro projeto
+Fila de 5 clipes (ct17, ct21, ct29, ct30, ct33) pelo `gerar.sh`: 2 deram «sem vídeo novo» e 3 «baixaram» com sucesso, mas os 3 arquivos eram clipes ANTIGOS de outros projetos (mulher com lapela em PT; «vídeo apareceu em 4 s» era o aviso). No chat o Muse tinha gerado os 5 clipes e escreveu: «a imagem anexada a esta mensagem ainda era a da cozinha… se você enviar a imagem nova eu gero de novo»; ct30 e ct33 saíram com OUTRAS mulheres (rosto inventado). Custo perdido: ~5 clipes do limite semanal.
+Causas e regras novas:
+1. **O rascunho do Muse sobrevive ao `location.reload()`**: a caixa de mensagem tinha 4 imagens de fila anterior e as novas se empilharam; cada pedido foi com a imagem errada (a do pedido anterior) ou sem imagem. Antes da fila: abrir o chat, `snapshot -i`, remover TODOS os anexos (botões «Remover anexo»/X) e só começar com 0.
+2. **Verificar o anexo antes do Enter**: depois de colar, `snapshot -i -c` tem de mostrar EXATAMENTE 1 anexo, e o screenshot tem de mostrar a miniatura da imagem certa. Sem isso não envia.
+3. **Depois de enviar, ler a resposta do Muse**: se ele diz que a imagem era outra, ou que «não recebeu», o clipe está perdido; não baixar.
+4. **«vídeo apareceu em N s» com N pequeno (≤ 10 s) é suspeito** (clipe leva ~30 s): é um vídeo que já estava na conversa. Conferir sempre o 1º quadro × imagem aprovada ANTES de aceitar; rosto diferente = descartar e apagar o arquivo.
+5. **Um clipe por vez, com conferência visual a cada um**, enquanto o `gerar.sh` não verificar sozinho o anexo e o 1º quadro. Não rodar fila de 5 «às cegas».
+
+## Lições da leva 17/12 FR (Lua, 15/12/2026) — vale para todo agente
+- **Limite semanal acaba no meio da fila:** a mensagem «Limite de uso atingido… redefinido às HH:MM» aparece no chat e o `gerar.sh` sai com «sem vídeo novo» (rc 3). O último clipe pode ter sido gerado antes do limite: **baixar clicando no pôster do chat** (img blob) e pegar o `<video>` de maior largura, em vez de regenerar. Muse sem cota = a Lua pode liberar o **KIE Omni Flash** (`criativos/_producao/leva-2026-12-17-bid-3-conjuntos/omni-clipe-1217.py`, 9 cr/s, 720p, 1º quadro × imagem com RMSE ~0,02; quadrado vira 16:9 com a quadrada no centro).
+- **Clipe MUDO de «segurando»: o Muse fecha os olhos por metade do clipe** se o prompt diz «eyes blink slowly». Escrever: `her eyes stay open and look straight into the camera with a quick natural blink every few seconds`.
+- **Meio a meio com clipe quadrado do Muse (960×960, topo do cabelo a ~1 %):** recorte `crop=960:853:0:0,scale=1080:960` (não precisa medir o cabelo); clipe quadrado do KIE (16:9 com a quadrada no centro): `crop=720:640:280:0`.
+- **Conferir o 1º quadro × imagem de verdade (lado a lado) quando o RMSE passar de ~0,2:** o v5 saiu com RMSE 0,24 e era outra mulher; já o v3 com 0,23 estava certo. Número sozinho não decide.
+- Muse pede 7 s e devolve 10 s com frequência: cortar pelo Scribe (1ª palavra − 0,2 s, última + 0,3 s), nunca confiar na duração pedida.

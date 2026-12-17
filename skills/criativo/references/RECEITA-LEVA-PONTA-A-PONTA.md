@@ -16,8 +16,8 @@ Skill `low-ticket-painel` (estado do negócio) → `OFERTAS/<slug>/CLAUDE.md` + 
   com termos da pessoa (`DEMANDA-ORGANICA-<data>.md`) → cruza. O agente não busca termo na Biblioteca.
 - Arquivo: `OFERTA.md` da oferta (o antigo `OFERTA.md` (§ O que vendemos · Pra quem · Dor) + `spyx.persona` do `modelador-*.json` saiu em 30/10/2026).
 - Prova: `python3 ~/.claude/skills/low-ticket/scripts/gate-persona.py OFERTAS/<slug>` = LIBERADO.
-- Lição: nicho-h estudou o estudante (quem compra é o nicho-h); nicho usou "faixa branca" (só vendeu sem isso).
-  Termo do gancho vem do Trends, não do nome do produto (Oferta Exemplo I = 0 busca).
+- Lição: nicho-h estudou o estudante (quem compra é o nicho-h); Jiu usou "faixa branca" (só vendeu sem isso).
+  Termo do gancho vem do Trends, não do nome do produto ("atlas" = 0 busca).
 
 ## 2 · Material e marca
 - `DESIGN-SYSTEM.md` da oferta (cores/fonte tirados da página no ar). Sem ele a cor sai errada.
@@ -64,7 +64,7 @@ Skill `low-ticket-painel` (estado do negócio) → `OFERTAS/<slug>/CLAUDE.md` + 
 Pasta `criativos/CRIATIVO-NN-<slug>/`:
 - `selecionados/` = SÓ o que entra: páginas reais (uma por aparelho/folha) + capa se aparece + **REF-FORMATO-***
   (referência de estilo/formato, obrigatória):
-  - cena orgânica: `~/.claude/skills/criativo/references/organico-iphone/ref-recorte-impresso-mesa.jpg` e `ref-recorte-tablet-mesa.jpg`
+  - cena orgânica: `(referência não incluída no pacote público)/references/organico-iphone/ref-recorte-impresso-mesa.jpg` e `ref-recorte-tablet-mesa.jpg`
   - caixinha: `~/.claude/biblioteca-escalados/formatos/estatico/caixa-de-perguntas/70-*.jpg` e `90-*.png`
   - impacto: `organico-iphone/ref-impacto-layout-texto.jpg` (inverter pra branco/preto/vermelho)
   - outros formatos: `~/.claude/biblioteca-escalados/CATALOGO.md` (recortar a UI do print antes)

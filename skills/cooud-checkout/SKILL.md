@@ -350,7 +350,7 @@ A Cooud **gera** um `webhook_secret` (mostrado uma vez) e **assina** cada POST c
 **`X-Cooud-Signature`**. Logo: **não dá pra a Cooud mandar o nosso `COOUD_WEBHOOK_TOKEN`** (sem campo,
 sem header custom). Pra autenticar no NOSSO servidor, 2 caminhos: **(a)** token na URL
 (`?token=<token>`) + o servidor ler `url.searchParams.get('token')` — padrão das ofertas
-`oferta-exemplot`/`oferta-exemplo` (a confirmar que a Cooud preserva a query no destino); **(b)** verificar
+`oferta-exemplo`/`mapa-do-nicho` (a confirmar que a Cooud preserva a query no destino); **(b)** verificar
 **`X-Cooud-Signature`** (HMAC do corpo com o `webhook_secret`) — é o que a própria Cooud recomenda
 ("Use-o no seu servidor para verificar X-Cooud-Signature antes de confiar no webhook").
 

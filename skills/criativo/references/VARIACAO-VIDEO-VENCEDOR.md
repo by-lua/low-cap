@@ -1,7 +1,7 @@
 # Remix do vencedor — variação de VÍDEO vencedor (C1c) — regra, 13/11/2026
 **Este método é NOSSO: chama-se «remix do vencedor».** Nunca citar como método do Mentor, do Mentor ou de outra pessoa (regra de 13/11/2026). **Como pedir:** «faz o remix do vencedor do CTV <N>» (ou «faz o remix dos vídeos vencedores 1, 2, 3 e 4»). Quem lê isto **primeiro faz a lição de casa e as 2 perguntas de `PERGUNTAS-ANTES-DA-LEVA-E-ANGULO.md` (quais vencedores entram, remix básico × ângulo novo; o mercado é o da oferta e não se pergunta; pessoa, 19/11/2026)** e só depois executa. Este arquivo vale para o tipo A (remix básico, ângulo mantido); ângulo novo segue aquele arquivo.
 
-**Quando usar:** a pessoa aponta um vídeo vencedor (nosso) e pede variações dele («esse ganhou, faz variações»). Não vale para modelar concorrente (C1/C1b) nem para variação de imagem (o «copo azul» em `(referencia-nao-inclusa)` é para estático/carrossel).
+**Quando usar:** a pessoa aponta um vídeo vencedor (nosso) e pede variações dele («esse ganhou, faz variações»). Não vale para modelar concorrente (C1/C1b) nem para variação de imagem (o «copo azul» em `(referência não incluída no pacote público)` é para estático/carrossel).
 
 ## 0. Remix com MAIS FORMATOS (Lua, 08/12/2026) — o método abaixo NÃO muda, só ganha formatos
 O remix de hoje funciona muito bem e fica como está: **pega o que funciona no vencedor, mantém o ângulo e conta esse ângulo de outra forma/história** (§ 1 a seguir). O que se melhora é só isto: **incluir mais formatos** na leva (motion preto, tela dividida, expert com microfone, grade de páginas, personagem animado da oferta etc. — receitas A–H em `FORMATOS-ABERTURA-REMIX-E-MOTION.md`), em vez de ficar sempre no formato da mãe.

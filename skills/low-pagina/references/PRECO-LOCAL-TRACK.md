@@ -4,7 +4,8 @@
 
 ## Como ler (API)
 - CLI >= 1.80 (`trackeador update` se for mais velho: a 1.73 não mostra preço por moeda).
-- `trackeador --org <org> cg ofertas <produto> listar --todas-moedas` → por oferta, tabela `MOEDA · PREÇO COBRADO · ORIGEM` (`auto (convertido)` ou `editado`). Preço fixo editado numa moeda vence a conversão.
+- **Nunca leia o preço abrindo o checkout público com `?pais=XX`** (desde o item 287, 11/12/2026, o link com `?pais=` responde 308 para o país do IP do SERVIDOR e o preço lido sai errado; item 303). A fonte é só a tabela abaixo (a mesma da API `GET /api/cg/checkouts/:id/price-table`); `scripts/gerar-hm-track.py` faz isso e tem `--so-imprimir` (mostra a tabela sem gravar nada).
+- `trackeador --org <org> cg ofertas <produto> listar --todas-moedas` (ou `--moedas MXN,COP,CRC,…`; desde o item 303 a tabela inclui CRC, DOP, GTQ, HNL e NIO) → por oferta, tabela `MOEDA · PREÇO COBRADO · ORIGEM` (`auto (convertido)` ou `editado`). Preço fixo editado numa moeda vence a conversão.
 - O checkout converte SEMPRE automático a partir da moeda base da oferta (cotação própria do Track); por isso a tabela muda quando a cotação muda: regenerar de vez em quando e **sempre depois de mudar preço ou fixar valor numa moeda**.
 - O site não chama a API ao vivo (precisa de login); a tabela vai embutida no script da página.
 

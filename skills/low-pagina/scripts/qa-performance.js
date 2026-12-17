@@ -40,9 +40,29 @@ const OK = m => console.log('  ok    ' + m);
       userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' });
     // QA nunca ingere eventos no pixel/Trackeador de produção. O SDK estático
     // connect.facebook.net continua carregando para validar a instalação.
+    const metaPageViews = [];
+    const trackerPageViews = [];
     await ctx.route('**/*', route => {
-      const u = new URL(route.request().url());
-      if (/(^|\.)facebook\.com$/.test(u.hostname) || ['/api/track', '/api/collect'].includes(u.pathname)) return route.abort();
+      const request = route.request();
+      const u = new URL(request.url());
+      if (/(^|\.)facebook\.com$/.test(u.hostname)) {
+        if (/^\/tr\/?$/.test(u.pathname)) {
+          const fields = u.searchParams;
+          for (const [key, value] of new URLSearchParams(request.postData() || '')) fields.set(key, value);
+          if (fields.get('ev') === 'PageView') {
+            metaPageViews.push({ pixel: fields.get('id'), eventId: fields.get('eid') });
+          }
+        }
+        return route.abort();
+      }
+      if (['/api/track', '/api/collect'].includes(u.pathname)) {
+        try {
+          const payload = request.postDataJSON();
+          if (payload?.event_type === 'pageview') trackerPageViews.push(payload.metadata?.event_id);
+        } catch { /* Outras requisições interceptadas podem ter formato diferente. */ }
+        return route.fulfill({ status: 204 });
+      }
+      if (u.pathname === '/api/heatmap') return route.fulfill({ status: 204 });
       return route.continue();
     });
     const p = await ctx.newPage(); const c = await ctx.newCDPSession(p);
@@ -58,6 +78,15 @@ const OK = m => console.log('  ok    ' + m);
       new PerformanceObserver(l => { const a = l.getEntries(); __m.lcp = a[a.length - 1].startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) __m.cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
     await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(2500);
+    const ids = new Set(metaPageViews.map(event => event.pixel));
+    const sharedId = trackerPageViews[0];
+    if (ids.size === 0 || ids.has(null) || (metaId && (!ids.has(metaId) || ids.size !== 1))
+      || ids.size !== metaPageViews.length || trackerPageViews.length !== 1 || !sharedId
+      || metaPageViews.some(event => event.eventId !== sharedId)) {
+      F('PageView no Meta e no Trackeador: esperado um por dataset da oferta, com o mesmo eventID');
+    } else {
+      OK('PageView com o mesmo eventID no Meta e no Trackeador');
+    }
     const m = await p.evaluate(() => __m);
     if (nome === '4G lento') { html = await p.content(); reqs = Object.values(rs); }
     m.fcp <= LIM.fcp ? OK(`FCP ${Math.round(m.fcp)}ms`) : F(`FCP ${Math.round(m.fcp)}ms > ${LIM.fcp}ms`);
@@ -94,11 +123,11 @@ const OK = m => console.log('  ok    ' + m);
   else if (/AQUI|PIXEL/i.test(fb[1])) F(`pixel Meta com placeholder: ${fb[1]}`);
   else if (metaId && fb[1] !== metaId) F(`pixel Meta ${fb[1]} ≠ esperado ${metaId}`);
   else OK(`pixel Meta ${fb[1]}`);
-  /fbq\(\s*['"]track['"]\s*,\s*['"]PageView['"]/.test(html) ? OK('PageView no load') : F('sem fbq track PageView');
+  if (/fbq\(\s*['"]track['"]\s*,\s*['"]PageView['"]\s*\)/.test(html)) {
+    F("PageView manual no HTML: mantenha fbq('init') e deixe o Trackeador enviar o evento");
+  }
   const tkRe = tkUrl ? new RegExp(tkUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) : /\/api\/pixel/;
   tkRe.test(html) ? OK('loader do rastreador') : F('loader do rastreador ausente (sem venda × campanha)');
-  const vis = reqs.some(r => /facebook\.com\/tr|connect\.facebook\.net/.test(r.url));
-  vis ? OK('requisição do Meta saiu no carregamento') : A('nenhuma requisição ao Meta no carregamento (pixel bloqueado ou lento demais)');
 
   console.log(`\nRESULTADO: ${falhas.length ? 'REPROVADO' : 'APROVADO'} — ${falhas.length} falha(s), ${avisos.length} aviso(s)`);
   process.exit(falhas.length ? 1 : 0);

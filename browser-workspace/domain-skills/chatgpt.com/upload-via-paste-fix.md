@@ -1,6 +1,6 @@
 # chatgpt.com — upload input[type=file] quebrado, fix = paste sintético
 
-Validado 2026-09-27 (oferta oferta-exemplo, perfis gpt-conta,
+Validado 2026-09-27 (oferta mapas-visuais-nicho-h, perfis gpt-conta,
 -2, -3, todos os 3 reproduziram).
 
 ## Sintoma

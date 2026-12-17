@@ -3,6 +3,11 @@ name: low-entregavel
 description: Etapa E4 do sistema LOW-TICKET — escreve e gera o entregável (produto principal, bônus, bumps) em páginas-imagem A4 com a referência visual da página original. Use para "faz o entregável", "MVP", "gera as páginas do produto", "completa a entrega", exercício, pôster, folha de atividade.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-entregavel — E4, entregável
 
 > **No produto novo inteiro:** `low-ticket/references/CHECKLIST-PRODUTO-NOVO.md` (passo 3 = este entregável, com a
@@ -45,7 +50,7 @@ description: Etapa E4 do sistema LOW-TICKET — escreve e gera o entregável (pr
 - Scripts de "gerar folha por código" (`gera-worksheet.py`, `gera-printables.py`…) não se usam nem se copiam.
 
 - **Todo produto/bump/upsell que entra na área de membros nasce com oferta de membro** (pessoa, regra 10/11/2026) → `area-membros-netflix` › REGRA FIXA 10/11/2026.
-- Peça de upsell/downsell/final: escolha PDF × webapp pelo `low-upsell-app/references/PLAYBOOK-FUNIL-Escada.md` §2.3 (PDF sempre em imagem, como acima).
+- Peça de upsell/downsell/final: escolha PDF × webapp pelo `low-upsell-app/references/PLAYBOOK-FUNIL-ESCADA.md` §2.3 (PDF sempre em imagem, como acima).
 
 **Entrada:** `OFERTA.md` · página da E3 · `pesquisa/referencia/imagens-origem/` · `DESIGN-SYSTEM.md`.
 **Saída:** `produto/MANIFESTO-ENTREGAVEIS.md` · `produto/texto/` · imagens em `produto/ENTREGA/` · registro vivo
@@ -147,7 +152,7 @@ Prompt curto e organizado em blocos, nesta ordem: (1) **referência**: «a pági
 
 ## Teste dos 3 jeitos na agenda PT (regra de 06/12/2026): quem acerta a palavra
 Mesma página da ES de referência, 1 página por jeito: **A** prompt longo com todo o texto (espanhol vazou em 4 rótulos), **D** pedido simples «traduz todo o texto para PT-PT, mantém o resto» (vazou 5 rótulos, traduz o texto da ES em vez do nosso adaptado, tradução frouxa), **C** base sem texto + texto por código (100% certo, 0 crédito do texto). Por geração, o modelo copia a palavra da ref nos rótulos curtos da moldura, com qualquer prompt. Caminho recomendado para espelhar produto validado: **base sem texto (gerada a partir da página da origem, pedindo para manter retratos/ilustrações) + `escrever-sobre-base.py` com o pack `fontes/`**, igual ao que a skill `higgsfield-youtube-thumbnail` faz (imagem sem texto, texto por código). Armadilha: o ícone da origem tem de casar com a palavra (violeta/lilás vs cravo/malmequer; círculo amarelo vs «vermelho»); decidir texto ou desenho antes. Pedir «remover o texto» pode apagar também os retratos: dizer explicitamente «mantém os 3 retratos circulares».
-- **Nano Banana 2 (`nano-banana-2`, 2K, 12 cr, KIE) acertou bem mais rótulos que o GPT Image 2** no pedido simples de traduzir a página da ES (06/12): só «Preguntas» e 2 palavras pequenas erraram. Script de teste: `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/trabalho/kie-nano.py`. Ainda não testado com o prompt longo (texto adaptado exato) nem como gerador da base sem texto.
+- **Nano Banana 2 (`nano-banana-2`, 2K, 12 cr, KIE) acertou bem mais rótulos que o GPT Image 2** no pedido simples de traduzir a página da ES (06/12): só «Preguntas» e 2 palavras pequenas erraram. Script de teste: `LOW-<ORGANIZAÇÃO>-NOVA/Oferta Exemplo E/trabalho/kie-nano.py`. Ainda não testado com o prompt longo (texto adaptado exato) nem como gerador da base sem texto.
 
 ## RESULTADO FINAL DO TESTE (agenda PT abril, 06/12/2026): GPT Playwright com ref + prompt longo ganhou
 Mesma página da ES de ref: GPT Image 2 KIE (prompt longo): 4 rótulos em espanhol; GPT Image 2 KIE (pedido simples): 5; Nano Banana 2 KIE (pedido simples): 1 rótulo + 2 palavras; texto por código sobre base sem texto: 0 erros mas sem retratos e ícones descasados; **ChatGPT pelo GPT Playwright (`gpt-imagem-playwright/scripts/gerar-1-imagem.sh <prompt> <saida> <ref.jpg>`, ref JPG ~1086 px + prompt longo `direto-*.txt`): 2 acentos errados em texto pequeno e o resto certo, ícones redesenhados para casar com o texto, 0 crédito KIE.** A pessoa mandou usar o GPT Playwright (06/12). Vale para espelhar produto validado: página da origem de ref + «refaz idêntica, mudando só o idioma, texto exato abaixo». Cuidados: (1) **perfil com «out of storage space» não anexa a ref e só o prompt vai**: o script já falha com «FAIL anexo»; trocar de perfil (gpt-minhaconta-2…); (2) ~145 s por página, 1 por vez por aba; (3) saída ~1055×1491, menor que o KIE; (4) conferir por recorte (acento em texto pequeno é o erro que sobra), sem OCR como aprovação.

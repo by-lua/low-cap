@@ -26,7 +26,7 @@ mkdir -p "$HOME/.agent-profiles"
 if [ ! -f "$REGISTRY" ]; then
   cat > "$REGISTRY" <<'EOF'
 gpt  9222 https://chatgpt.com
-hub  9223 (servico-de-tts)
+hub  9223 https://TTS
 ggcheckout 9224 https://ggcheckout.app
 EOF
 fi

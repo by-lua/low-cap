@@ -50,7 +50,7 @@ Evitar no anúncio e na página:
    aplica/corrigido).
 2. Print do preview de revisão do anúncio antes de exportar (evidência do T13.22).
 3. Nicho sensível (saúde, principalmente): testar com verba baixa primeiro — ver
-   `~/.claude/skills/metodo-mentor/references/trafego-e-bidcap.md` § uso complementar — pra
+   `~/.claude/skills/metodo-Mentor-Mentor/references/trafego-e-bidcap.md` § uso complementar — pra
    ver se passa moderação antes de escalar, não só confiar no checklist escrito.
 
 ## Onde isso se conecta

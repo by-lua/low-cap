@@ -15,6 +15,8 @@ No prompt, escrever esse mapa como **afirmação, mão por mão**, no mesmo bloc
 - **Nunca deixar a mão «livre»:** prompt com pessoa segurando objeto diz mão por mão. Silêncio = mão inventada.
 - Conferir no resultado: contar as mãos e os dedos e comparar com o mapa (extensão de `criativo` § 3 «Conferência das mãos»). Diferiu = regerar antes de animar.
 
+**Braço do celular SÓ em selfie (erro UK, 12/12/2026, CT 29):** a frase «o outro braço segura o celular, a mão fica fora do quadro» vale apenas quando a cena de origem é uma selfie (rosto grande, braço estendido). Em cena sentada à mesa, com a câmera apoiada, essa frase faz o modelo desenhar o braço esticado até a borda, e o resultado parece uma mão que falta. Nesse caso o mapa de mãos descreve **as duas mãos, ambas visíveis**, cada uma onde está (ex.: «a direita deitada na borda de cima da página da direita; a esquerda deitada na mesa ao lado da dupla; cinco dedos em cada; nenhum celular no quadro»). Antes de escrever o mapa, conferir na origem se é selfie ou câmera apoiada.
+
 ## 2. Referência de composição com texto em OUTRO idioma: ENTENDER e DESCREVER
 Quando o quadro-mãe tem texto legível em outro idioma (página FR, capa FR), **não anexar o quadro como imagem de composição**. Anexar faz o layout e o texto vazarem para as páginas novas.
 1. Abrir o quadro e escrever a cena por extenso: enquadramento e ângulo, pose, cenário, roupa, luz, tamanho/posição do objeto, **mapa de mãos** (§ 1).

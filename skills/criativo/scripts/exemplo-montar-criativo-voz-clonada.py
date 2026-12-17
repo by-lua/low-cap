@@ -3,7 +3,7 @@
 Legenda (Remotion KaraokeV2) e junção final: ver montar-final.sh / passo 2 do plano."""
 import subprocess, json, os, sys
 HERE = os.path.dirname(os.path.realpath(__file__)); I = HERE + "/intermediarios/"
-ES = os.path.realpath(HERE + "/../..")  # oferta-exemplo-e
+ES = os.path.realpath(HERE + "/../..")  # Oferta Exemplo E
 TK = ES + "/produto/takes-es/clipes/"
 TEMPO = 1.1; GAP = 0.15
 def R(*a): subprocess.run(list(a), check=True, capture_output=True)

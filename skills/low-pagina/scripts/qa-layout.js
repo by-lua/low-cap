@@ -15,6 +15,14 @@
   if (heroBtn) { const b = heroBtn.getBoundingClientRect().bottom + scrollY; out.heroBotaoBottom = Math.round(b);
     if (b > H) out.problemas.push(`botão do hero abaixo da dobra (${Math.round(b)}px > ${H}px)`); }
   else out.problemas.push('hero sem botão');
+  // PRIMEIRA DOBRA NO CELULAR ACABA NO BOTÃO (Lua, 15/12/2026): vídeo/mockup do hero grande, botão no fim da tela (80% a 100% da altura)
+  if (W <= 500 && hero) {
+    const mids = [...hero.querySelectorAll('video, .hero-vsl, .mock, .mockup, picture, img')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 80 && r.height > 80 && !e.closest('.offer-bar, .trust-row'); });
+    const alt = mids.length ? Math.max(...mids.map(e => e.getBoundingClientRect().height)) : 0; out.heroMidiaAltura = Math.round(alt);
+    if (mids.length && alt < H * 0.34) out.problemas.push(`vídeo/mockup do hero pequeno no celular (${Math.round(alt)}px = ${Math.round(100 * alt / H)}% da tela; mínimo 34%, alvo ~44%)`);
+    if (heroBtn) { const bb = heroBtn.getBoundingClientRect().bottom; out.heroBotaoTela = Math.round(100 * bb / H) + '%';
+      if (bb > H * 0.80 === false) out.problemas.push(`a primeira dobra não acaba no botão: o botão termina em ${Math.round(100 * bb / H)}% da tela (esperado 80% a 100%); aumente o vídeo/mockup do hero até o botão ficar no fim da tela`); }
+  }
   if (document.documentElement.scrollWidth > W + 1) out.problemas.push(`rolagem lateral (${document.documentElement.scrollWidth}px)`);
   const inRail = e => e.closest('.rail, .marquee, .track, .t-viewport');
   [...document.querySelectorAll('body *')].forEach(e => {

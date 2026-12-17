@@ -59,6 +59,11 @@ a foto de elenco crua direto ao Flow (erro real 14/11: a prévia do E1 foi monta
 de cena aprovada). Antes de gerar, listar para a pessoa cada take: ambiente, o que ela segura, fala e duração.
 
 ## Variar POSE, enquadramento e roupa entre os takes da expert (regra de 14/11/2026)
+
+> **Duas situações, duas regras para a ROUPA (regra de 12/12/2026):**
+> Resumo e tabela de decisão (do zero × espelhada): `CENA-DO-ZERO-X-ESPELHADA.md`.
+> 1. **Cena nova, feita do zero:** a roupa NÃO é fixa; muda a cada peça (regra desta seção).
+> 2. **Cena espelhada para outro idioma/mercado** (take do material, criativo adaptado, clone de origem): a roupa é a da **cena original**, usada como referência; só a pessoa/material/idioma trocam. Prompt: «wearing exactly the same clothing as the woman in the approved scene». Nunca fixar uma roupa (ex.: «cream sweater») no prompt do espelho. Ver `TAKES-ENTREGAVEL-NOVO-MERCADO.md`.
 A pessoa é a mesma (elenco); **o resto muda a cada take da leva**. Erro real 14/11: CT23 e CT24 saíram com a mesma pose
 (de frente, centralizada, caderno fechado na frente do peito, sorriso parado), só com sala e roupa trocadas; a pessoa
 pediu variedade «como no calendário de ontem».
@@ -112,7 +117,7 @@ Erro: a leva de imagens FR saiu com o rosto estranho e a boca aberta nas 3 peça
 Regras (valem para toda imagem/take com pessoa, em qualquer oferta):
 1. **Imagens que a pessoa manda para «entender pose/cena» e o banco `_banco-cenas` são só para ENTENDER e diversificar, NUNCA referência de geração.** A pessoa é a persona do elenco; da cena aproveita-se só a lógica, escrita por texto (local, ângulo, pose da cabeça, roupa, luz). Nada dessas imagens é anexado ao GPT/Flow.
 2. **Anexos de pessoa = só a persona do elenco (rosto) + a peça-mãe.** Nenhum rosto de terceiro.
-3. **Expressão no prompt, sempre:** `FACE: exactly the face of image 2 ... natural skin, no retouching. EXPRESSION: relaxed neutral expression, mouth CLOSED with at most a very slight natural smile, NO open mouth, NO talking, NO exaggerated expression.` Imagem estática/animada de feed não tem fala: boca fechada. Boca aberta só em take de vídeo que fala (Flow), nunca em imagem.
+3. **Expressão no prompt, sempre:** `FACE: exactly the face of image 2 ... natural skin, no retouching. EXPRESSION: relaxed neutral expression, mouth CLOSED with at most a very slight natural smile, NO open mouth, NO talking, NO exaggerated expression.` Imagem estática/animada de feed não tem fala: boca fechada. Boca aberta só em take de vídeo que fala (Flow), nunca em imagem. **Esta regra é só para imagem de FEED.** Imagem inicial de abertura falada (1º quadro do clipe da expert) NÃO usa «neutral»: copia o sorriso e a cabeça da origem, ver `ABERTURA-FALADA-IMAGEM-INICIAL.md` (erro UK, 13/12/2026: «neutral» nas 5 aberturas deixou o olhar fixo).
 4. **Antes de mostrar à pessoa: conferir rosto (parece a persona?) e boca (fechada?)** em crop de rosto. Rosto estranho ou boca aberta = regerar, não entregar.
 
 ## Referência de rosto copia a POSE da cabeça — descrever a pose da cabeça em toda peça (erro real 16/11/2026)

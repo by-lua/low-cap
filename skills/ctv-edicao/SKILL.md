@@ -3,6 +3,11 @@ name: ctv-edicao
 description: Regras de edição de vídeo de anúncio do sistema LOW-TICKET — fonte única pra todo formato (demonstrativo, UGC, expert, caixinha, POV…): ordem de montagem, corte, layouts, velocidade, legenda, texto no topo, áudio, fecho com card CTA mudo, margem e QA. Use sempre que for montar ou revisar um vídeo de criativo.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # ctv-edicao — edição (fonte única)
 > **Setup de geração (regra de 04/12/2026): padrão = KIE (imagem KIE, vídeo KIE, voz ElevenLabs); clássico = GPT Playwright + Flow + KikiVoice.** Regra, pergunta na 1ª instalação e custo do ElevenLabs: `criativo/references/SETUP-GERACAO.md` · vídeo com expert falando: `criativo/references/PROCESSO-KIE-VIDEO-FALADO.md`. **Trechos abaixo sobre Flow/KikiVoice/voz salva no Kiki valem só no setup clássico.**
 
@@ -42,7 +47,7 @@ blocos usa (tabela da `ctv-formatos`). Detalhe completo, com exemplos e porquês
    **Corte:** 1 clipe por frase da voz, a cena ilustra a frase · cortes de tela/take 1,5–3 s · usar TODAS as
    gravações/fontes, cada vídeo um pouco de cada · gancho ≤ 2 frases e o material na tela até a 3ª frase ·
    a fala não promete o que a cena não mostra · gravação de tela limpa (sem barra, URL, selo "em breve").
-3. **Layouts:** tela cheia · tela dividida 70/30 (entregável em cima, take do material embaixo) · mesa real (1-2 aparelhos +
+3. **Layouts:** tela cheia · tela dividida 70/30 (entregável em cima, take do material embaixo) · **tela dividida/meio a meio: a emenda entre os dois vídeos é um DESFOCADO suave, nunca sombreado** (regra de 13/12/2026; receita em `criativo/references/FORMATOS-ABERTURA-REMIX-E-MOTION.md` § Formato F) · mesa real (1-2 aparelhos +
    3-4 folhas, página diferente em cada) · transição animada ~0,3 s na troca de layout, nunca corte seco de tamanho.
 4. **Velocidade:** 1.0, ritmo natural da voz. Ajuste de ritmo é na fala gerada, nunca na timeline.
 4b. **Render (qualidade):** sempre `scripts/render-remotion.sh` (PNG nos quadros, yuv420p/bt709, CRF 14, limitador só no áudio; final escala 1, prévia 0,667). O padrão do Remotion perde ~2,7 dB: ver `references/RENDER-QUALIDADE.md`.
@@ -86,3 +91,9 @@ o piloto. Blocos 1-10 continuam valendo inteiros (legenda, áudio, produto cedo,
 Regra nova de edição → entra aqui (e no `references/EDICAO-PADRAO.md`), em nenhum outro lugar.
 
 > **Voz (regra de 04/12/2026): ElevenLabs em TESTE no lugar do KikiVoice** (já há TTS ElevenLabs no KIE; clone/troca de voz quando a conta/API dela chegar). Kiki fica como reserva até ela aprovar. `ctv-edicao/references/VOZ-ELEVENLABS.md`.
+
+## Bloco H — cena parada e montador sem abertura (regra de 13/12/2026; bug real no UK)
+- **Sintoma:** vídeo abre com a pessoa «muda», parada vários segundos (até ~13 s) antes das cenas do material, em vez de ~1 s. Causa: montador sem abertura falada (`bounds[0]` = 0 contado como fim de cena) deu duração 0 à 1ª cena; no ffmpeg `trim=duration=0` = SEM LIMITE, e a cena durou clipe inteiro + `tpad`. Afetou todos os criativos só-de-voz da leva.
+- **Regra de montagem:** a lista de limites de cena tem **1 entrada por cena** (sem abertura: descartar o `O` inicial). Toda cena com **duração > 0,15 s** (assert no montador); nunca passar `trim=duration=0`.
+- **QA obrigatório (todo vídeo, não só o 1º):** folha de contato com 1 quadro a cada 2 s (`fps=1/2,tile`) e conferir **(a)** a 1ª cena (pessoa/gancho) dura só até o fim da 1ª frase; **(b)** nenhum plano estático/idêntico por mais de ~4 s enquanto a voz fala; **(c)** a ordem e a duração das cenas batem com a oferta de origem quando for espelho (comparar `spec.json` das cenas: mesmas peças, mesmos pontos de corte).
+- **Espelho de oferta:** copiar a lista de cenas do `spec.json` da origem (peça, `ss`, `ate`), ajustando só o índice de linha quando as frases do idioma novo forem agrupadas diferente (usar fração dentro da linha, não inventar cena nova). Não resumir várias cenas da origem em uma.

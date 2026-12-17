@@ -28,7 +28,7 @@ manifesto não bate com a pasta do painel:
 | assunto no item | pasta do painel |
 |---|---|
 | segurança industrial | `ob-seguranca/` |
-| bônus extra | `ob-extra/` |
+| comandos nicho-h | `ob-comandos/` |
 | medição e testes | `ob-medicao/` |
 
 O caminho mais barato é a coluna **Item** ter o **mesmo nome da pasta** do painel (é o que o
@@ -42,7 +42,7 @@ O nicho nicho não tem painel próprio — vive no `/painel` do Oferta Exemplo (
 pessoa). A oferta declara isso no manifesto e o audit passa a ler o painel certo:
 
 ```markdown
-> **Painel desta auditoria:** `../oferta-exemplot/site/painel` (moramos nele)
+> **Painel desta auditoria:** `../oferta-exemplo/site/painel` (moramos nele)
 ```
 
 Sem a declaração o script lê `site/painel/` da oferta (no nicho é uma cópia parada de 05/10,
@@ -55,7 +55,7 @@ parágrafo que começa com `**Escopo desta auditoria:**`:
 
 ```markdown
 > **Escopo desta auditoria:** só os itens da tabela abaixo. Fora: `principal`, `completo`,
-> `bonus-1` (oferta Oferta Exemplo, manifesto em `OFERTAS/oferta-exemplot/`).
+> `bonus-1` (oferta Oferta Exemplo, manifesto em `OFERTAS/oferta-exemplo/`).
 ```
 
 `nicho-*` = família inteira (prefixo); `principal` = item (exato/prefixo). O parágrafo vale

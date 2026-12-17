@@ -3,6 +3,11 @@ name: gpt-imagem-playwright
 description: Gera imagens no ChatGPT usando o perfil de browser persistente já logado (sessão gpt). Aceita imagem de referência anexada para manter rosto, produto ou estilo, e gera até 10 imagens separadas por vez. Baixa os resultados direto para a pasta pedida. Use sempre que o usuário pedir para criar, gerar ou editar imagem no GPT/ChatGPT, pedir imagem de referência, mockup, cena, retrato, variação visual, ou disser "gera uma imagem".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # gpt-imagem-playwright
 
 Gera imagens no ChatGPT pelo browser persistente já logado. **Execute, não explique** — o usuário conhece o fluxo.
@@ -35,7 +40,7 @@ Gera imagens no ChatGPT pelo browser persistente já logado. **Execute, não exp
 > composer e conferir o tamanho; e **anexo sempre com caminho ABSOLUTO** (`scripts/gerar-1-imagem.sh` já converte).
 
 ## Conta disponível hoje = minhaconta (regra de 07/11/2026) — imagem sempre no GPT
-A única conta de GPT é a **minhaconta** (regra de 08/11/2026: perfis `gpt`/pessoa2 e `gpt-play-1` da conta-2 removidos; backup em
+A única conta de GPT é a **minhaconta** (regra de 08/11/2026: perfis `gpt`/pessoa2 e `gpt-play-1` da conta-secundaria removidos; backup em
 `~/.agent-profiles/_removidos-gpt-conta/`). Padrão: `gpt-minhaconta`, `gpt-minhaconta-2`, `-3`, `-4` (Plus): se `parada`, `browsers.sh gpt-minhaconta-2`,
 criar aba (`agent-browser --session gpt-minhaconta-2 tab new --label <lane> https://chatgpt.com/`) e rodar o script com
 `GPT_S=gpt-minhaconta-2 GPT_TAB=<lane>`. Falha de anexo = trocar de perfil minhaconta, não insistir.
@@ -70,12 +75,12 @@ subir e conferir que abre logado (sem botão Entrar).
 `registry.conf`; backup em `~/.agent-profiles/_removidos-gpt-pessoal-2026-10-11/`. Não usar,
 não recriar sem a pessoa mandar.
 
-Resta **uma conta: Secundária (conta-2)**, 4 perfis. Perfis da MESMA conta dividem a cota de
+Resta **uma conta: Secundária (conta-secundaria)**, 4 perfis. Perfis da MESMA conta dividem a cota de
 imagem: trocar de perfil dentro da conta não contorna limite.
 
 | Nome | Conta | Perfil | Porta |
 |---|---|---|---|
-| Pessoa Secundária 1 | secundária (conta-2) | `gpt-conta` | 9239 |
+| Pessoa Secundária 1 | secundária (conta-secundaria) | `gpt-conta` | 9239 |
 | Pessoa Secundária 2 | secundária | `gpt-conta` | 9243 |
 | Pessoa Secundária 3 | secundária | `gpt-conta` | 9247 |
 | Pessoa Secundária 4 | secundária | `gpt-conta` | 9259 |
@@ -155,7 +160,7 @@ agent-browser --session $S snapshot -i -c | grep -iE "Novo chat|Projetos|Fixada"
 >    Passe caminho absoluto (o `gerar-1-imagem.sh` já faz `realpath` em prompt, saída e refs).
 > 2. **Trabalhe DENTRO do projeto** (`OFERTAS/<slug>/produto/lote-imagens/<lote>/`: prompts, refs,
 >    `bruto/`), mesmo com `PROJETOS - INTERNOS` no caminho. **Nunca `/tmp`, scratchpad ou `~/work`**:
->    reinício apagou páginas do Oferta Exemplo E AR. A regra antiga (25/10) de usar `/tmp` era por um
+>    reinício apagou páginas do Oferta Exemplo E. A regra antiga (25/10) de usar `/tmp` era por um
 >    script velho sem aspas — revogada. Script que quebrar com espaço: corrija (aspas, `sys.argv`),
 >    regra global em `~/.claude/CLAUDE.md` → "Caminho com espaço".
 >
@@ -1627,7 +1632,7 @@ Confirmar que salvou: `ls -la` no caminho — o comando `download` só imprime "
 
 ---
 
-## Página de entregável com ref FR (modo Chat, 1 por mensagem) — lições do Oferta Exemplo E AR B4 (10/11/2026)
+## Página de entregável com ref FR (modo Chat, 1 por mensagem) — lições do Oferta Exemplo E B4 (10/11/2026)
 
 Receita que rodou: `OFERTAS/<slug>/produto/lote-imagens/bonus/gerar.sh <prompt.txt> <saida.png> <ref.jpg>` com
 `GPT_S=gpt-minhaconta-<lane> GPT_TAB=<lane>` (lane via `lane.sh take gpt-minhaconta <lane>`). ~80-180 s por página. 1 por vez, mesma aba.

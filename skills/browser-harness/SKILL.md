@@ -23,7 +23,7 @@ Nao abra Chrome novo. Use os perfis persistentes ja logados (`~/.claude/bin/brow
 | Perfil | Porta CDP | Site |
 |---|---|---|
 | `gpt` | 9222 | chatgpt.com |
-| `hub` | 9223 | (servico-de-tts) |
+| `hub` | 9223 | TTS |
 | `gg`  | 9224 | ggcheckout.app |
 
 Aponte o daemon pro perfil certo antes de qualquer coisa:

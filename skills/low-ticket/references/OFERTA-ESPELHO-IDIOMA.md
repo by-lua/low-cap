@@ -31,16 +31,17 @@ O Codex entregou texto, página e visual «prontos» que a pessoa reprovou intei
 5. **Páginas legais, e-mails, termos e rodapé** são da oferta nova: idioma, moeda, gateway, entidade. Nunca herdam
    pixel, ID de rastreio, gateway ou domínio da origem. `grep` por «pixel=», «hotmart», moeda e idioma antigo antes de
    entregar.
-6. **Arte da origem = só referência de composição.** Imagem com texto no idioma antigo não vai ao ar (nem «provisória»).
+6. **A página de back-redirect também é espelho e vai ao ar.** Se a origem tem `retour.html`/`return.html` (2ª intenção de saída), a oferta nova publica a irmã com o link de saída dela — a 2ª saída nunca cai direto no checkout. Conferir no fim: `grep` por `checkoutUrl.exit` no HTML publicado (proibido) e `curl` na rota da página de retorno (200). Regra completa e gate: `_skills/low-pagina/SKILL.md` § Back-redirect.
+7. **Arte da origem = só referência de composição.** Imagem com texto no idioma antigo não vai ao ar (nem «provisória»).
    Renomear arquivo = renomear no disco **e** na referência; rodar o verificador de referências do `site/`.
-7. **Duas edições (hemisfério, país, estação)**: a base é a edição da origem, traduzida; a outra é adaptação sazonal que
+8. **Duas edições (hemisfério, país, estação)**: a base é a edição da origem, traduzida; a outra é adaptação sazonal que
    mantém a lógica do produto (ex.: ritual de ano novo em janeiro nas duas). Nunca gerar a edição-base rodando a outra.
-8. **Datas e fuso:** se a origem usava um fuso (ex.: Paris), o mercado novo precisa de regra própria. Se o mundo todo
+9. **Datas e fuso:** se a origem usava um fuso (ex.: Paris), o mercado novo precisa de regra própria. Se o mundo todo
    usa a mesma peça, imprimir a hora base (UTC) **e** a data local onde o dia difere nas zonas do público; registrar a
    regra e pedir a confirmação da pessoa. Recalcule o que dependia do fuso (nunca copie a data da origem).
-9. **Revisão por outro agente compara com a origem** (não só «está correto?»): o prompt do revisor lista a origem, a tabela
+10. **Revisão por outro agente compara com a origem** (não só «está correto?»): o prompt do revisor lista a origem, a tabela
    do item 1 e exige o relatório de divergências. Sem isso, a revisão não conta como gate.
-10. **Cada decisão que a pessoa não tomou** (fuso, escolha de edição, o que cortar da página) vai para `STATUS.md` como
+11. **Cada decisão que a pessoa não tomou** (fuso, escolha de edição, o que cortar da página) vai para `STATUS.md` como
     «decidido pelo agente, aguarda confirmação».
 
 ## Checklist de entrega (todos marcados, com prova)

@@ -2,10 +2,14 @@
 """Monta [gancho opcional] → motion preto → takes do material (legenda amarela karaokê) → cena final em motion com CTA.
 Uso: montar-motion-takes-card.py <config.json> <pasta-trabalho> <saida.mp4>
 config.json = {"voz_id":"...", "gancho":"caminho.mp4|null", "motion":[{"tipo":"..","titulo":"..","frase":"..","fala":"texto falado","legenda_numero":"..","numero":"73"}, ...],
- "takes":[{"arquivo":"caminho.mp4","ss":0}, ...] (cada take dura (soma das falas + gaps)/n: não pode passar da duração do take), "motion":[] = criativo só de takes com narração, "falas_takes":["linha 1","linha 2"], "card":"caminho-card.mp4"}
+ "motion_pronto":"motion-final.mp4" (MOTION RICO: render do `motion-kit`/Remotion com voz própria; entra entre o gancho e os takes; usar com "motion": []), "nomes_produto":["Nome do produto"] (trava: nenhuma fala de motion pode nomear o produto; nomeou = o material entra), "takes":[{"arquivo":"caminho.mp4","ss":0}, ...] (cada take dura (soma das falas + gaps)/n: não pode passar da duração do take), "motion":[] = criativo só de takes com narração, "falas_takes":["linha 1","linha 2"], "card":"caminho-card.mp4"}
 Precisa de ELEVENLABS_API_KEY no ambiente. Caminhos por argumento/config; nada fixo da oferta aqui."""
 import sys, os, json, subprocess, re, urllib.request, uuid
 cfg = json.load(open(sys.argv[1], encoding="utf8")); W = os.path.realpath(sys.argv[2]); out = os.path.realpath(sys.argv[3]); os.makedirs(W, exist_ok=True)
+# TRAVA DA CASA (09/12/2026): quando a fala NOMEIA o produto, o motion acaba e entra o MATERIAL real (takes). "nomes_produto" no config = nomes que não podem aparecer na fala de uma cena de motion.
+for _n in cfg.get("nomes_produto", []):
+    for _i, _c in enumerate(cfg["motion"]):
+        if _n.lower() in _c["fala"].lower(): sys.exit("ERRO: a cena %d do motion nomeia o produto («%s»). Regra da casa: ao nomear o produto o motion acaba e entra o MATERIAL; mova esta fala para falas_takes." % (_i + 1, _n))
 HERE = os.path.dirname(os.path.realpath(__file__)); key = os.environ["ELEVENLABS_API_KEY"]
 def R(*a): subprocess.run(list(a), check=True, capture_output=True)
 def dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
@@ -21,6 +25,8 @@ dt = [tts(t, W + "/t%d" % i) for i, t in enumerate(cfg["falas_takes"])]
 cenas = []
 for c, d in zip(cfg["motion"], dm): x = dict(c); x["dur"] = round(d + 0.6, 2); cenas.append(x)
 json.dump({"cenas": cenas}, open(W + "/spec.json", "w"), ensure_ascii=False)
+if cenas and not cfg.get("motion_legado"):
+    sys.exit("motion em linha (motion-preto.py) está APOSENTADO (regra de 09/12/2026). Use o motion-kit (Remotion): \"motion\": [] + \"motion_pronto\": \"<motion-final.mp4>\". Ver references/MOTION-KIT-REMOTION.md")
 if cenas:  # sem motion (criativo só de takes com narração): "motion": [] no config
     subprocess.run(["python3", HERE + "/motion-preto.py", W + "/spec.json", W + "/motion.mp4"], check=True)
 dmot = dur(W + "/motion.mp4") if cenas else 0.0
@@ -54,7 +60,7 @@ subprocess.run(["python3", "-I", HERE + "/legenda-karaoke-ass.py", W + "/scribe.
 t = open(W + "/leg.ass", encoding="utf8").read().replace("Montserrat Black", "DejaVu Sans"); open(W + "/leg.ass", "w", encoding="utf8").write(t)
 R("ffmpeg", "-y", "-i", W + "/video.mp4", "-i", W + "/audio.wav", "-vf", "ass=" + W + "/leg.ass", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-t", "%.2f" % total, W + "/corpo.mp4")
 # 6) [gancho] + corpo + card final em motion
-partes = ([cfg["gancho"]] if cfg.get("gancho") else []) + [W + "/corpo.mp4", cfg["card"]]
+partes = ([cfg["gancho"]] if cfg.get("gancho") else []) + ([cfg["motion_pronto"]] if cfg.get("motion_pronto") else []) + [W + "/corpo.mp4", cfg["card"]]
 args = ["ffmpeg", "-y"]
 for p in partes: args += ["-i", p]
 fc = "".join("[%d:v]fps=30,scale=1080:1920,setsar=1[v%d];[%d:a]aresample=44100,aformat=channel_layouts=mono[a%d];" % (i, i, i, i) for i in range(len(partes)))

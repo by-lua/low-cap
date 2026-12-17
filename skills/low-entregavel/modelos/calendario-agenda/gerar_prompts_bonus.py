@@ -5,7 +5,7 @@ import re, sys, pathlib
 R = pathlib.Path(sys.argv[1]).resolve()
 TX = R / "produto/texto"
 PR = R / "produto/lote-imagens/paginas-2027/prompts"
-ES = (R / "../oferta-exemplo-e/produto/ENTREGA").resolve()
+ES = (R / "../Oferta Exemplo E/produto/ENTREGA").resolve()
 GUIAS = R / "produto/lote-imagens/paginas-2027/refs-guia-pt"
 
 
@@ -25,13 +25,13 @@ LINGUA = ("All text in correct European Portuguese (Portugal, Acordo Ortográfic
 CAB = ("Using the attached page as the exact style and layout reference (it is the approved page of the same product family: copy ONLY its layout, ornate plum-wine and gold border, "
        "aged parchment paper, section banners, hand-drawn icons and decorative style; every word on the new page comes from the text below), "
        "generate ONE single portrait A4 page. " + LINGUA)
-LAYOUT = ("Labels at the start of a line ('Título', 'Subtítulo', 'Intro', 'Texto', 'Caixa', 'Ritual', 'Bênção', 'Altar', 'Mantra', 'Passos', 'Segurança') are layout hints: print only the text after the colon, "
+LAYOUT = ("Labels at the start of a line ('Título', 'Subtítulo', 'Intro', 'Texto', 'Caixa', 'Ritual', 'Bênção', 'elementos do nicho', 'Mantra', 'Passos', 'Segurança') are layout hints: print only the text after the colon, "
           "in the matching design element (title as the large banner, intro as a paragraph, 'Caixa' as a framed box, 'Bênção' as a short line at the foot). "
           "Where the page text says 'oito linhas', 'linhas', 'caixa' or 'quadro', draw printable writing lines or frames. "
           "Never print the words 'Página', 'Título', 'Subtítulo' or any bracketed instruction; bracketed notes are layout instructions only. Do not print page numbers.")
 
 
-FIXAS = "Calendário (acute accent on the á), Mágico, Ano (ends in -no, never ñ; «Roda do Ano e 8 Sabbats»), O que é (three words: O, que, é), Como (no accent), Porque (no accent), Cronologia (ends in -logia, no accent), Perguntas, Práticas, Intenções, Confiança, Meditação, Fertilidade"
+FIXAS = "Calendário (acute accent on the á), Mágico, Ano (ends in -no, never ñ; «Roda do Ano e 8 nicho»), O que é (three words: O, que, é), Como (no accent), Porque (no accent), Cronologia (ends in -logia, no accent), Perguntas, Práticas, Intenções, Confiança, Meditação, Fertilidade"
 
 
 def grafias(txt):
@@ -85,9 +85,9 @@ for i, (tit, corpo) in enumerate(secoes("bonus/B3-atlas-magico-do-zodiaco.md", r
     pagina(f"b3-{i:02d}", "Oferta Exemplo I Mágico do Zodíaco", com_titulo(tit, corpo), guia("b3", ES / f"bonus/B3/p{i}.png")); n += 1
 # B4 Norte
 for i, (tit, corpo) in enumerate(secoes("bonus/B4-roda-do-ano-norte.md", r"Página \d+"), 1):
-    nota = ("Season art: Northern Hemisphere (match the northern season of the date). Panel illustration: the sabbat's classic scene in its Northern Hemisphere season. "
-            + ("At the foot add a writing box titled 'O meu sabbat' with 4 dotted lines. Small footer note (very small): 'Usa de preferência uma vela LED.' " if i > 1 else ""))
-    pagina(f"b4n-{i:02d}", "Roda do Norte · Roda do Ano e 8 Sabbats", corpo, guia("b4", ES / f"bonus/B4-norte/p{i}.png"), nota); n += 1
+    nota = ("Season art: Northern Hemisphere (match the northern season of the date). Panel illustration: the nicho's classic scene in its Northern Hemisphere season. "
+            + ("At the foot add a writing box titled 'O meu nicho' with 4 dotted lines. Small footer note (very small): 'Usa de preferência uma vela LED.' " if i > 1 else ""))
+    pagina(f"b4n-{i:02d}", "Roda do Norte · Roda do Ano e 8 nicho", corpo, guia("b4", ES / f"bonus/B4-norte/p{i}.png"), nota); n += 1
 # B5
 for i, (tit, corpo) in enumerate(secoes("bonus/B5-guia-da-bruxa-principiante.md", r"Página \d+"), 1):
     pagina(f"b5-{i:02d}", "Guia da Bruxa Principiante", corpo, guia("b5", ES / f"bonus/B5/p{i}.png")); n += 1
@@ -108,7 +108,7 @@ for k in (1, 2, 3, 4, 6, 7):
     c = linhas[k]; texto = c[2].strip("« »").strip()
     if k == 6:
         nomes = [re.match(r"(\w+)", t.split("—", 1)[1].strip()).group(1) for t, _ in secoes("bonus/B4-roda-do-ano-norte.md", r"Página [2-9]")]
-        texto = ", ".join(nomes) + " (the eight sabbat names around the wheel, in this order, clockwise)"
+        texto = ", ".join(nomes) + " (the eight nicho names around the wheel, in this order, clockwise)"
     refp = guia("b6", ES / ("bonus/B6-norte/p%d.png" % k if k in (3, 6) else "bonus/B6/p%d.png" % k))
     p = ("Using the attached image as the exact style and layout reference (copy ONLY its illustration style, composition, ornate plum-wine and gold look and free zone at the top for the phone clock; "
          "every word on the new image comes from the text below), generate ONE single phone wallpaper, portrait 9:16. " + LINGUA +

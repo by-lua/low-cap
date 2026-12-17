@@ -31,3 +31,7 @@ Ordem de decisão:
 
 ## 5. Página
 Cada conjunto = 1 ângulo = um link só: a página do ângulo (`low-ticket/references/PAGINA-DE-ANGULO-E-CHECKOUT-PROPRIO-TRACKEADOR.md` § 11). Remix herda a página da mãe; ângulo novo traz a ficha da página como entrega pendente.
+
+> **🔒 Meio a meio (formato F): a emenda entre material e expert é faixa DESFOCADA, nunca sombra** (Lua, 13/12/2026; receita e filtro em `PROCESSO-KIE-VIDEO-FALADO.md` § Formato F e `FORMATOS-ABERTURA-REMIX-E-MOTION.md`). Conferir 1 quadro da costura antes do lote.
+
+> **🔒 Personagem animado da oferta = formato padrão do remix (Lua, 15/12/2026).** Oferta que JÁ tem personagem animado oficial (`ATIVOS.md`): ele entra sempre nos conjuntos de remix (1 vídeo por conjunto, no lugar do «só material com voz off»; abertura em 1 clipe e depois takes do material), a menos que a Lua peça outra coisa. Oferta que AINDA NÃO tem: a proposta já traz «vamos criar o personagem animado da oferta» (ou «quer trocar por outro formato?»), o agente cria o mascote, mostra a folha e, com o OK, passa a usá-lo nos ângulos. Receita: `FORMATOS-ABERTURA-REMIX-E-MOTION.md` § Formato H.

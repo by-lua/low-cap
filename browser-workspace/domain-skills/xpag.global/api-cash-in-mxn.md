@@ -62,4 +62,4 @@ Tratar por `error_code`, nunca pela mensagem. Retentáveis (com o MESMO
 `external_id`): `provider_unavailable`, `rate_limited`. Todo o resto é
 definitivo.
 
-Usado em: oferta-exemplo-k/app (`src/lib/xpag.ts`, `src/app/api/webhook/xpag/route.ts`).
+Usado em: NUMERO-MESTRE/app (`src/lib/xpag.ts`, `src/app/api/webhook/xpag/route.ts`).

@@ -10,7 +10,7 @@ fluxo, o helper executa o pedaco chato.
 
 Perfis / portas CDP (BU_CDP_URL=http://127.0.0.1:<porta>):
     gpt -> 9222   chatgpt.com
-    hub -> 9223   (servico-de-tts)
+    hub -> 9223   TTS
     gg  -> 9224   ggcheckout.app
 """
 

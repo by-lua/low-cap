@@ -95,7 +95,7 @@ BR, 24/10). Rodar o loop inteiro 2x: uma vez por **keyword direto** (passo 1), o
    — é uma leitura a mais, não conclusão. **⚠️ Guarda-corpo:** achar um sub-tema popular (anúncio forte
    falando de dinheiro, de amor, do que for) NÃO vira ângulo nosso sozinho — passa pelo GATE 0 de
    sempre ("o que vendemos / não é / isso é item do MANIFESTO?") antes de propor qualquer coisa a
-   partir daqui. O erro a não repetir é o mesmo da nicho-h/nicho: ver um anúncio popular com tema X e
+   partir daqui. O erro a não repetir é o mesmo da nicho-h/Jiu: ver um anúncio popular com tema X e
    querer fazer "nossa oferta com ângulo X" sem checar se X cabe no que a gente realmente entrega.
    Registra tabela sub-tema × nº de anúncios × dias no ar em `BIBLIOTECA-AMPLIADA-<data>.md` como
    leitura de mercado — a decisão de usar (bônus, copy, ou nada) é sempre posterior e conferida.
@@ -160,7 +160,7 @@ lido de verdade; essa leitura é responsabilidade de quem pesquisa.
 ## 2 · O que tem que sair escrito no PERSONA-E-ANGULOS (o gate confere)
 - `## TERMOS DE BUSCA`: termo · fonte (Trends/YouTube/Biblioteca) · índice/contagem · veredito
   (**gancho** / só nome do produto / descartado). **Nome do produto quase nunca é termo de busca**
-  (Oferta Exemplo I: Oferta Exemplo I = dados insuficientes; o gancho virou "nicho" / "qué músculos trabajan").
+  (Oferta Exemplo I: "atlas" = dados insuficientes; o gancho virou "kinesiología" / "qué músculos trabajan").
 - `## NARRATIVAS QUE RODAM`: narrativa · quem repete · dias no ar · como vira peça.
 - `## ÂNCORA DE PREÇO`: vizinhos com preço e unidade + decisão (mantém/muda preço ou argumento).
 - **Unidade da peça**: o menor pedaço que a pessoa busca (Oferta Exemplo I: 1 exercício por peça, escolhido

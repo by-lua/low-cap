@@ -4,7 +4,7 @@
 Referências visuais: `MODELOS/REFERENCIAS-VISUAIS/formatos-imagem/` (grade-4-paginas-2x2-referencia.png, pessoa-2-paginas-abertas-exemplo.png, titulo-*-referencia.png). Sempre 4:5 = 1080×1350, páginas reais do entregável anexadas, sem dado de marca nem de conta.
 
 ## 15 · Grade 2×2 de páginas abertas (ugly iPhone) — salvo por ordem (12/11/2026)
-- **Cena:** mesa de madeira, foto tosca de celular, **4 páginas abertas em grade 2×2** (2 em cima, 2 embaixo, A4 deitado, espiral se o produto tiver), lado a lado. Elementos "crus" do nicho ao redor (ex.: no católico: crucifixo, terço, nicho, xícara).
+- **Cena:** mesa de madeira, foto tosca de celular, **4 páginas abertas em grade 2×2** (2 em cima, 2 embaixo, A4 deitado, espiral se o produto tiver), lado a lado. Elementos "crus" do nicho ao redor (ex.: no nicho: elementos do nicho, terço, nicho, xícara).
 - **Páginas:** 4 do mesmo bloco, que se completem (ex.: os 4 Evangelhos), arquivos reais anexados, nunca descritos.
 - **Título:** no topo, caixa branca de cantos arredondados, texto preto em negrito, pergunta/promessa curta (ref `titulo-caixa-branca-referencia.png`).
 - **Preço:** sem preço (é o "ugly iPhone sem preço" do formato 6); com preço = formato 7.

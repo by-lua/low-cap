@@ -3,6 +3,11 @@ name: low-referencia
 description: Etapa E1 (porta manual) do sistema LOW-TICKET — a pessoa achou uma oferta na Biblioteca e manda o link + explicação. Salva tudo cru, abre a página e o checkout do anunciante, baixa as imagens da página e escreve o REFERENCIA.md. Use quando a pessoa mandar link de anunciante/anúncio/página pra modelar, ou "achei essa oferta".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-referencia — E1, porta manual
 
 **Entrada:** link (Biblioteca do anunciante, anúncio ou página de vendas) + o que a pessoa explicou.
@@ -26,7 +31,7 @@ description: Etapa E1 (porta manual) do sistema LOW-TICKET — a pessoa achou um
      exercício, depoimento) · seção onde aparece. É a base visual da página (E3/E5) e do entregável (E4);
    - o que não deu pra ver.
 6. **Vídeos dos anúncios** (se for modelar criativo): baixar em
-   `~/midia/CRIATIVOS-CONCORRENTES/<SLUG>-<assunto>/` (mídia de terceiro não
+   `~/Documentos/TRAMPO/midia/CRIATIVOS-CONCORRENTES/<SLUG>-<assunto>/` (mídia de terceiro não
    fica na pasta sincronizada — ver `PROJETOS/CLAUDE.md`), symlink em `pesquisa/referencia/videos`.
    Transcrição e análise: `ctv-modelar-concorrente`.
 7. Devolver à pessoa: 5 linhas (o que é, preço, funil, quantas imagens baixadas, o que faltou) → `low-modelador`.

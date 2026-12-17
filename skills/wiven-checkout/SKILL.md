@@ -33,7 +33,7 @@ allowed-tools: Bash(agent-browser:*), Bash(chromium:*), Bash(curl:*)
 
 Mecânica pra montar oferta na Wiven (app.wiven.com.br) no nosso ambiente. Complementa
 [[browser-cloudflare]]. Receitas cruas (fonte de verdade, mais detalhe que aqui) em
-`~/.claude/browser-workspace/domain-skills/app.wiven.com.br/*.md`.
+`(referência não incluída no pacote público)/*.md`.
 
 ## Acesso
 
@@ -144,7 +144,7 @@ decimal (ex `"21.91"`), selects Moeda=Real / Idioma=Português (BR) / tipo=Nacio
    estão lazy e a contagem mente (já/accountou `{}`/`%7B%7D` como quebrada em produto já
    corrigido).
 - Fonte pronta: `_wiven-migration/fotos/<<origemId>>.jpg`; mapeamento <EMPRESA>→minhaconta em
-  `_wiven-migration/minhaconta-mapa.json` + `<EMPRESA>-nicho-h-nicho.json` (match por **nome**,
+  `_wiven-migration/minhaconta-mapa.json` + `<EMPRESA>-nicho-h-jiu.json` (match por **nome**,
   o mais antigo quando há duplicata).
 - Foto que não existe na origem não se inventa: puxar da conta <EMPRESA> (perfil 9296,
   `/edit` → `img` com `naturalWidth>0` → `fetch` → base64 → `fotos/<id>.jpg`) ou pedir capa
@@ -156,7 +156,7 @@ decimal (ex `"21.91"`), selects Moeda=Real / Idioma=Português (BR) / tipo=Nacio
 > `COMPLETO_OFFERS`); o básico libera só `principal`. Produtos próprios só para **order bump,
 > upsell, downsell, combo e oferta de membro**. Caso real que motivou a regra: 30/09/2026 foram
 > criados 4 produtos de bônus (R$12,90) e o webhook não os reconhecia → pagamento sem entrega
-> (`OFERTAS/oferta-exemplot/produto/UPSELL-nicho/TABELA-CHECKOUTS-MEMBROS.md`).
+> (`OFERTAS/oferta-exemplo/produto/UPSELL-nicho/TABELA-CHECKOUTS-MEMBROS.md`).
 > Regra cheia: `criacao-low-ticket-mvt` › `## REGRA DO BÔNUS × PLANO × BUMP`.
 
 Inputs controlados React (não aceitam `fill` puro): setar valor via
@@ -492,7 +492,7 @@ antes de ligar, e ligar a certa em cada lugar.
 ## 5c. API pública (`app.wiven.com.br/api/v1`) — o que dá e o que não dá (29/09/2026)
 
 Índice completo lido (26 endpoints). Auth `x-public-key` + `x-secret-key`. Resumo em
-`OFERTAS/oferta-exemplot/produto/wiven-api/WIVEN-API.md` (LOW-TICKET).
+`OFERTAS/oferta-exemplo/produto/wiven-api/WIVEN-API.md` (LOW-TICKET).
 - **Dá:** `POST /gateway/checkout` cria produto+oferta+link (preço, métodos, cores,
   thankYouPage, fotos); buscar UMA transação; webhooks.
 - **NÃO dá (GUI-only):** editar preço/nome de oferta existente, order bump, imagem
@@ -516,7 +516,7 @@ Webhook do Trackeador (URL `<URL_TRACKEADOR>/api/webhooks/sale/c/<conexão>`) co
 Os webhooks da Wiven são da CONTA. Com o toggle **"Disparar para todos os produtos"** ligado,
 venda de QUALQUER produto vai pra aquela URL. Em 26/09/2026 o webhook "MeuApp Portal"
 estava em "Todos os produtos" e recebeu a venda do Oferta Exemplo (log: `18:07:55 · Sucesso ·
-TRANSACTION_PAID · app.exemplo.com`). Produto diferente no webhook errado.
+TRANSACTION_PAID · MeuApp.minhaempresa.com.br`). Produto diferente no webhook errado.
 - Ao criar webhook de oferta nova: toggle "Disparar para todos os produtos" **OFF** e marcar
   só o produto principal + os order bumps daquela oferta.
 - Ao criar oferta nova, **revisar TODOS os webhooks existentes**: nenhum pode estar em
@@ -551,7 +551,7 @@ Marcar/desmarcar produto num webhook já criado = **`PUT /api/internal/panel/web
 da linha — clique sintético não abre; usar sequência pointer real), patch de `window.fetch`, clicar Salvar
 sem mudar nada, e reenviar trocando **só** `productsIds`. Ids dos webhooks, armadilha dos **upgrades com
 nome parecido** e o "não bater no painel em rajada (403)" estão na receita
-`~/.claude/browser-workspace/domain-skills/app.wiven.com.br/funil-pagina-final-e-webhooks.md` §5.
+`(referência não incluída no pacote público)/funil-pagina-final-e-webhooks.md` §5.
 
 ### Criar
 Botão Criar: Título (`<Oferta> — área de membros`), URL alvo `https://<site>/painel/api/webhooks/wiven`

@@ -55,7 +55,7 @@ nossa (nota nossa = POTENCIAL, não comprovada).
 
 ### 4. Cross-market, só se for o caso (nunca junta com o passo 3 na mesma resposta)
 **Etapa separada, com pausa antes de modelar — regra fixa, não pular:**
-- Universal × local da dor (cultura/religião/sistema escolar/datas/leis/moeda) — mesmo assim, **isso
+- Universal × local da dor (cultura/categoria sensível/sistema escolar/datas/leis/moeda) — mesmo assim, **isso
   é triagem preliminar, não decide o mercado sozinho.**
 - ⚠️ **Nunca pontuar mercado 0-10 e chamar de "melhor mercado" só com isso** (erro real já cometido e
   corrigido, R6 Oferta Exemplo B: "chamei a França de destino nº1 só com gap, sem demanda — o dono

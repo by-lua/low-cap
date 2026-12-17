@@ -34,7 +34,7 @@ oferta final · app/assinatura (microSaaS) · bônus (não é produto no checkou
 - **Pesquisa de mercado comprador ANTES de escolher** (prova de compra > busca):
   `low-ticket/references/PESQUISA-MERCADO-COMPRADOR.md` (nossos compradores, Etsy, Play/App Store, Biblioteca
   de Anúncios 30+ dias, Amazon do país).
-- **Papel de cada nó e teste das 3 perguntas:** `low-upsell-app/references/PLAYBOOK-FUNIL-Escada.md` §1–2
+- **Papel de cada nó e teste das 3 perguntas:** `low-upsell-app/references/PLAYBOOK-FUNIL-ESCADA.md` §1–2
   (U1 = acelerador do front · U2 = passo seguinte, sem sobreposição · downsell = versão menor do U1 ·
   oferta final = peça pequena de escopo novo · app = fora do grafo).
 - **Preferir webapp a PDF simples** quando a peça é consultada/atualizada toda semana (`PLAYBOOK` §2.3):
@@ -44,7 +44,7 @@ oferta final · app/assinatura (microSaaS) · bônus (não é produto no checkou
   Pedir o arquivo/material literal e usar como fonte; divergência de produto só com OK explícito dela.
   (Erro real: um agente trocou o produto clone por outro « parecido » e a entrega não era a vendida.)
 - **PROVA:** relatório da pesquisa salvo em `pesquisa/` da oferta + decisão de cada nó escrita (com fonte)
-  no `FUNIL.md` (ou `CASO-FUNIL-Escada.md`) e aprovada pela pessoa.
+  no `FUNIL.md` (ou `CASO-FUNIL-ESCADA.md`) e aprovada pela pessoa.
 
 ## 2 · Preço pela escada (fonte única)
 
@@ -107,6 +107,12 @@ oferta final · app/assinatura (microSaaS) · bônus (não é produto no checkou
   link aberto no ar mostrando nome e preço certos + **lista de funis com um por oferta de entrada, todos
   « Ativo »**. Peça nova sem a linha « oferta membro » preenchida reprova.
 
+> **🔒 PRODUTO NOVO, CLONADO OU DE TESTE DE PREÇO (`cg produtos clonar`, `t790`, `-teste`, página `/offre`…) NASCE FORA DOS FILTROS DOS WEBHOOKS (regra de 12/12/2026). Os webhooks de SAÍDA do Trackeador (entrega/painel e medição) filtram por produto (`product_ids` = `checkout.id` de `cg links <slug> --json`); clone não entra sozinho, vende e NÃO libera acesso (caso FR `/offre`, produtos `cal-mag-fr-t790-*`: vendia sem entregar e sem upsell). No MESMO ato de criar/clonar: (1) `trackeador webhooks editar <id> --produtos <ids antigos + novos>` em TODOS os webhooks de entrega e de medição da oferta; (2) `cg funil <slug> ligar --upsell … --downsell …` igual ao produto de origem; (3) conferir `cg produtos status <slug> --entrega webhook` = «Compra aprovada… sim» + linha «Webhooks:»; (4) rodar `_skills/low-checkout/scripts/gate-pt-hotmart.py` (G8 = entrega, G6 = funil; `--sem-hotmart` para oferta só no Trackeador, ex. FR). Produto sem esses 4 itens não pode receber tráfego nem link de página.**
+
+> **SIGLA DO CHECKOUT NO FIM DO NOME DE TODO UPSELL E DOWNSELL (regra de 12/12/2026).** Nome de upsell/downsell termina em ` - <SIGLA>` do checkout onde ele vive: **Hotmart = `HOT`**, **Cakto = `CKT`**, **Trackeador = `TRACK`** (demais: 3 letras do gateway, registrar aqui). Ex.: `Upsell App 5,90 - HOT`, `Downsell App 3,90 - HOT`, `App Oferta Exemplo E — última chance - TRACK`. Vale para: item da Biblioteca do Trackeador, oferta/etapa/funil na Hotmart (etapa do funil, nome da oferta), oferta na Cakto, arquivo de página (`oferta-app-hot/`) e linha de tabela de funil. Serve para nunca confundir o mesmo upsell em dois checkouts (Portugal tem Trackeador + Hotmart). Peça nova nasce com a sigla; peça antiga ganha a sigla quando for mexida.
+
+> **Portugal / híbrido Hotmart (12/12/2026):** ao fechar este passo 4, rodar `_skills/low-checkout/scripts/gate-pt-hotmart.py` (combos sem FALTA, escada de saída em oferta visível `sortie`, valor Hotmart = oferta + bumps do Trackeador, códigos no `offers.mjs`, funil). Saída ≠ 0 = passo 4 não está feito. Preço mudou depois? Roda de novo.
+
 ## 5 · Servidor/site — o que faz a peça existir por trás
 
 - **SKU novo nas configs** do servidor/`painel` (mapa de ofertas, `OFFERS`/`COMPLETO_OFFERS`/equivalentes).
@@ -124,7 +130,7 @@ oferta final · app/assinatura (microSaaS) · bônus (não é produto no checkou
 - **`area-membros-netflix`** — todo produto/bump/upsell/assinatura que entra na área **nasce com oferta de
   membro** (regra 10/11/2026).
 - Card **bloqueado** para quem não tem o SKU: capa/prévia, **preço de membro** (passo 2) e **modal de compra
-  com o link da oferta de membro** (nunca WhatsApp como padrão, nunca link falso). Quem tem o SKU vê aberto.
+  com o link da oferta de membro já publicado** no passo 4. Siga «Checkout desde o início» da skill `area-membros-netflix`. Quem tem o SKU vê aberto.
 - **Rastreamento** no botão (`data-tk-value`/`data-tk-currency` = preço de membro).
 - Item possuído nunca aparece à venda; sem env de membro → modal honesto « em breve ».
 - **PROVA:** print da conta de teste **que comprou** (card aberto) e da conta **que não comprou** (card

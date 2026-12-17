@@ -4,10 +4,10 @@
 vídeo e o `anuncio.md` de fora). As outras skills apontam pra cá.
 
 Fontes (reescrito 27/10/2026, a pedido da pessoa — "pega o conceito"):
-- **Mentor mentor**, leva 1-3-9 da saga Europa parte 2 (`HBPMwsVGpRc`) + aulas de imagem
+- **Mentor**, leva 1-3-9 da saga Europa parte 2 (`HBPMwsVGpRc`) + aulas de imagem
   (`a_GQT1ZgWtM`, `kFnDYkBoHak`) — transcrições em
-  `LOW-TICKET/CONHECIMENTO/FONTES-DE-CONHECIMENTO/Mentor-mentor/TRANSCRICOES/`, resumo em
-  `LOW-TICKET/MINERACAO/referencia-Mentormentor/metodo-mentor-EUROPA-139-SAGA-COMPLETA.md`.
+  `LOW-TICKET/CONHECIMENTO/FONTES-DE-CONHECIMENTO/Mentor-Mentor/TRANSCRICOES/`, resumo em
+  `LOW-TICKET/MINERACAO/referencia-MentorMentor/METODO-Mentor-EUROPA-139-SAGA-COMPLETA.md`.
 - **Mentor**, live 23/10/2026 (`Fo3EFSn7LeI`) — narrativas como pontos de contato.
 
 > **Não fazemos teste de 5 títulos / 5 textos / 5 descrições por anúncio** (regra de 27/10/2026), mesmo

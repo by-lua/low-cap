@@ -8,6 +8,8 @@ description: Fecho de sessão do sistema LOW-TICKET — grava o estado antes de 
 Raiz: `<RAIZ-DO-KIT>`. Cirúrgico: só a linha nova, nunca reformatar arquivo.
 
 1. **Oferta mexida** → `OFERTAS/<slug>/STATUS.md`: "Atualizado em", etapa atual (E1–E9 / C1–C7), o que ficou pronto
+   Oferta de Portugal mexida em preço/bump/oferta/checkout: colar no STATUS a saída do `_skills/low-checkout/scripts/gate-pt-hotmart.py` (falhas/avisos) e o que ficou pendente (Hotmart ao vivo, upsell, webhook de medição). Sem a saída do gate, a sessão não fecha como «checkout pronto».
+   Mexeu em preço, oferta, bump, funil, link, página ou webhook → regerar o `MAPA-CHECKOUT.md` da oferta (`trabalho/mapa-<data>/gerar-mapa.py`) antes de fechar; link novo sem linha no mapa = sessão não fecha.
    (com prova: arquivo, link, saída de gate), pendências da pessoa, próximo passo.
 1b. **`OFERTAS/<slug>/ATIVOS.md`** (sempre que a sessão gerou, aprovou, descartou ou recebeu arquivo): conferir as 4 seções —
    NOSSO oficial/em teste · DESCARTADO (movido para `_descartado/`, não na pasta de uso) · CONCORRENTE (só em `pesquisa/referencia/`)

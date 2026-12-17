@@ -3,6 +3,11 @@ name: ctv-estudo-leva
 description: Monta a ficha da leva de criativos do sistema LOW-TICKET — junta as ideias (Modelador, concorrente, pessoa), escolhe quantas peças e quais formatos e escreve 1 linha por peça pra pessoa aprovar antes de gerar qualquer coisa. Use para "planeja a leva", "quantos criativos", "ficha da leva", antes de produzir criativo.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # ctv-estudo-leva — ficha da leva
 
 **Entrada:** `OFERTA.md` · `modelador-*.json` (ganchos, roteiros, copies, estáticos) · `criativos/IDEIAS-*.md`
@@ -12,7 +17,7 @@ description: Monta a ficha da leva de criativos do sistema LOW-TICKET — junta 
 ## Passos
 1. **Quantas peças e que mix:** a pessoa disse ("3 vídeos e 3 imagens") → vale o dela; dentro disso, variar formato
    (nunca 2 peças do mesmo formato e ângulo). Ela não disse → se o método Mentor estiver ativo, a estrutura da campanha e o mix
-   imagem × vídeo (70/30, 50/50…) vêm de `criativo/references/(referencia-nao-inclusa)`. Toda campanha de teste
+   imagem × vídeo (70/30, 50/50…) vêm de `(referência não incluída no pacote público)`. Toda campanha de teste
    leva vídeo + estático + carrossel.
 2. **Escolher as ideias:** priorizar as que vêm de anúncio real (do original/concorrente) e as que atacam a
    alavanca mais fraca do original. Cada peça = 1 ângulo e 1 alavanca; ângulos não se repetem na campanha.

@@ -3,6 +3,11 @@ name: low-ficha-oferta
 description: Etapa E2 do sistema LOW-TICKET — escreve a OFERTA.md (ficha da oferta), a primeira memória de toda oferta, a partir da modelagem escolhida pela pessoa. Toda etapa seguinte (página, entregável, funil, checkout, criativo) lê ela antes. Use depois do low-modelador ou quando a pessoa mudar o que a oferta é (público, preço, funil).
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-ficha-oferta — E2, a ficha da oferta
 
 **Entrada:** `pesquisa/modelador-*-etapa2.json` (ou análise manual) · `pesquisa/VALIDACAO-*.md` com a pessoa dizendo

@@ -1,4 +1,4 @@
-"""QA dos 24 prompts do entregável PT contra o texto aprovado. Uso: python3 -I qa-prompts-entregavel.py <pasta oferta-exemplo-e-pt>"""
+"""QA dos 24 prompts do entregável PT contra o texto aprovado. Uso: python3 -I qa-prompts-entregavel.py <pasta Oferta Exemplo E>"""
 import sys, re, pathlib, calendar
 
 R = pathlib.Path(sys.argv[1])

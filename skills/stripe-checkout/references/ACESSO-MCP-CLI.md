@@ -50,7 +50,7 @@ Todo comando leva `--project-name <perfil-da-conta>`. Não presumir o ambiente p
 stripe get /v1/account --project-name <perfil-da-conta>
 stripe products list --limit 100 --project-name <perfil-da-conta>
 # Somente após confirmar a conta e o ambiente:
-stripe products create --name 'Les 78 Cartes Mentales du nicho' \
+stripe products create --name 'Les Oferta Exemplo F du nicho' \
   --project-name <perfil-da-conta>
 ```
 

@@ -3,7 +3,7 @@
 //
 // Modelo de hospedagem da casa (regra de 29/11/2026):
 //   - HTML, páginas legais e assets (ex.: img/) saem do Pages (borda) → TTFB ~0,15 s.
-//   - Tudo o mais (/painel, /api, /offre-app, /app, /reves, webhooks…) vai para ORIGIN.
+//   - Tudo o mais (/painel, /api, /offre-app, /app, /Produto Exemplo, webhooks…) vai para ORIGIN.
 //   - Rota em DYNAMIC_ROUTES sempre vai para a origem, mesmo que caia num prefixo estático.
 //
 // COMO USAR: copie para `OFERTAS/<slug>/pages-proxy/_worker.js` e troque só os
@@ -24,7 +24,7 @@
 // `ERR_CONTENT_DECODING_FAILED` / `MediaError 4` e o <video> não toca.
 const ORIGIN = "{{ORIGEM_HOST}}";
 
-// Rotas que continuam no servidor. Ex.: ["/painel","/api","/offre-app","/app","/reves"].
+// Rotas que continuam no servidor. Ex.: ["/painel","/api","/offre-app","/app","/Produto Exemplo"].
 const DYNAMIC_ROUTES = [{{ROTAS_DINAMICAS}}];
 // Páginas HTML servidas como asset do Pages. Ex.: ["/","/index.html","/mentions-legales.html"].
 const HTML_PATHS = new Set([{{CAMINHOS_HTML}}]);

@@ -3,6 +3,11 @@ name: traduzir-entregavel-imagem
 description: Traduz imagens de oferta low ticket — entregável (módulos, e-books, PDFs de área de membros) E imagens da página de vendas (capas, mockups, bônus, depoimentos, selos, banners) — para outro idioma ou variante (pt-BR, pt-PT, espanhol, inglês, francês), nos dois sentidos (Brasil→fora e fora→Brasil), SEM regenerar a imagem — apaga o texto original dentro da própria arte e reescreve o texto traduzido no mesmo lugar, por script (Pillow), com a ilustração intacta. Inclui geometria por página, gate de resíduo do idioma original, contact sheet antes|depois e publicação no painel. Use quando o usuário pedir para traduzir módulo, bônus, e-book, páginas da área de membros ou imagens da página de vendas, levar oferta para outro país (ou trazer oferta de fora para o Brasil), adaptar pt-BR para pt-PT, ou revisar imagens que ficaram no idioma antigo.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Traduzir e adaptar imagens da oferta sem regenerar
 
 **Decisão da pessoa (05/10/2026):** este é o método padrão para traduzir entregável. Não regenerar a
@@ -10,7 +15,7 @@ página no GPT: o GPT redesenha e mexe na ilustração (fere a regra de carta/ar
 Rota GPT (`traduzir-pagina-es.sh`) só se a pessoa pedir ou se a página não tiver área de texto apagável.
 **Exceção — imagens da página de vendas inteira:** padrão é GPT Work mode só com o link (seção abaixo).
 
-Referência viva: `OFERTAS/oferta-exemplot/site/scripts/traduz-principal-es.py` (46 páginas, commit b4192c2)
+Referência viva: `OFERTAS/oferta-exemplo/site/scripts/traduz-principal-es.py` (46 páginas, commit b4192c2)
 + `scripts/es-overrides.json`. Copie dele as funções em vez de reescrever.
 
 ## Escopo (decisão da pessoa 05/10/2026)
@@ -108,8 +113,8 @@ Ficha de instrução cuja arte é ícone abstrato (arco-íris, círculos, pontos
 
 ## Quando NÃO usar o apagamento (01/12/2026)
 Só traduz por apagar+reescrever quando o **conteúdo é o mesmo** e muda só o idioma. Se a página muda de **conteúdo** — datas
-em outro fuso (UTC × hora local), edição de outro hemisfério (estação, sabbat, ícone da Lua espelhado), semana que começa em
-outro dia, trânsitos recalculados, rótulos novos — a página é **refeita no GPT** (modelo: `OFERTAS/oferta-exemplo-e/
+em outro fuso (UTC × hora local), edição de outro hemisfério (estação, nicho, ícone da Lua espelhado), semana que começa em
+outro dia, trânsitos recalculados, rótulos novos — a página é **refeita no GPT** (modelo: `OFERTAS/Oferta Exemplo E/
 produto/lote-imagens/paginas-2027/gerar_prompts.py` + `gerar.sh`), com a página da origem como referência de moldura e o texto
 aprovado completo no prompt, e passa pelo gate de página gerada (`low-entregavel`). Oferta espelho: `low-ticket/references/
 OFERTA-ESPELHO-IDIOMA.md`.

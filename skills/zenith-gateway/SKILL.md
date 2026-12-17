@@ -26,6 +26,7 @@ O preço disso é alto e mal documentado. Antes de escrever qualquer linha de c�
 | Tratar erro e não duplicar cobrança | `references/errors.txt` |
 | Checklist antes de produção | `references/go-live.txt` |
 | **Montar checkout próprio (e o que está trancado)** | **`references/checkout-proprio.md`** |
+| **Integração real ponta a ponta (CoDi/MX, com deploy)** | **`(referência não incluída no pacote público)`** |
 | Um país específico | `references/countries-{ar,br,co,in,mx,pe,ph}.txt` |
 | Taxas, prazos, risco da empresa | `references/RISCOS.md` |
 | Entrar no painel | seção "Acesso" abaixo |
@@ -203,6 +204,7 @@ Lido com a sessão logada do perfil `zenith`, em `/integracoes-zenith` (produto 
 A tabela de 06/12 acima substitui a de 08/09. Diferenças e o que continua valendo:
 
 - **CoDi (MX) apareceu em 08/09 e não aparece em 06/12.** Uma integração de CoDi chegou a rodar em produção em 09/09 (receita em
+  `(referência não incluída no pacote público)`, que descreve o estado de setembro). O motivo da saída não foi investigado: **hipótese**
   (liberação retirada ou conta diferente), a confirmar com o suporte antes de prometer CoDi.
 - **Continua valendo:** cartão **não existe** em nenhum dos seis contextos (a doc chama de "cobertura global condicionada à
   conta"; a condição não foi atendida); **Brasil não está na Payments API** (PIX sai pela rota separada `/api-sales/pix`, só BRL);

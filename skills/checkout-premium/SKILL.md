@@ -3,6 +3,11 @@ name: checkout-premium
 description: Monta uma página de checkout própria com layout de alta conversão (barra de urgência full-bleed, banner colado no card, dados do comprador no começo — nome, e-mail e telefone com bandeira+DDI —, seletor de país com bandeiras e busca, formas de pagamento em blocos lado a lado com os campos abrindo AO CLICAR logo abaixo (nada aberto por padrão) via elemento seguro do gateway, order bump com foto real e checkbox DESMARCADO, prova social com fotos/nomes reais, notificação fake de compra, popup de saída) dentro de um projeto Next.js/React já existente. Use sempre que o usuário pedir "checkout premium", "checkout de alta conversão", "monta um checkout pra [produto]", pedir pra clonar/replicar um print de checkout (Hotmart ou concorrente), ou pedir para adicionar order bump / barra de urgência / prova social / notificação de compra fake a um checkout já existente. Também use quando o usuário mandar um print de checkout pedindo pra "fazer igual" ou "uma versão disso aqui".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # checkout-premium
 
 > **Oferta nova = cadastro completo no mesmo ato (regra de 23/11/2026):** criar produto + ofertas do funil e, junto,
@@ -38,18 +43,18 @@ terceiro (checkout hospedado da Hotmart/Wiven/Cakto) não é nosso: ali vale o l
    "Trocar país" no idioma da tela; aberto, painel com busca, bandeira + nome do país no idioma da
    tela e o nome local quando difere, check no selecionado. Lista completa de países, mesma ordem em
    toda oferta. Igual no celular (folha cheia) e no PC (popover). Sem recarregar e sem apagar o que
-   já foi digitado. Print: `references/img/seletor-pais-bandeiras.png`.
+   já foi digitado. Print: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 2. **Formas de pagamento em blocos lado a lado** (PayPal | Cartão | Apple Pay…). **NADA abre sozinho**
    (regra, 26/11/2026): nenhuma forma nasce escolhida e nenhum campo nasce aberto. Ao **clicar** numa
    forma com campos, eles aparecem **direto na página, logo abaixo dos blocos** — não no fim da página.
    Cartão → número, nome no cartão, validade, CVV e parcelas. MB WAY/telefone → campo de telefone.
    Número/validade/CVV **só** dentro do elemento seguro do gateway (Stripe Elements, Mercado Pago
-   Brick, SDK oficial) — nunca input próprio (PCI). Print: `references/img/pagamento-blocos-cartao.png`.
+   Brick, SDK oficial) — nunca input próprio (PCI). Print: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 3. **Forma de pagamento padrão do país**: PODE vir marcada, mas **fechada** — os campos só abrem no
    clique. Hoje o padrão é nenhuma marcada até o clique. Trocar de país reseta a escolha.
 4. **Nome completo, e-mail e telefone SEMPRE no começo do formulário**, antes de bumps e pagamento.
    Telefone no formato `[bandeira + DDI] | [número]`, começando no país do comprador e acompanhando a
-   troca de país, com máscara local. Print: `references/img/telefone-ddi.png`.
+   troca de país, com máscara local. Print: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 5. **Formas de pagamento e textos mudam conforme o país** selecionado; idioma, `<html lang>`, moeda e
    nomes das formas acompanham. Nunca misturar idiomas na mesma tela.
 
@@ -85,7 +90,7 @@ Os dois: idioma e moeda pelo país (IP + seletor, país detectado sempre com nom
 
 Vale para TODO checkout que vende em mais de um país (internacional, Estilo Cakto e qualquer
 modelo novo). Em checkout de um país só, o seletor pode ficar fora.
-Print do seletor (bandeiras + busca + check): `references/img/seletor-pais-bandeiras.png`.
+Print do seletor (bandeiras + busca + check): `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 Implementação completa, código e checklist de QA: `references/PADRAO-CG-APROVADO.md`.
 
 **1. Ao entrar, o checkout descobre o país pelo IP** e já abre no idioma e na moeda dele.
@@ -224,7 +229,7 @@ De cima pra baixo, nesta ordem:
    Brasil 7 dias, internacional 15 dias. Entrega: segundo selo ao lado do de garantia, mesma pílula da garantia porém **cinza** (`rounded-full border-neutral-200 bg-neutral-100 text-neutral-600`; a garantia continua verde), ícone de envelope + "Acceso inmediato por e-mail" (traduzido pro mercado). Os dois selos ficam lado a lado (flex-wrap), **acesso por e-mail à esquerda, garantia à direita**, logo abaixo de "Pago único · Acceso de por vida".
 4. **Dados do comprador no começo — nome, e-mail e telefone (regra de 26/11/2026).**
    Os três ficam juntos, antes de bumps e pagamento. O telefone é o controle
-   `[bandeira + DDI] | [número]` (print `references/img/telefone-ddi.png`): começa no país
+   `[bandeira + DDI] | [número]` (print `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`): começa no país
    do comprador, acompanha a troca de país (bandeira, DDI e máscara) e envia E.164.
    Substitui a lição antiga do "só e-mail" do padrão Hotmart: no checkout próprio a
    identificação vem completa. Capture o e-mail cedo (onBlur) — ver "Não pule isto" #4.
@@ -247,7 +252,7 @@ De cima pra baixo, nesta ordem:
      marcada, mas fechada. Ao **clicar** numa forma com campos, eles abrem **logo abaixo dos blocos**
      — no Cartão: número, nome no cartão, validade, CVV e parcelas; no MB WAY/telefone: o telefone.
      Número/validade/CVV só dentro do elemento seguro do gateway (Stripe Elements / SDK),
-     **nunca input próprio**. Print: `references/img/pagamento-blocos-cartao.png`.
+     **nunca input próprio**. Print: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
    - **Ícones prontos:** `assets/pay-icons/` desta skill (cartão, débito, Apple Pay, Google Pay,
      PayPal, Mercado Pago, Pix, boleto, MB WAY, Multibanco, OXXO, SPEI, PSE, Nequi e banco para
      transferência). Copie para `public/` do projeto e use o MESMO componente de ícone no checkout e
@@ -291,7 +296,7 @@ cobrado. Marcar bump só atualiza a tela; no clique o pedido nasce com os itens 
 - Checkout premium novo só está pronto com compra de teste (bump + upsell) aparecendo separada no Trackeador.
 - **Modelos já existentes fora desse contrato** (corrigir quando forem mexidos ou ao subir nova oferta):
   `modelos/checkout-internacional-hotmart` (manda `items` no espelho, mas a conexão `generic` precisa mapear),
-  `OFERTAS/oferta-exemplo-e/site/server/checkout.mjs` (MP, ainda sem `metadata.items`; é a "implementação de
+  `OFERTAS/Oferta Exemplo E/site/server/checkout.mjs` (MP, ainda sem `metadata.items`; é a "implementação de
   referência" da skill `mercadopago-checkout`, então copiar de lá propaga a lacuna).
 
 ## Gateways de pagamento por país — nunca hardcode
@@ -378,8 +383,8 @@ genérico) não tem esse problema: aí sim vale ícone neutro desenhado.
   (país com bandeiras, blocos de pagamento + cartão aberto, forma padrão do país, nome+telefone no
   começo, país→textos) com a tabela de padrão por país e o **checklist de QA celular + desktop**.
   Código de componente: `references/componentes-padrao.md`.
-- **Prints da pessoa:** `references/img/seletor-pais-bandeiras.png`, `references/img/pagamento-blocos-cartao.png`,
-  `references/img/telefone-ddi.png`.
+- **Prints da pessoa:** `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`, `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`,
+  `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 - **MODELO OFICIAL (abrir primeiro):** `modelos/checkout-base/index.html` (+ `assets/`: CSS e fontes originais do padrão da casa). Cópia fiel do padrão da casa com os ajustes da pessoa (selos acesso por e-mail + garantia, seta no banner, confiança em ícone preto, fluxo nome/e-mail/telefone → bumps → pagamento → botão de compra, recálculo ao marcar bump). Qualquer checkout premium novo parte dele; a implementação em React segue o mesmo visual. Desde 26/11/2026 ele já traz o seletor de país com bandeiras, o telefone com DDI e os campos da forma abrindo ao clicar (nada aberto por padrão). **Atenção (regra 20/11/2026):** o modelo ainda traz a barra de timer (`#timer`, 10 min) de antes; no checkout novo, **remover esse bloco** (HTML + CSS + JS) salvo pedido explícito da pessoa para usar timer.
 - **Preset estilo Cakto:** `modelos/checkout-estilo-cakto/` já implementa o padrão aprovado
   (seletor com bandeiras, nome/e-mail/telefone, campos da forma abrindo ao clicar, nada aberto por padrão).

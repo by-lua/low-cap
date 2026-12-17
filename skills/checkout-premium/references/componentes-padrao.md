@@ -3,7 +3,7 @@
 Código de partida **sem marca e sem dado real** para qualquer projeto Next.js/React.
 Adapte imports de preço/idioma/gateway ao projeto; não copie literalmente.
 
-Regras completas: `references/PADRAO-CG-APROVADO.md`. Imagens: `references/img/`.
+Regras completas: `references/PADRAO-CG-APROVADO.md`. Imagens: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 
 ---
 

@@ -102,7 +102,7 @@ def manifesto(oferta: str):
                     break
         # Linha sem número de páginas = agregador (combo que "lê os 3 itens acima",
         # upsell sem página própria). ANTES ela era descartada e o card vendido
-        # correspondente sumia do audit inteiro (nicho 15/10: combo domínio à venda
+        # correspondente sumia do audit inteiro (Jiu 15/10: combo domínio à venda
         # e o audit dizia 14 itens — 15 existem). Agora entra, marcado.
         agregador = not prometido
         itens.append({
@@ -122,7 +122,7 @@ def painel_de(oferta: str):
     Oferta que mora no painel de OUTRA declara isso no MANIFESTO (o nicho do nicho
     vive no painel do Oferta Exemplo por decisão da pessoa, 05/10/2026):
 
-      > **Painel desta auditoria:** `../oferta-exemplot/site/painel` (moramos nele)
+      > **Painel desta auditoria:** `../oferta-exemplo/site/painel` (moramos nele)
 
     Sem a declaração o audit do nicho lia a cópia velha parada em `site/painel/`
     (4 páginas de 36 cartas, contra 37 no ar) e dizia que 137 páginas publicadas eram
@@ -613,7 +613,7 @@ def escopo(oferta: str):
     """Famílias de card que o MANIFESTO diz serem de OUTRA oferta (mesmo painel).
 
     No nicho o `/painel` hospeda também o nicho nicho (`nicho-*`), que tem
-    manifesto próprio em `oferta-exemplo/`. Sem esta linha no MANIFESTO, todo card
+    manifesto próprio em `mapa-do-nicho/`. Sem esta linha no MANIFESTO, todo card
     nicho saía como "vendido fora do manifesto" (16 falsos positivos medidos
     15/10). Declaração no MANIFESTO:
       > **Escopo desta auditoria:** só os itens da tabela abaixo. Fora: `nicho-*` (oferta própria).
@@ -707,7 +707,7 @@ def menu_corrompido(oferta: str, cards):
     Medido 16/10/2026 (nicho-h): o `wire-bump-pages.py` não era idempotente e cada
     `--apply` colava outro `.map(...)` na lista. O 2º `.map` recebia objetos `{webp:...}` e
     virava `conteudo/<mod>/[object Object].webp` — o módulo INTEIRO quebrava no leitor e no
-    PDF (`ob-seguranca`/`ob-medicao`/`ob-extra`/`ob-materiais` ficaram quebrados no ar por
+    PDF (`ob-seguranca`/`ob-medicao`/`ob-comandos`/`ob-materiais` ficaram quebrados no ar por
     4 publicações seguidas sem ninguém ver). Esta checagem pega isso na fonte.
     """
     path = os.path.join(painel_de(oferta), "index.html")
@@ -787,7 +787,7 @@ def checar_buracos(oferta: str, linhas, cards):
 
     # G. card `partial:true` num módulo já COMPLETO -> o cliente vê "conteúdo inicial ·
     #    mais em breve" e o leitor fecha com "Em atualização" num módulo inteiro.
-    #    nicho 20/10: bonus-1..4 com 5 páginas no ar e promessa 4, `partial:true` desde o
+    #    Jiu 20/10: bonus-1..4 com 5 páginas no ar e promessa 4, `partial:true` desde o
     #    MVP — parecia "em construção" pra quem pagou. A contagem de páginas não vê isso.
     for sku, c in cards.items():
         if not c.get("partial") or not c["conteudo"]:

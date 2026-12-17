@@ -57,6 +57,14 @@ const fs = require('fs');
   const dl = page.getByRole('button', { name: /^Download$/ });
   const primeiro = () => page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /^Download$/.test(x.innerText.trim())); let c = b; for (let k = 0; k < 6 && c; k++, c = c.parentElement) if (/Expira em/.test(c.innerText)) return c.innerText.replace(/\s+/g, ' '); return ''; });
   const antes = await primeiro();
+  // 🔒 NUNCA GERAR EM DOBRO (regra de 13/12/2026): se o resultado mais novo da lista JÁ é deste texto/modelo, baixa esse e NÃO clica em «Clonar Voz Agora»
+  // (gasta crédito e cria 2º resultado). Regerar de propósito = KIKI_REGERAR=1.
+  const iniPre = texto.replace(/\s+/g, ' ').slice(0, 18);
+  if (!process.env.KIKI_REGERAR && antes && antes.includes(iniPre) && antes.includes('Kiki ' + modelo)) {
+    console.log('resultado deste texto JÁ está no topo da lista: baixando sem gerar de novo (KIKI_REGERAR=1 força nova geração)');
+    const [d0] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), dl.first().click()]);
+    await d0.saveAs(out); console.log('ok', out); await b.close(); return;
+  }
   const btn = page.getByRole('button', { name: /Clonar Voz Agora/ }).first();
   await btn.scrollIntoViewIfNeeded(); await btn.click({ force: true, timeout: 10000 }).catch(() => btn.evaluate(e => e.click()));
   for (let i = 0; i < 80; i++) {  // 'let i' é reiniciado após o captcha                       // até ~4 min
@@ -71,7 +79,7 @@ const fs = require('fs');
     const agora = await primeiro();
     const ini = texto.replace(/\s+/g, ' ').slice(0, 22);
     if (agora && agora.includes(ini.slice(0, 18)) && agora.includes('Kiki ' + modelo) && !(antes || '').includes(ini.slice(0, 18))) break;
-    if (i === 79) throw new Error('sem resultado');
+    if (i === 79) throw new Error('sem resultado DETECTADO. NÃO rode de novo: o áudio pode já estar na lista (gera crédito e duplica). Abra a página, confira «Meus resultados» e rode este mesmo comando outra vez só se a lista estiver sem o texto; se ele estiver lá, o próprio script baixa sem gerar.');
   }
   await page.waitForTimeout(1500);
   const [d] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), dl.first().click()]);

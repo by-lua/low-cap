@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Corta um áudio único (uma frase por linha de texto) em N wavs pelo silêncio, sem ASR. Alternativa ao kiki-cortar.py quando o alinhamento falha
-(números por extenso lidos como dígitos, «sabbats» ouvido como «sábados»).
+(números por extenso lidos como dígitos, «nicho» ouvido como «sábados»).
 Uso: cortar-por-silencio.py <completo.mp3> <N-frases> <pasta-saida> [prefixo=l]   -> <pasta>/<prefixo>1.wav ... N (mono 24 kHz)
 Pega as N-1 maiores pausas (silencedetect) e corta no meio de cada uma. Confira os tempos impressos: pausa de respiração dentro de frase pode enganar."""
 import re, subprocess, sys, os

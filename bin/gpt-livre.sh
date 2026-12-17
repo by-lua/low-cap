@@ -15,7 +15,7 @@
 # Conta pessoal (Pessoa) REMOVIDA em 11/10/2026 por ordem.
 # Backup dos perfis: ~/.agent-profiles/_removidos-gpt-pessoal-2026-10-11/
 #   pessoal    1-4 = gpt-conta, -2, -3, -4   (conta pessoa.assist)
-#   secundaria 1-4 = gpt-conta, -2, -3, -4   (conta conta-2)
+#   secundaria 1-4 = gpt-conta, -2, -3, -4   (conta conta-secundaria)
 #
 # Uso:  S=$(~/.claude/bin/gpt-livre.sh mx)
 #       GPT_CONTA=secundaria ~/.claude/bin/gpt-livre.sh mx

@@ -3,6 +3,11 @@ name: gerador-depoimentos-instagram-gpt
 description: Gera 5 imagens individuais de depoimento (foto de "cliente" real, uma pessoa diferente em cada imagem) para uma oferta/produto, num ÚNICO prompt/mensagem no ChatGPT, sem gerar cada imagem separada em chats diferentes. Use quando o usuário pedir "gera depoimentos pra essa oferta", "quero fotos de cliente contando resultado", "prova social em imagem", ou pedir pra rodar de novo esse gerador de depoimentos.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # gerador-depoimentos-instagram-gpt
 
 Gera **5 imagens de depoimento JÁ PRONTAS**, estilo print/story do Instagram —

@@ -66,6 +66,30 @@ Paleta da oferta: <tokens>. Sem preço. CRÍTICO: não reproduza nada do Oferta 
 ```
 Combo com 5+ itens: 3 na frente + 2 atrás, todos com título legível; se não couber legível, pedir 2 linhas.
 
+## CAPA DE BÔNUS / BUMP e MOCKUP DO KIT COMPLETO — padrão PREMIUM (regra de 13/12/2026)
+
+Substitui a capa chapada («capa plana de livro») e o mockup simples. Referências aprovadas (anexar como ESTILO, nunca como conteúdo), em `LOW-TICKET/MODELOS/REFERENCIAS-VISUAIS/`:
+| Peça | Arquivo | O que copiar |
+|---|---|---|
+| Kit completo | `kit-completo-premium-exemplo-calendario.png` | coleção densa e rica: faixa-fita no topo com o nome do kit, produto principal grande no centro, bônus ao redor (cada um com etiqueta **BONO**), folhas soltas em leque atrás, faixa-fita embaixo («Acceso inmediato»), moldura ornamental dourada, sombras suaves |
+| Capa de bônus/bump | `capa-bump-premium-exemplo-calendario.png` | livro de capa dura em 3D leve (lombada, borda das páginas), etiqueta vermelha BONO no topo, relevo/foil dourado, sombra realista, fundo creme limpo |
+
+**Capa de bônus ou bump (1 geração por item):** SÓ a capinha do livro (sem página solta atrás, a menos que a pessoa peça), capa dura em 3D leve com lombada e borda de páginas, etiqueta BONO, título em relevo dourado, moldura ornamental e a ilustração central do item; **cor da capa = a MESMA da capa do produto principal** (ex.: produto creme com título bordô e moldura dourada → bônus creme com letra bordô e moldura dourada; NUNCA inventar outra cor/material, como couro escuro num produto creme). O «premium» vem só do acabamento: 3D leve, relevo/foil dourado na letra e na moldura, textura sutil de pano/papel, lombada e borda de páginas, sombra. Vale desde a CRIAÇÃO da capa/bônus/bump e do mockup, em toda oferta (regra de 13/12/2026: capa de bônus em cor diferente da do produto é defeito, não estilo). Capa e kit da oferta: conferir contra a capa OFICIAL do `ATIVOS.md` antes de mostrar. Anexos: (1) referência de estilo premium (só acabamento 3D, NUNCA a cor), (2) capa do PRODUTO PRINCIPAL da oferta (cor e vibe), (3) a capa plana atual do item (conteúdo: título, subtítulo, ilustração, rodapé). Prompt pede «redraw much richer and more premium» e declara o texto exato de capa, subtítulo, rodapé e etiqueta. 1:1, 2K.
+
+**Mockup do kit completo (1 geração):** anexos = (1) mockup premium de referência (estilo), (2) capa do principal, (3..) as capas premium dos bônus, (+2) páginas reais do produto. Texto exato nas duas faixas (nome do kit + «N bonos»; entrega imediata). Só entram itens que existem; cada bônus com etiqueta BONO; nada de texto extra nem preço.
+
+**Regras:** gerador = KIE por CLI (`kie-models`, gpt-image-2-image-to-image, ~10 créditos/imagem; é entregável) — GPT Playwright só de reserva. **Primeiro 1 capa, mostrar à pessoa, só então as outras e o mockup do kit** (a capa aprovada vira referência das demais). Oferta Exemplo F: elementos do nicho na arte da PÁGINA. Gate: título e subtítulo certos com acento, etiqueta BONO legível, **cor da capa igual à do produto principal (comparar lado a lado)**, paleta da oferta, nada da referência de estilo (outro produto) dentro da arte.
+
+### Receita APROVADA pela pessoa (13/12/2026) — copiar e preencher
+
+Ordem validada: **1ª capa** (anexos: estilo premium + capa do principal + capa plana do item) → pessoa vê → **as demais** com a 1ª APROVADA como anexo 1 («irmã exata: mesma cor, lombada, moldura, etiqueta, tamanho, ângulo, luz e fundo») → **depois** o mockup do kit com as capas aprovadas. Tamanho 1:1, 2K. Prompt numa linha, sem aspas duplas.
+
+**Prompt da capa** (1ª): `Create ONE square 1:1 premium product image of a single hardcover bonus book, in the finish and 3D style of the first attached image: thick hardcover standing slightly angled in soft 3D with visible spine and page edges, soft realistic shadow, clean warm background with a very soft glow. The second attached image is the main product <NOME>: copy its colors and vibe. The third attached image is the current flat cover of this book: keep its title, subtitle, illustration and footer, redrawn as a rich premium 3D hardcover. The book cover keeps the SAME color scheme as the main product cover: <cor da capa> with <cor das letras> lettering and <moldura>. Premium finish through material and relief only: embossed lettering, fine gold foil frame with small corner ornaments, subtle cloth/paper texture, <cor> cloth spine, small red ribbon tag reading BONO at the top. Cover text exactly: <título>, subtitle <subtítulo>, footer <rodapé>. Tag text exactly: BONO. Show ONLY the single book, no loose sheet, no extra objects, centered, filling most of the frame. All text in correct <idioma> with accents, every letter exactly as written, no other text, no prices.` Irmãs: trocar o anexo 1 pela capa aprovada e dizer «the new book must be its exact sibling».
+
+**Prompt do mockup do kit:** `Create ONE square 1:1 premium product collage image. The first attached image is the STYLE reference only: copy its density and finish, ornate ribbon banners at the top and bottom, products overlapping with soft realistic shadows, loose pages fanned behind, fine golden ornamental border. Do NOT copy its products, colors or text. Show these products EXACTLY as in their attached images: the second image is the MAIN product, large in the center, slightly angled; the next images are the BONO books, each fully visible with readable title and BONO tag, placed around the main one; the last two images are real pages of the product, fanned out behind. Palette strictly from the products. Top ribbon banner reading exactly: <nome do kit> y <N> bonos. Small plaque under it reading exactly: <edição>. Bottom ribbon banner reading exactly: <entrega imediata>. No other text, no prices.`
+
+**Mostrar à pessoa:** abrir a imagem no Firefox (`firefox --new-window file://<caminho>`); o Loupe não abre nesta máquina.
+
 ## Mecânica e entrega
 
 - Geração: skill `gpt-imagem-playwright` (`gen2.sh`), **uma imagem por chat**, prompt em arquivo.
@@ -82,3 +106,11 @@ Combo com 5+ itens: 3 na frente + 2 atrás, todos com título legível; se não 
 5. Nenhuma capa cortada ou coberta pelo título.
 6. Peso ≤ 250 KB e quadrado.
 Falhou um = regerar (ajustar o prompt), nunca consertar com edição por cima.
+
+
+## Fundo da capa de bump/bônus: nunca preto (regra de 14/12/2026, vale pra todo idioma)
+Capa de order bump / bônus (livro 3D, kit) sai **sobre fundo creme claro** (`251,244,232`, igual aos bumps de nicho), nunca preto. Preto aparece quando o PNG com transparência é achatado em JPEG: no checkout o bump fica com uma caixa preta atrás. Ao gerar ou subir capa de bump:
+1. Peça no prompt «fundo creme liso (#FBF4E8), sem preto, sem transparência».
+2. Antes de subir, confira o canto da imagem (`Image.getpixel((2,2))`): se vier `(0,0,0)`, rode `scripts/fundo-creme-bump.py <entrada> <saida.webp>` (troca só o fundo, sem mexer no livro; sai 800×800 WebP leve, abaixo de 150 KB, o limite do Trackeador).
+3. Suba com `trackeador cg biblioteca editar <id> --imagem <saida.webp>` em **cada** item da Biblioteca que usa a capa (o mesmo bump em preços diferentes são itens separados).
+Caso real: Oferta Exemplo I de Produto Exemplo (PT e ES) saíram com fundo preto e foram corrigidos em 14/12/2026.

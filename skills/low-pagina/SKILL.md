@@ -3,6 +3,11 @@ name: low-pagina
 description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da oferta. Padrão da casa = Modelo Padrão (página nossa, com as regras da casa, em modelos/modelo-padrao/); alternativas: página da pessoa 100% ou página da pessoa + blocos do Modelo Padrão. Use para "faz a página", "página de vendas da oferta X", "Modelo Padrão", "adapta a página dele pra nossa". Também (opcional) para "deixa a copy mais agressiva", "bate mais na dor", "copy estilo Grok".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-pagina — E3, página de vendas
 
 > **Preço local por moeda (regra de 08/12/2026):** o valor em moeda local mostrado na página sai da **API do Trackeador** (`cg ofertas … listar --todas-moedas`), nunca de Hotmart, cotação do navegador ou leitura visual. Receita, script e regra de moeda não cotada: `references/PRECO-LOCAL-TRACK.md` · `scripts/gerar-hm-track.py`.
@@ -38,7 +43,9 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    **performance** (fontes hospedadas em `img/fonts/`, nunca Google Fonts; `scripts/otimizar-imagens.py` antes do deploy — README do modelo § Performance).
    - **Caminhos 1 e 2** → passo 0 abaixo (clone). Ordem: **o material por dentro logo depois da 1ª seção (hero)**.
    - **Antes × depois** (nos dois): só quando a oferta pega material técnico e transforma em visual. Senão, corta.
-   - **Back-redirect (regra de 02/12/2026):** página com roleta/popup de saída leva também `retour.html` (2º «voltar» → «seu pedido já está reservado», mesma oferta e link da saída, cores da página): `variantes/backredirect-retour.html`, regra 27 do README. Perguntar junto com a roleta (padrão: sim).
+   - **Back-redirect — PÁGINA PRÓPRIA, NUNCA O CHECKOUT (regra de 02/12/2026; reforçado 13/12/2026 depois da oferta UK):** página com roleta/popup de saída leva também a página de back-redirect (`retour.html`/`return.html`) — 2º «voltar» → «seu pedido já está reservado», mesma oferta e link da saída, cores da página: `variantes/backredirect-retour.html`, regra 27 do README. Perguntar junto com a roleta (padrão: sim).
+     **A página de back-redirect SEMPRE sai com favicon (regra de 13/12/2026, obrigatório):** `<link rel="icon">` SVG + PNG 32 + `apple-touch-icon` com caminho absoluto `/img/…`, e o arquivo existe no deploy; sem isso a aba fica sem ícone e parece página quebrada. Vale para todas as páginas soltas do funil (`retour`, `journal`…). **A 2ª intenção de saída vai para essa página, nunca direto para o checkout** (`location.href = CONFIG.checkoutUrl.exit` é proibido no código da página de vendas). A página de back-redirect **vai ao ar junto com a página de vendas** (mesma pasta pública, no índice de rotas/allowlist e no script de deploy), com: o link de saída real (nada de `PLACEHOLDER`), propagação de `utm_*` + `_tkid` para o checkout (`location.search`), loader do Trackeador + pixel Meta e botão com `data-tk-value`/`data-tk-currency`.
+     **Gate (rodar antes de entregar):** `grep` no HTML publicado por `location.href.*(checkoutUrl.exit|pay\.)` (0 resultado), `grep` por `return`/`retour` (≥1), `curl -s -o /dev/null -w '%{http_code}' <site>/<pasta>/return` (200 sem `308` no caminho), e abrir a página com `?utm_source=qa&_tkid=abc` conferindo que o botão sai com os dois parâmetros. Faltou um item = página não aprovada.
    - **Sem vídeo ainda (regra de 02/12/2026):** hero e mid-pitch usam o mockup inteiro, centralizado e grande (`.mock`), sem a moldura tracejada do loop; destaque do título com contraste; card centralizado. Regras 25-26 do README do modelo; olhar print de celular e PC antes de entregar.
    - **Plano único (regra de 02/12/2026):** a página pode ter 1 plano em vez de 2 → `modelos/modelo-padrao/variantes/plano-unico.html`; **roleta de saída opcional** (`variantes/roleta-saida.html`), **ligada por padrão no plano único**, desligada nos 2 planos; o prêmio é o do plano de entrada (plano único = Completo; 2 planos = Básico). Regras 23-24 do README do modelo.
    - **Bloco dos 2 planos** (nos dois) = o que já está no `modelos/modelo-padrao/index.html` (`id="oferta"`):
@@ -69,6 +76,9 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      Página nova sai assim, sem perguntar. **Só troca para a barra com tempo regressivo (`⏳ … data-countdown`)
      quando a pessoa pedir explicitamente**; nunca ligar contador por conta própria. Detalhe: `modelos/modelo-padrao/README.md` regra 18b.
    - **Mockup é o protagonista do hero:** grande (~44vh celular / 46vh PC) e texto pequeno ao redor.
+   - **🔒 PRIMEIRA DOBRA NO CELULAR ACABA NO BOTÃO (Lua, 15/12/2026; regra muito importante, vale para QUALQUER agente que mexa em página):** na tela do celular (360×740, 375×667, 390×844) o hero é barra → headline → **vídeo ou mockup GRANDE** → texto curto → **botão**, e o botão fica no FIM da primeira tela (base do botão entre 80 % e 100 % da altura da tela). O vídeo/mockup do hero cresce até ocupar o espaço que sobra (mínimo 34 % da altura da tela, alvo ~44 %); vídeo ou mockup «pequenininho» com o botão no meio da tela e a próxima seção já aparecendo está ERRADO. Ao colocar vídeo ou mockup no hero, medir em 390×844 e ajustar a altura até o botão fechar a dobra, e conferir de novo em 360×740 e 375×667 (telas menores: reduzir bullets/subtítulo antes de reduzir o vídeo). Prova: `scripts/qa-layout.js` (`heroMidiaAltura`, `heroBotaoTela`) sem problema de «primeira dobra não acaba no botão» nem de «vídeo/mockup do hero pequeno».
+   - **🔒 CAPA DO BÓNUS GRANDE (Lua, 15/12/2026):** na seção de bónus a capa preenche o topo do card (imagem 100 % da largura e da altura da área de arte, `object-fit:contain`; arte ~262 px no PC e ~330 px no celular), nunca pequena (150×190) com espaço vazio em volta. Regra 30 do `modelos/modelo-padrao/README.md`; vale para toda página e todo card de bónus novo. Ao mexer numa página que já existe, corrigir o CSS dela também.
+   - **🔒 VÍRGULA, NÃO PONTO, QUANDO A FRASE CONTINUA (Lua, 15/12/2026; erro frequente):** não parta em duas frases uma ideia que continua. Se a segunda parte começa por «e», «ou», «mas», «porque» ou «que» e completa a primeira, junte com vírgula: «<gancho do seu criativo>» (nunca «…já está pronto. E olha como é lindo!»). Frase nova só quando a ideia é nova. Vale para headline, subtítulo, bullets, botões, CTAs, popup e FAQ; antes de entregar, buscar `. E `, `. Ou `, `. Mas `, `. Porque ` no texto da página e corrigir.
 1a. **Esqueleto padrão (fallback, 1 função comercial por bloco, nesta ordem):**
    barra de urgência (só se for real) + hero → dor/agitação (título "[atividade central] não precisa ser
    [dor do dia a dia]", 6 chips de situação, ponte fixa pro mecanismo) → prova do produto (mostra antes de
@@ -114,7 +124,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      existir como função (ex.: botão "Télécharger pour imprimer"); o produto não se define por isso.
    - **Vender a experiência, o resultado e o uso:** o que a pessoa vive, organiza e resolve no dia a dia, durante
      todo o período; a rotina e a transformação, nunca o formato.
-   - **Quantidade só quando aumenta o valor** ("12 mois complets", "365 jours guidés", "8 sabbats prêts" elevam;
+   - **Quantidade só quando aumenta o valor** ("12 mois complets", "365 jours guidés", "8 nicho prêts" elevam;
      "12 pages" rebaixa). Teste: a frase faz pensar "é pouca coisa" ou "está tudo pronto"?
    - **Deixar explícito que tudo é entregue de uma vez, na hora** — no hero, na oferta e perto do botão — e
      responder no FAQ à pergunta anti-parcelamento ("Est-ce que je reçois un mois à la fois ?" / "Recebo mês a
@@ -125,7 +135,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      listar caminho + texto atual + sugestão, sem regenerar sem pedir) · nome e descrição do produto/oferta no
      gateway vendendo a experiência e a entrega única · e-mail de entrega e área de membros falando da experiência
      completa, não de arquivo nem de envio mensal · alt das imagens coerente com a experiência.
-1d. **Copy agressiva — OPCIONAL, só quando a pessoa pede** ("deixa a copy mais agressiva", "bate mais na dor",
+1d. **Copy agressiva — OBRIGATÓRIA na página de ângulo (sempre, depois de montar; pessoa 13/12/2026); nas demais páginas, OPCIONAL, só quando a pessoa pede** ("deixa a copy mais agressiva", "bate mais na dor",
    "estilo Grok"). Não é padrão. Antes de escrever, **perguntar o estilo**: Grok/dor · sonho · sonho + dor.
    Mesma estrutura, só texto, arquivo novo. Receita completa (o que o Grok fez em 2 camadas, 6 movimentos da dor,
    tabela por bloco, limites): `references/COPY-AGRESSIVA.md`.
@@ -203,7 +213,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
      bônus numa linha só).
    - Mudou quantidade/nome de bônus no `FUNIL.md` depois? Sincroniza em TODO lugar que cita o número: badge,
      cards, lista do plano, soma do value stack, FAQ, texto de liberação — nenhum resquício do número antigo.
-5. **Rastreio no `<head>`:** bloco fbq inline (`fbq('init','<dataset do Meta>')` + PageView) ANTES do loader do Trackeador (skill `trackeador`). **O loader leva SEMPRE `?pixel=<uuid do cadastro do pixel no dashboard desta oferta>`** (uuid de `trackeador --org <org> pixel list`, não é o id do Meta; sem ele o Trackeador não sabe qual dos cadastros do mesmo dataset é o da oferta). Valores da oferta em `OFERTA.md`/`_memoria/`, nunca na skill; receita e conferência: skill `trackeador` › « Instalar numa página » e `low-gates-no-ar` › Gate 0c. Todo botão
+5. **Rastreio no `<head>`:** loader do Trackeador antes do SDK do Meta e de `fbq('init','<dataset do Meta>')`. O Trackeador dispara o PageView com eventID. Retire qualquer `fbq('track','PageView')` manual. **O loader leva SEMPRE `?pixel=<uuid do cadastro do pixel no dashboard desta oferta>`** (uuid de `trackeador --org <org> pixel list`, não é o id do Meta; sem ele o Trackeador não sabe qual dos cadastros do mesmo dataset é o da oferta). Valores da oferta em `OFERTA.md`/`_memoria/`, nunca na skill; receita e conferência: skill `trackeador` › « Instalar numa página » e `low-gates-no-ar` › Gate 0c. Todo botão
    de checkout com `data-tk-value` + `data-tk-currency`; página não manda IC próprio.
    **InitiateCheckout só conta quando a pessoa é de fato mandada pro checkout (regra de 05/11/2026).** Botão que só
    ABRE popup (Básico → popup de upgrade, qualquer "escolha uma opção") NÃO leva `data-tk-*`, NÃO leva `data-plan`
@@ -283,7 +293,7 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    `node scripts/qa-performance.js <url> --meta-id=<id do pixel>` (celular 390×844, CPU 4×, 4G lento e 3G rápido).
    Reprova (exit 1) se: FCP > 2 s · LCP > 2,5 s · CLS > 0,1 · > 1,5 MB até o load · Google Fonts em uso · fonte fora do
    domínio ou com content-type ≠ `font/woff2` · mais de 3 `<img>` sem lazy · pixel Meta ausente/placeholder/id errado ·
-   sem `PageView` · sem loader do Trackeador. Avisa: imagem > 250 KB, sem cache longo, sem width/height, hero sem preload.
+   PageView manual, ausente, repetido no mesmo dataset ou com ID divergente da coleta · sem loader do Trackeador. Avisa: imagem > 250 KB, sem cache longo, sem width/height, hero sem preload.
    **Cole o RESULTADO no `STATUS.md`.** Prévia local sem pixel/Trackeador reprova só no bloco « Rastreamento »: normal, registre e refaça quando ligar. Reprovou → corrigir e rodar de novo; nunca "depois a gente vê".
    Aprendido na oferta piloto (06/11/2026): fonte do Google bloqueia render no navegador interno do Instagram; webp sem
    recomprimir pesa +30%; cache de 1 ano no Cloudflare prende erro de content-type (corrigir = nome novo do arquivo).
@@ -307,10 +317,10 @@ description: Etapa E3 do sistema LOW-TICKET — monta a página de vendas da ofe
    `pages-proxy/_worker.js` da oferta). Checklist de deploy: **vídeo com `Range` deve dar 206 + `Content-Range`
    + `Content-Length` e NENHUM `content-encoding`; play provado no domínio público** (desktop e celular).
    MP4 que já estava no ar: subir `?v=` na página (206 comprimido antigo pode estar no cache). Causa/detalhe:
-   `references/LOOPS-E-CARGA-PROGRESSIVA.md` § 5. Não reimplemente o worker.
+   `references/LOOPS-E-CARGA-PROGRESSIVA.md` § 5. Não reimplemente o worker. **Loop de página (09/12/2026):** `object-fit:cover` obrigatório (senão faixa preta nos lados), nada de take com caneta, página copiada herda o defeito da origem e o loop é compartilhado entre as páginas: `references/LOOPS-E-CARGA-PROGRESSIVA.md` § 7.
 8b. 🛑 **HOSPEDAGEM PADRÃO — PÁGINA NO CLOUDFLARE PAGES, DINÂMICO NO COOLIFY (regra, 29/11/2026; toda
    oferta nova).** A página de vendas, as páginas legais e `img/` são publicados como **asset estático do
-   Cloudflare Pages** (borda); só `/painel`, `/api`, `/offre-app`, `/app`, `/reves`, webhooks e o resto ficam na
+   Cloudflare Pages** (borda); só `/painel`, `/api`, `/offre-app`, `/app`, `/Produto Exemplo`, webhooks e o resto ficam na
    origem Coolify, repassados pelo `_worker.js`. por quê: na oferta piloto o HTML atravessava Cloudflare → Alemanha
    (TTFB ~0,6 s, picos 2–3 s); na borda caiu para ~0,15 s sem picos.
    - A oferta **sai com `pages-proxy/` copiado** de `modelos/modelo-padrao/pages-proxy/` (worker genérico

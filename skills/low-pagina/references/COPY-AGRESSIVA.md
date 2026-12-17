@@ -1,7 +1,7 @@
-# Copy agressiva — modo OPCIONAL (regra de 17/11/2026)
+# Copy agressiva — OPCIONAL na página comum, OBRIGATÓRIA na página de ângulo (regra de 17/11/2026; 13/12/2026)
 
-**Só roda quando a pessoa pede** ("deixa a copy mais agressiva", "mais vendedora", "bate mais na dor", "estilo Grok").
-Não é padrão: página nova continua saindo com a copy base (SKILL.md 1a/1b/1c). Vale para página, popups,
+**PÁGINA DE ÂNGULO (criativo → página própria): a copy agressiva roda SEMPRE, logo depois de montar a página, sem a pessoa precisar pedir (regra de 13/12/2026: «quando você constrói uma página de ângulo, é muito importante agressivar a copy da página»).** Página de ângulo só está pronta com a versão agressiva feita e mostrada (antes/depois) à pessoa; perguntar só o estilo (dor, sonho, sonho + dor; padrão = o do ângulo). Nunca tirar a continuidade com o criativo (hero repete o gancho) nem prometer o que o produto não tem.
+**Página comum:** só roda quando a pessoa pede ("deixa a copy mais agressiva", "mais vendedora", "bate mais na dor", "estilo Grok"); página nova continua saindo com a copy base (SKILL.md 1a/1b/1c). Vale para página, popups,
 checkout de imagem e e-mail de recuperação. Anúncio Meta: ver Limites.
 
 Origem: estudo de vídeo de mentor de low ticket ("copy agressiva" = ser vendedor, fechar quem já quer) + teste

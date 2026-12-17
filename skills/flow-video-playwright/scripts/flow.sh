@@ -10,7 +10,7 @@
 #   flow.sh bloqueio [min]           registra "atividade incomum" vista NA TELA (45 min por padrão) em TODOS os perfis
 #
 # Perfis = todo ~/.local/share/gflow-cli/profile_* (hoje flow-gflow e flow-gflow-2, mesma conta
-# contato.minhaconta). Cada envio escolhe sozinho o perfil LOGADO, fora de resfriamento, livre e com
+# contato.minhaempresa). Cada envio escolhe sozinho o perfil LOGADO, fora de resfriamento, livre e com
 # menos envios recentes (igual gpt-livre.sh). Não passe --profile: o flow.sh escolhe.
 # Ritmo e teto são da CONTA (todos os perfis somados): 45-120s entre envios e máx 8/30min — a conta é
 # a mesma, então somar é o que o Google vê. Trava de 1 envio por vez é por perfil.

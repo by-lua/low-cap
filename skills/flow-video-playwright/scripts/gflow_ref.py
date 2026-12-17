@@ -1,6 +1,6 @@
 """gflow com ANEXO de imagem na conta "agent-only" do Flow.
 
-Por que existe: a conta do Flow (contato.minhaconta) recebe o composer "agent-only"
+Por que existe: a conta do Flow (contato.minhaempresa) recebe o composer "agent-only"
 (gflow issue #799). Nele o gflow 0.87 só aceita texto->imagem e texto->vídeo; qualquer
 `i2i --ref`, `i2v --initial-frame` ou `r2v` sai com FlowHostMigratedError. Era por isso
 que o loop POV-Bruno sempre caía no prompt-only e perdia o cenário-base.

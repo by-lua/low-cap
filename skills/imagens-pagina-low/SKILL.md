@@ -3,6 +3,11 @@ name: imagens-pagina-low
 description: Gera todas as imagens de uma página de vendas low ticket — capa/mockup do produto, mockups dos bônus, prints do conteúdo por dentro, fotos das pessoas dos depoimentos e a foto de pessoa segurando o material impresso. Usa gpt-imagem-playwright (ChatGPT, perfil gpt) como padrão e o TTS como fallback quando a cota do GPT estoura. Define o que cada imagem tem que mostrar, incluindo a regra de headline na capa. Use quando o usuário pedir imagens da página, mockup, capa do produto, imagem de bônus, foto de depoimento, pessoa segurando o material, ou quando for preencher os "Espaço da imagem" do MODELO-PAGINA-LOW.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 > **HUB DESATIVADO (02/10/2026, ordem da usuária):** TTS está SEM COTA e os perfis `hub`/`hubv2`/`hubts` foram removidos (backup em `~/.agent-profiles/_removidos-hub-2026-10-02/`). NÃO use Hub, NÃO rode `hub-livre.sh` (sai com erro), NÃO espere perfil do Hub liberar. Imagem: ChatGPT — se a cota de upload de uma conta acabar, troque de CONTA: `gpt-conta*` ↔ `gpt-conta*`. Vídeo: Google Flow (`flow-video-playwright`).
 
 
@@ -16,7 +21,7 @@ Preenche os slots de imagem do modelo de página low ticket. **Executa, não exp
 
 
 ## 🏅 SELO DE GARANTIA = SEMPRE IMAGEM GERADA NO GPT, no padrão dourado (regra de 10/11/2026)
-- Toda página (e checkout) tem o selo de garantia como **imagem gerada no ChatGPT** (`gpt-imagem-playwright`, perfil de `gpt-livre.sh`). **Proibido** montar selo em CSS/SVG/HTML (círculo bordô com "7 DÍAS" + faixa "DEVOLUCIÓN DEL 100 %" — foi o erro do oferta-exemplo-e `#recebe`, ref. `assets/selo-garantia/ERRADO-selo-css-circulo-bordo.png`).
+- Toda página (e checkout) tem o selo de garantia como **imagem gerada no ChatGPT** (`gpt-imagem-playwright`, perfil de `gpt-livre.sh`). **Proibido** montar selo em CSS/SVG/HTML (círculo bordô com "7 DÍAS" + faixa "DEVOLUCIÓN DEL 100 %" — foi o erro do Oferta Exemplo E `#recebe`, ref. `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`).
 - **Padrão a seguir (anexar como referência no GPT):** `assets/selo-garantia/PADRAO-selo-garantia-dourado.png` — medalha dourada metálica, coroa de louros dos dois lados, anel preto, "GARANTIA" no topo, número grande (ex.: 15) + "DÍAS/JOURS" no centro, 5 estrelas, "INCONDICIONAL" em arco embaixo, faixa/fita dourada com "SATISFECHA O REEMBOLSADA" (ou equivalente), fundo transparente.
 - Prompt base: "Selo de garantia dourado idêntico ao da referência anexa (medalha metálica dourada, louros, anel preto, estrelas, fita inferior), mas com o texto em {IDIOMA}: GARANTIA / {N} {DÍAS} / INCONDICIONAL / {FRASE DA FITA}. Fundo transparente, sem sombra quadrada, texto nítido e correto."
 - Texto **no idioma da página e com o prazo real da oferta**; texto torto/errado → regera. Entrega em PNG com **alpha real** (regra de QA acima), ~600×600+.
@@ -273,7 +278,7 @@ colagem tosca, capa chapada, **fundo chapado sem cena**, cara de **template**/cl
 qualquer tela e ainda imprime"). Mockup só com capa, só tablet, ou objeto solto = reprovado.
 
 Referência APROVADA (anexar no GPT como exemplo de composição):
-`assets/exemplos-mockups-(seus)/composite-devices-impresso-aprovado.jpg` —
+`(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)` —
 notebook com a capa à esquerda · tablet central com a capa · celular com uma página POR DENTRO ·
 folhas impressas de páginas internas espalhadas na mesa · capas dos 4 bônus em pé atrás · fundo e
 objetos do nicho na paleta da oferta.
@@ -332,7 +337,7 @@ Cota do GPT estourada -> Hub (`hub`, porta <PORTA>), modo Imagem.
 Nunca gerar desenho técnico com medida aqui — isso sai de código, não de IA.
 
 **Exemplos de mockup bons (referência de qualidade)** em `assets/exemplos-mockups-*`. O conjunto
-`exemplos-mockups-(seus)/` (oferta Oferta Exemplo, modelada do concorrente exemplo.com —
+`exemplos-mockups-mapa-nicho/` (oferta Oferta Exemplo, modelada do concorrente oferta-exemplo —
 aprovado pela pessoa como padrão) tem: mockup principal (`producto-basico`, `producto-bundle`),
 páginas internas diagrama+exercício (`map-*`, `practice-*`) e os 4 bônus (`b1`-`b4`), com
 `MANIFESTO.md` explicando cada um. Anexar como referência de LAYOUT ao gerar mockups novos (copia a

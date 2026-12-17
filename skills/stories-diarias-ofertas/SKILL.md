@@ -3,6 +3,11 @@ name: stories-diarias-ofertas
 description: Stories diários de toda oferta low ticket — 2 imagens por dia (1 da OFERTA + 1 de DEPOIMENTOS) agendadas às 08:00 no Postiz e publicadas no Instagram da oferta. Use quando pedirem "postar/agendar os stories da oferta", "stories das 8h", "stories diários", "stories do Instagram da oferta", "fazer as stories de hoje", ou quando for criar/regenerar essas imagens (oferta e depoimento) para BR/PT/ES.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # stories-diarias-ofertas — as 2 stories diárias de cada oferta
 
 Rotina fixa do portfólio LOW-TICKET (regra de 09/10/2026): **toda oferta no ar publica 2 stories por
@@ -37,7 +42,7 @@ fonte display nos títulos + sans nas descrições.
 
 Referências prontas (Oferta Exemplo, 3 mercados): `references/`
 `STORIE-1-{BR,PT,ES}-OFERTA.png` · `STORIE-2-{BR,PT,ES}-DEPOIMENTO.png`
-Origem original (não mexer): `LOW-TICKET/OFERTAS/oferta-exemplot/instagram/stories/`.
+Origem original (não mexer): `LOW-TICKET/OFERTAS/oferta-exemplo/instagram/stories/`.
 
 ## 2 · Gerar/regenerar a imagem (só quando não existir a do mercado)
 
@@ -66,7 +71,7 @@ Se `postiz auth:status` falhar, regravar o arquivo e conferir de novo antes de q
 
 | Oferta | Instagram | integration id |
 |---|---|---|
-| oferta-exemplot | `mapavisualnicho` | `cmuzu2b1100xfrt7ajt98a7ob` |
+| oferta-exemplo | `mapavisualnicho` | `cmuzu2b1100xfrt7ajt98a7ob` |
 | *(nova oferta → linha nova aqui e no `_memoria/stories-diarias.md`)* | | |
 
 Passo a passo (1 imagem por story — **regra do Postiz**: story só aceita 1 anexo):

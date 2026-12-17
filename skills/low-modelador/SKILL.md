@@ -3,6 +3,11 @@ name: low-modelador
 description: Etapas E1/E2 do sistema LOW-TICKET pelo MineraAds — roda o Modelador combinado (SpyX + Rato) num anunciante ou página, mostra os caminhos pra pessoa escolher, roda a modelagem do caminho escolhido e salva o relatório na oferta. Use quando a pessoa disser "roda o modelador", "modela essa oferta", "joga no MineraAds", ou depois do low-referencia.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-modelador — E1/E2 pelo MineraAds
 
 > **⚠️ PADRÃO DESDE 04/11/2026 = MODO LOCAL** (ordem: "parar de fazer pelo MineraAds e fazer aqui, usando as
@@ -69,7 +74,7 @@ Token: `MINERAADS_EXT_KEY` (`set -a; source <COFRE-DE-CREDENCIAIS>; set +a`). Ba
      (2-4 min; timeout ≥ 6 min). Guardar `oferta.page_id`.
   3. `POST /api/cli/modelador/mercado` `{"page_id":…}` → só se o caminho for outro idioma/mercado.
   4. `POST /api/cli/modelador/modelar` `{"page_id":…,"direcao":{…}}` → etapa 2 (v3: `direcao.ideia_id`).
-     **`page_id` aqui é o ID normalizado** (`oferta.page_id` da resposta da etapa 1, ex. `<id>`),
+     **`page_id` aqui é o ID normalizado** (`oferta.page_id` da resposta da etapa 1, ex. `1173579039169074`),
      **nunca a URL completa** — mandar a URL dá `{"error":"Rode a análise SpyX primeiro."}` mesmo já tendo
      rodado etapa 1 (o registro existe, só não casa pela chave errada).
   5. `GET /api/cli/modelador/<page_id>/markdown` → relatório inteiro.
@@ -128,11 +133,6 @@ Portugal (chips, `es/en/fr/it/de/pt`) — e a pesquisa de demanda da etapa 1 já
 de cara (`internacional`+`idiomasAlvo` no corpo de `POST /api/modelador` e `/api/cli/modelador`).
 Isso só afeta a busca de DEMANDA; a concorrência na Biblioteca continua esperando a escolha de 1
 idioma específico mais na frente.
-
-## Fechou a modelagem: ligar o rastreamento (Passo 2b)
-Com o caminho escolhido, abrir o dashboard da oferta no [adstrackeador.com](https://adstrackeador.com) (plano gratuito pra começar,
-sem precisar pagar UTMify), ligar conta de anúncios e pixel e anotar em `pesquisa/RASTREAMENTO.md`. Página e checkout
-já nascem conectados nele.
 
 ## Se o MineraAds falhar (fora do ar, página que ele não lê, resultado raso)
 Fazer a análise à mão pela filha `metodo-spyx` (prompts SpyX de `RATO-ADS/pesquisa/spyx-prompts/`) (01 mesmo idioma · 02 outro

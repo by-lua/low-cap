@@ -3,7 +3,7 @@
 # Calendário e agenda. Sempre passa pelo portão de lote-comum.sh (confirmação + custo + guia aprovada + saldo).
 R="$(realpath "$1")"; PAR="${2:-4}"; shift 2
 source "$(dirname "$(realpath "$0")")/lote-comum.sh"
-P="$R/produto/lote-imagens/paginas-2027"; G="$P/refs-guia-pt"; ES="$R/../oferta-exemplo-e/produto/ENTREGA/paginas/norte"
+P="$R/produto/lote-imagens/paginas-2027"; G="$P/refs-guia-pt"; ES="$R/../Oferta Exemplo E/produto/ENTREGA/paginas/norte"
 MODO=lote; ALVO=""
 case "$1" in --teste) MODO=teste; ALVO="$2";; --regenerar) MODO=regenerar; ALVO="${2//,/ }";; esac
 if [ -n "$ALVO" ]; then NOMES=($ALVO)

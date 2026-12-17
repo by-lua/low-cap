@@ -3,6 +3,11 @@ name: area-membros-netflix
 description: Entregável de área de membros estilo Netflix (hero + grid de módulos, bloqueado/desbloqueado com modal de compra) para infoprodutos e produtos digitais. Use sempre que o usuário pedir "área de membros", "hub de módulos", "página de aluno", "dashboard do cliente pós-compra", "portal do produto", ou qualquer entrega logada onde o comprador acessa o conteúdo que pagou e vê add-ons que ainda não comprou. Também use quando o pedido for "cria uma área de membros como a Netflix/Creator Pack/[curso X]" ou mencionar grid de thumbnails com cadeado. NÃO é para landing page de venda (isso é copy/checkout) nem para admin/backoffice interno.
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # Área de Membros estilo Netflix
 
 > **REGRA FIXA (repetida muitas vezes; não perguntar, não inventar alternativa):** área de membros é SEMPRE a NOSSA, externa, no site da oferta (`https://<site>/painel`). NUNCA a área de membros do checkout (Wiven, GG, Hotmart, Mundpay) nem página de obrigado genérica dele. Por isso: (1) redirect/página final pós-compra de TODA oferta e bump → `<site>/painel`; (2) link de entrega/e-mail do checkout, se existir → `<site>/painel`; (3) liberação por webhook no nosso servidor (e-mail → SKUs comprados); (4) e-mail de acesso pelo Resend (`{{EMAIL_REMETENTE}}`; endereço real em `_memoria/empresa.md`) com o link do /painel e "entre com o e-mail da compra". Pronto só com venda-teste REAL provando: webhook liberou → login com o e-mail entra → e-mail chegou. Motivo: em 26/09/2026 a 1ª cliente do Oferta Exemplo pagou e não recebeu nada (webhook ignorava a venda, nenhum e-mail saía).
@@ -14,17 +19,24 @@ description: Entregável de área de membros estilo Netflix (hero + grid de mód
 >
 > 4. **(regra de 10/11/2026) Order bump "Upgrade Básico → Completo" OBRIGATÓRIO no checkout da oferta Básica, em todo checkout e toda oferta.** É o 1º order bump do checkout do Básico (e do popup de saída, que também é Básico). Produto próprio no gateway, capa regerada no GPT (`banner-checkout-gpt` › CAPA-PRODUTO-UPGRADE-COMBO), entra nos 2 webhooks, e o webhook de entrega dá o SKU do Completo inteiro a quem compra o bump. Preço: tabela de `low-ticket/references/CONSTRUCAO.md` (BR R$ 5,90). Regra de funil em `low-funil` › Upgrade Essencial → Completo; o passo a passo de criação fica na skill de cada checkout. Oferta sem esse bump = checkout incompleto.
 >
-> **Gateway do upsell da área:** **Stripe** (assinatura com `trial_period_days: 2`, conta Stripe da oferta; conta nova é criada como conta separada no login `stripe`, ver `stripe-checkout`). Se não der para usar Stripe naquela oferta (conta não ativada, país não suportado, etc.), usa **o mesmo checkout que vende a oferta principal** (Hotmart, Cakto etc.), numa oferta de assinatura própria com o preço de membro e o teste de 2 dias. Venda de Stripe libera o app pelo webhook da Stripe no nosso servidor (`checkout.session.completed` + `customer.subscription.*` → e-mail → SKU do app; cancelou/inadimplente = revoga) e entra no Trackeador (conexão Stripe da oferta).
+> **Gateway da assinatura da área:** use o checkout configurado para a oferta quando ele processar a recorrência e o teste grátis. Em ofertas legadas da Stripe, confira `trial_period_days: 2` na conta da oferta (ver `stripe-checkout`). Se o gateway escolhido ainda não cobra assinatura, registre o bloqueio e preserve a assinatura funcional existente até a migração. Uma oferta de acesso vitalício usa seu checkout próprio de pagamento único. Venda de Stripe libera o app pelo webhook da Stripe no nosso servidor (`checkout.session.completed` + `customer.subscription.*` → e-mail → SKU do app; cancelou/inadimplente = revoga) e entra no Trackeador (conexão Stripe da oferta).
 >
-> **Trackeador e checkout bem configurados (não negociável):** cada oferta de membro e o upsell da área têm botão com `data-tk-value`/`data-tk-currency` = preço de membro; cada produto/oferta novo entra nos 2 webhooks no mesmo dia; a conta de teste (`teste-*@teste.com`) vê tudo aberto e não vê ofertas. Prova antes de "pronto": abrir cada link de checkout numa sessão separada (nome + preço certos), simular webhook por offerCode/preço, e logar com uma conta sem o item e outra com o item.
+> **Trackeador e checkout bem configurados (não negociável):** cada oferta de membro e o upsell da área têm botão com `data-tk-value`/`data-tk-currency` = preço de membro; cada produto/oferta novo entra nos 2 webhooks no mesmo dia; a conta de teste (`teste-*@{{DOMINIO_TESTE}}`) vê tudo aberto e não vê ofertas. Prova antes de "pronto": abrir cada link de checkout numa sessão separada (nome + preço certos), simular webhook por offerCode/preço, e logar com uma conta sem o item e outra com o item.
 
+> **🛑 GATE OBRIGATÓRIO DE ÁREA DE MEMBROS: OFERTA DE MEMBRO NO AR + UTM DE MEMBRO EM TODO LINK DE COMPRA (regra de 12/12/2026).** Descoberta de 12/12/2026: nos painéis do Oferta Exemplo E e ES as 3 ofertas de membro (`upgrade-completo`, proteção, Produto Exemplo) estavam `null` (botão «Disponível muito em breve») e no ES nem existia produto de membro no Trackeador; só o FR tinha as 3. Resultado: a área existia e não vendia nada, e ninguém viu. **Área de membros só é entregue, e só vira «pronta», com todos os itens abaixo provados (cole a prova no `STATUS.md` da oferta):**
+> 1. **Nenhum item do painel fica com link `null`/«em breve».** Todo bloco de oferta tem link real do checkout que vende a oferta principal (Hotmart: oferta de membro própria; Trackeador: checkout próprio para o SKU com a URL publicada de `cg links <produto> --json` (use o slug devolvido pelo gateway, inclusive o sufixo)). Prova: lista do gateway (`trackeador --org <ORGANIZAÇÃO> cg produtos listar` ou a tela da Hotmart) mostrando cada oferta de membro, e `curl -s -o /dev/null -w "%{http_code}"` 200 em cada URL.
+> 2. **Todo link de compra que sai do painel (oferta de membro, upgrade, upsell do app, Produto Exemplo/diário, qualquer botão de comprar) passa por `utmMembro(url, item)`**, que fixa `utm_source=area-membros`, `utm_medium=membro` e `utm_campaign=area-membros-<item>`. **Também fixa `utm_content=area-membros` e `utm_term=area-membros` e apaga `fbclid/gclid/ttclid/sck/xcod`**, para nenhuma UTM de anúncio do Facebook sobreviver no link de membro (o `_tkid` fica: é ele que amarra a venda ao comprador). Os valores são esses, iguais em toda oferta e idioma, para o Trackeador separar a venda de membro da venda de anúncio. O `decorate()` do pixel não sobrescreve (só preenche `utm_*` que faltam), então a UTM fixa sobrevive. Vale para checkout Hotmart e Trackeador. A função mora no `index.html` **e** no `index.template.html` (o gerador não pode desfazer).
+> 3. **Prova no navegador:** em cada domínio de entrega ativo, logar com conta que só tem o Básico/Essencial e com conta que já tem o item. Abrir **cada card bloqueado**, inclusive cada bônus do Completo e cada banner vendável, em desktop e celular. Conferir preço no card, mesmo preço no modal e checkout e as 3 UTMs + `_tkid` (e `sck`/`xcod` na Hotmart). Card levando a suporte, card sem preço ou só o card geral de upgrade funcionando reprovam o gate. Na conta com o item, o card abre o conteúdo. Depois de uma venda de teste, ela aparece no Trackeador com `utm_source=area-membros`.
+> 4. **Auditoria que reprova:** `grep -nE "CHECKOUT_MEMBROS|PRECOS_AREA|url:" painel/index*.html` com qualquer `null`/vazio, ou link de compra sem `utmMembro`, = área reprovada. Rodar a auditoria em toda área existente quando a skill for aberta para ajuste.
+> 5. **Acompanhamento:** na 1ª semana no ar, olhar as vendas com `utm_source=area-membros` no Trackeador; zero venda com área ativa = tratar como defeito (link, preço ou botão), não como «falta de demanda».
+>
 > **REGRA FIXA (16/10/2026): FAVICON.** Toda oferta tem **favicon na PÁGINA e na ÁREA DE MEMBROS (`/painel`)**. Arquivos em `site/img/` (`favicon.svg` + `favicon-32.png` + `apple-touch-icon.png` — o servidor padrão só serve a raiz `index/terms/privacy` + as pastas `img/painel/assets`), com `<link rel="icon">` no `<head>` dos 4 arquivos (`index.html`, `terms.html`, `privacy.html`, `painel/index.html`).
 
-> **REGRA FIXA (16/10/2026): aviso "material em atualização" some pro USUÁRIO DE TESTE.** O aviso **"MATERIAL BEING UPDATED"**, os contadores **"X of Y published"** e o **"Content being updated"** do leitor existem pro **cliente real** (a área sobe antes do conteúdo final) — **vale pra toda oferta**. Mas pro **usuário de teste** (e-mail `teste-*@teste.com`, ex.: `teste-demo@teste.com`) eles **NÃO aparecem** — a área mostra tudo **"Complete"**, sem contador, pra gravar criativo com a área "pronta". Padrão a copiar: helper **`isTestUser()` = `/^teste-demo@teste\.com$/i.test(getEmail())`** (o e-mail da compra vive no `localStorage`, ex. `gn_email`). Aplicar em 3 pontos: (a) esconder `#aviso-atualizacao` no boot do hub (`renderHub`); (b) no `cardHtml`: `cnt=''` e pill `Complete` se teste, senão o `In update`/`X of Y published`; (c) o "Content being updated" do leitor só quando **não** for teste.
+> **REGRA FIXA (16/10/2026): aviso "material em atualização" some pro USUÁRIO DE TESTE.** O aviso **"MATERIAL BEING UPDATED"**, os contadores **"X of Y published"** e o **"Content being updated"** do leitor existem pro **cliente real** (a área sobe antes do conteúdo final) — **vale pra toda oferta**. Mas pro **usuário de teste** (e-mail `teste-*@{{DOMINIO_TESTE}}`, ex.: `teste-demo@teste.com`) eles **NÃO aparecem** — a área mostra tudo **"Complete"**, sem contador, pra gravar criativo com a área "pronta". Padrão a copiar: helper **`isTestUser()` = `/^teste.*@SEU_DOMINIO\.dev$/i.test(getEmail())`** (o e-mail da compra vive no `localStorage`, ex. `gn_email`). Aplicar em 3 pontos: (a) esconder `#aviso-atualizacao` no boot do hub (`renderHub`); (b) no `cardHtml`: `cnt=''` e pill `Complete` se teste, senão o `In update`/`X of Y published`; (c) o "Content being updated" do leitor só quando **não** for teste.
 
 Entregável reutilizável: hub pós-compra onde o cliente vê, num grid de cards, o produto principal (sempre desbloqueado) e os add-ons/upsells (bloqueados até a compra). Layout de referência veio de um hub estilo "The Creator Pack" (hero grande + grid de thumbnails com badge). A referência é só de LAYOUT — hero + grid — não copie literalmente "N Módulos"/"N Aulas" se o produto não for um curso.
 
-Imagem de referência: `assets/referencia-layout.png`.
+Imagem de referência: `(imagem de referência não incluída: ver `low-ticket/references/REFERENCIAS-VISUAIS.md`)`.
 Implementação real (Next.js) usada como base desta skill: `assets/PanelHub.reference.tsx` — componente completo testado em produção, adapte os nomes de domínio (SKU, produto) para o projeto novo.
 
 ## Quando usar
@@ -40,8 +52,8 @@ Implementação real (Next.js) usada como base desta skill: `assets/PanelHub.ref
    - Imagem quadrada (capa/ícone do módulo).
    - Título + subtítulo curto.
    - **Desbloqueado**: colorido, clicável, link direto pro conteúdo.
-   - **Bloqueado**: imagem em grayscale + opacity reduzida, ícone de cadeado sobreposto, badge de preço. Clique abre modal, NUNCA leva direto pra um checkout de recompra sem contexto (ver seção de risco abaixo).
-3. **Modal de módulo bloqueado** — título, descrição breve do que é, preço, CTA. O CTA aponta para o canal de venda pós-compra que já existe no projeto (suporte manual, WhatsApp, ou checkout de recompra SE já existir com o guard correto — ver abaixo). Nunca inventar checkout novo sem avaliar o fulfillment.
+   - **Bloqueado por falta de compra**: imagem em cinza, cadeado, preço final de membro em moeda local e ação de compra visível no próprio card, inclusive no celular. Siga o padrão de clique desta skill: upgrade do Completo abre o modal e os demais itens abrem o checkout direto. Se vários módulos pertencem ao Completo, todos os cards bloqueados exibem o preço do upgrade e abrem o mesmo modal de upgrade. O card geral do Completo não substitui o CTA de cada bônus.
+3. **Modal de compra** — título, conteúdo, preço final e botão «Comprar por [preço]» com link ativo do checkout configurado para a oferta. Use o mesmo preço para o card, o modal, o CTA e `data-tk-value`/`data-tk-currency`. Prove primeiro que a compra entrega o SKU certo. Suporte e WhatsApp ficam no atendimento. O checkout e a entrega precisam estar ativos antes de publicar a oferta, conforme «Checkout desde o início».
 4. **Footer/topbar** — contato de suporte + logout. Preferir topbar (visível sem scroll) a footer enterrado.
 
 ## Estados de PRODUÇÃO do card (além de comprado/bloqueado)
@@ -76,8 +88,7 @@ do MVP de cada item, organizado — mas SEM forçar 3 seções rígidas Principa
   com order bump** — são coisas distintas (bônus mora no produto; bump é produto solto no checkout).
 - **Card de bônus bloqueado NUNCA diz "incluso/somente no Completo"** (regra
   13/10/2026, substitui a redação de 09/10): diz **"Upgrade com desconto"** (badge, CTA,
-  linha do modal, botão) + o preço de upgrade (R$5,90, fórmula fixa, nunca os percentuais
-  antigos) + link direto do upgrade Essencial→Completo. Só bump/upsell têm preço próprio
+  linha do modal, botão) + o preço de membro do upgrade configurado para aquele país, lido da mesma fonte da oferta + link de upgrade Essencial→Completo. Só bump/upsell têm preço próprio
   deles mesmos. Regra cheia: `criacao-low-ticket-mvt` › `## REGRA DO BÔNUS × PLANO × BUMP` +
   `_memoria/preferencias.md`.
 - O PRODUTO PRINCIPAL pode ter CATEGORIAS INTERNAS pro cliente (ex.: Cat. 1 = itens,
@@ -148,7 +159,7 @@ Este é o erro mais caro e mais fácil de cometer. Quase todo backend de fulfill
 - pode disparar o evento de conversão (Purchase) com o valor cheio do produto principal, inflando métricas de tráfego pago;
 - pode reagendar a entrega do zero.
 
-**Não pare em "manda pro suporte"** — isso é só o estado seguro temporário até implementar de verdade. A implementação real, feita e testada nesta skill (09/09/2026), tem 4 peças:
+**Checkout desde o início.** A oferta de membro nasce com preço, URL pública do checkout e liberação do SKU no mesmo cadastro da peça, antes de ligar o card. Nenhuma compra vai para suporte, e-mail ou WhatsApp, mesmo em caráter temporário. Para um checkout próprio que exige uma rota de recompra, use as quatro peças abaixo:
 
 1. **Guard no fulfillment**: no ponto onde a aprovação agenda a entrega completa (tipo `if (status === APPROVED && !order.deliverAt) { ...agenda... }`), acrescente `&& orderSkus(order).includes(SKU_DO_NUCLEO)`. Uma ordem de add-on avulso nunca leva o SKU do núcleo, então nunca entra nesse bloco — zero regressão pro fluxo que já vende hoje (toda ordem existente TEM o núcleo).
 2. **Rota de API separada** (`/api/panel/comprar`, não a `/api/checkout` principal): a rota principal tem uma guarda "já pagou? não deixa comprar de novo" que é correta para venda nova e é EXATAMENTE o que precisa ser contornado aqui (ela já tem uma aprovada, por isso está no hub). Resista à tentação de abrir uma exceção dentro da rota principal — uma rota nova, pequena e auditável, é mais seguro que uma exceção escondida na rota que move a maior parte do dinheiro do site. Essa rota:
@@ -158,7 +169,7 @@ Este é o erro mais caro e mais fácil de cometer. Quase todo backend de fulfill
    - Cria a ordem com só os SKUs pedidos (sem o núcleo) e chama o MESMO gateway de pagamento (Mercado Pago/preferência, ou o gateway local) que a rota principal já usa — o webhook de aprovação é genérico por `orderId`, não precisa mudar.
    - Precisa de uma função de cotação PRÓPRIA para add-ons sem núcleo (a função de cotação principal geralmente antepõe o produto principal sozinho, e cobraria ele de novo).
 3. **Página de compra** (`/panel/comprar/[sku]`): server component que valida sessão + ownership (redireciona pro hub se não tiver o núcleo, ou se já tiver esse SKU) e passa pro componente client os OUTROS add-ons que ainda faltam, como opcionais na mesma compra — a mesma lógica de "aproveche y sume" do checkout principal, agora pós-venda.
-4. **Ligar o CTA do modal** a essa rota (`/panel/comprar/${sku}`), não mais a um canal manual.
+4. **Ligar a ação de compra** ao checkout publicado para a oferta. Quando houver rota própria, ela deve chegar ao checkout do SKU com o preço de membro.
 
 **A página de compra tem que parecer o mesmo checkout, não uma tela minimalista aparte.** Primeira versão desta skill fez uma página client bem básica (sem banner, sem os cards com imagem) — o feedback real foi "era pra abrir o checkout normal como é aqui, só com o item selecionado e os outros bumps". Reuse o MESMO banner (`/checkout/banner-<país>-desktop.jpg`), a MESMA classe de card do bump (`border p-3.5`, imagem 56×56, preço tachado+final) e o MESMO layout de resumo (coluna da direita com as linhas + total). O item que trouxe ela até ali fica pré-marcado e **travado** (checkbox disabled) — ela não veio até aqui pra desmarcar o que já queria comprar.
 
@@ -169,6 +180,46 @@ Este é o erro mais caro e mais fácil de cometer. Quase todo backend de fulfill
 A área de membros entra SÓ com o e-mail usado na compra. Nenhum campo de senha, nem
 "senha só para contas de demonstração", nem senha opcional. Conta de teste/demo também
 entra só com e-mail. Se a tela de login tiver qualquer campo de senha, é bug — remover.
+
+## 🔒 DUAS CONTAS DE TESTE EM TODA ÁREA DE MEMBROS, ENTREGUES NO FIM (regra de 13/12/2026)
+Toda área de membros criada ou alterada termina com **dois usuários de teste**, e o agente os entrega à pessoa (e-mail + o que cada um deve mostrar) para ela conferir valores, cadeados e links de compra:
+1. **Completo** = `teste-demo@teste.com`: tudo liberado, sem cadeado e sem oferta de membro.
+2. **Essencial** = o mesmo e-mail com **`-essencial` colado antes do `@`** (`{{EMAIL_TESTE_ESSENCIAL}}`, ex.: `teste-xxxx-essencial@{{DOMINIO_TESTE}}`): dono só do plano **Essencial/Básico**. Tudo que o Completo tem a mais aparece **bloqueado, com preço de membro e link de compra certo** (card, modal e botão), e o que não tem entrega fica sem cadeado enganoso.
+- Quem usa esta skill com outro e-mail de teste (e-mail aleatório de outra pessoa) segue a mesma lógica: **sempre um completo e um essencial**.
+- Implementação no servidor: o e-mail Essencial **não** pode cair na regra do teste completo. Padrão: `isTestEssential` (regex `^teste[-\w.]*-essencial@<dominio>$`) checado antes de `isTest`; `owned()` devolve só o(s) SKU(s) do plano essencial; o login aceita os dois. O e-mail Essencial não esconde avisos de «em atualização» (é cliente real simulado). Teste automatizado: `owned(essencial) == [sku essencial]`.
+- **Prova antes de entregar:** logar com cada conta no ar, abrir cada card bloqueado do Essencial e conferir **preço no card = preço no modal = preço no checkout**, as 3 UTMs (`utm_source=area-membros`…) e que o link abre o checkout certo (HTTP 200). Dizer à pessoa o que foi visto e o que não.
+- Registrar os dois e-mails no `STATUS.md` da oferta; o endereço real fica em `_memoria/empresa.md` (a skill só usa os placeholders).
+
+## 🔒 PADRÃO VISUAL E DE CLIQUE DA VENDA INTERNA (regra de 13/12/2026) — vale em toda área, todo idioma
+1. **Card do upgrade para o Completo = módulo próprio, sempre.** Quem não tem o Completo vê, como PRIMEIRO card da seção de bônus, o módulo «Upgrade to the Complete plan» (mockup do kit Completo, preço de membro, selo, cadeado), antes dos cards bloqueados dos bônus. Não tirar, não esconder, não juntar aos bônus.
+2. **Pop-up só do Completo (para quem tem o Essencial):** clicar no card do upgrade OU em qualquer bônus do Completo abre o pop-up «Upgrade to the Complete plan»: **mockup do kit, lista dos bônus que libera, preço (cápsula laranja, normal riscado) e botão para o checkout de membro**. Esse comportamento se mantém em toda área.
+3. **Bump, upsell, extras e demais itens à venda: sem pop-up.** O card bloqueado é o próprio link (`<a>`) e abre direto o checkout daquela oferta, com UTM de membro e `data-tk-value`/`data-tk-currency`.
+4. **PREÇO = CÁPSULA LARANJA, sempre.** O preço de membro do card e do pop-up aparece numa cápsula laranja (`#F28A1E`, texto branco, borda 999px, sombra laranja suave) com o preço normal riscado dentro, mais claro. Vale para todo card bloqueado e para o pop-up. Preço solto sem cápsula = visual reprovado. CSS de referência (já no clone UK): `.card .body .price{display:inline-flex;gap:6px;background:#F28A1E;color:#fff;border-radius:999px;padding:5px 12px;font-weight:800}`.
+5. Selo do cartão = «Members price» na capa (idioma local), capa em cinza com cadeado. O gate confere a cápsula (`#F28A1E`/cápsula laranja no CSS do `index.html`).
+
+## 🔒 OUTRO IDIOMA / OUTRO PAÍS = CLONAR A ÁREA EXISTENTE, NUNCA RECRIAR DO ZERO (regra de 13/12/2026)
+- **«Quando a gente passa de um idioma para o outro, não recria a área de membros do zero. Eu pego a área que tem lá e só coloco as coisas daquele idioma, traduzo e tal.»** O erro real (UK, 13/12/2026): o agente escreveu um `/painel` novo (visual próprio, topbar, hero e cards diferentes) em vez de copiar o da oferta de origem; a pessoa reprovou o visual.
+- **Receita:** (1) abrir o `site/painel/index.html` da oferta de origem (a oferta espelhada, ex.: FR → UK) e copiar CSS, hero, topbar, cards, leitor, modais e script de pixel **linha a linha**; (2) trocar só: idioma de todos os textos, moeda e formato de preço, módulos (`modules.json`/lista de `MODULES` do mercado), SKUs, links de checkout de membro, favicon, e-mail de suporte; (3) tirar o que a oferta nova não vende (ex.: banner do app/Produto Exemplo se não existe no mercado), nunca acrescentar layout próprio; (4) ligar à API do mercado (se o backend é outro, adaptar só a camada `api()`/`renderHub`, não o visual); (5) rodar o gate. Gere por **script** (`clonar_painel_<origem>_<destino>.py`, com o caminho de origem lido do disco), assim o clone se refaz idêntico quando a origem mudar. Exemplo vivo: `LOW-<ORGANIZAÇÃO>-NOVA/magical-calendar-uk/trabalho/scripts/clonar_painel_fr_uk.py`.
+- **Antes de entregar, abrir lado a lado a origem e o clone** (mesmos tamanho de tela, mesma conta) e conferir que topbar, hero, grade, cards e tipografia são os mesmos; só texto, capas e preços mudam.
+- **Link Hotmart só em Portugal, ou em oferta cujo checkout realmente é a Hotmart**; as demais usam o checkout que elas já usam (hoje Trackeador). O gate recebe `--checkout hotmart|trackeador`.
+
+## 🔒 USO DESTA SKILL É GATE, NÃO SUGESTÃO (regra de 13/12/2026: «isso não é só o visual da skill de área de membros, é um gate obrigatório»)
+- **Este gate vale para a skill `area-membros-netflix` E para a skill `low-ticket` (E6 e E8): agente que monta área de membros sem abrir `area-membros-netflix` e sem o `gate-area-membros.py` APROVADO entregou trabalho inválido, qualquer que seja a oferta, o idioma ou quem executa (Claude, Codex, DeepSeek, subagente).**
+- **Criar, refazer, clonar, traduzir ou alterar QUALQUER área de membros (`/painel`, módulo, bônus, oferta de membro) = abrir esta skill ANTES do primeiro arquivo** e seguir tudo o que ela manda, não só o visual. Quem constrói a área sem passar por ela entregou algo inválido.
+- **A entrega só acontece com o script do gate saindo `APROVADO`:**
+  `python3 -I "<skill>/scripts/gate-area-membros.py" --painel "<pasta do painel>" --url "<https://site/painel/>" --email-completo "<teste-demo@teste.com>" --email-essencial "<{{EMAIL_TESTE_ESSENCIAL}}>" [--checkout hotmart se a oferta usa Hotmart, p.ex. Portugal; padrão trackeador]` (use o Python do playwright, ex.: `~/.local/share/uv/tools/playwright/bin/python`). Ele reprova: `mailto`/WhatsApp/`null`/«em breve» nas ofertas, preço sem checkout (ou o inverso), `utmMembro` ausente ou diferente entre `index.html` e `index.template.html`, link Hotmart fora de Portugal (ou o contrário), conta Completa com cadeado, conta Essencial sem card à venda, card bloqueado sem link/UTM/preço/HTTP 200, pop-up do Completo sem mockup e rolagem lateral a 390 px.
+- Se o checkout do Trackeador usa domínio próprio, passe `--checkout-host <domínio>` com o domínio de pagamento já conferido. O gate confere também o destino final do link depois dos redirecionamentos.
+- A saída do script (APROVADO + as linhas `ok:`) vai colada no `STATUS.md` da oferta e é o que se mostra à pessoa junto das 2 contas de teste. **Sem `APROVADO` o agente não diz «pronta».**
+
+## 🛑 GATE DE ENTREGA DA ÁREA: «PRONTA» SÓ COM TUDO MONTADO E VENDENDO (regra de 13/12/2026)
+A área de membros só é dada como pronta e entregue quando **todos** os itens abaixo estão provados. Falta um = não está pronta, e o agente diz o que falta em vez de entregar.
+1. **Módulos feitos.** Todo módulo do produto e dos bônus existe e abre, seja versão MVP ou completa (MVP entra com o aviso/card «em atualização» da seção própria; nunca imagem quebrada, módulo vazio ou `href="#"`).
+2. **Tudo que o cliente NÃO tem aparece bloqueado, com preço de membro e link de compra específico.** Vale para **qualquer** card: bônus do Completo, upgrade Essencial → Completo, order bump, combo, upsell, downsell de membro, produto irmão. **Regra de clique (regra de 13/12/2026):** os cards bloqueados ficam no mesmo lugar e com o mesmo visual de sempre (capa cinza, cadeado, selo «Members price»). **Só o Completo abre pop-up**: clicou em qualquer bônus do Completo → pop-up «Upgrade to the Complete plan» com o **mockup do kit Completo**, a **lista de todos os bônus que libera**, o preço de membro (riscado o normal) e o botão «Upgrade to Complete» para o checkout da oferta. **Bump, upsell, extras e demais itens NÃO abrem pop-up: o card já é o link e o clique abre direto o checkout daquela oferta** (`<a href=…checkout…&utm_*… data-tk-value data-tk-currency>`) (a oferta de membro própria, criada no gateway, com o preço que o card mostra). Nunca o checkout/`#planos` do produto inteiro, nunca página de vendas.
+3. **Nunca e-mail, WhatsApp, «fale com o suporte» nem «em breve» no lugar da compra.** Item sem checkout pronto = a área não está pronta (cria-se a oferta de membro antes, no passo 4 de `CHECKLIST-PRODUTO-NOVO.md`).
+4. **Todo link de compra leva a tag de área de membros:** `utm_source=area-membros&utm_medium=membro&utm_campaign=area-membros-<item>` via `utmMembro()` (o `decorate()` do pixel só preenche o que falta, a UTM fixa sobrevive).
+5. **Qual checkout (regra de 13/12/2026): link Hotmart SÓ em Portugal, ou em oferta cujo checkout realmente é a Hotmart** (Hotmart num painel que não é de Portugal nem de checkout Hotmart reprova o gate); Portugal = oferta de membro na Hotmart** (MB WAY/Multibanco; link `pay.hotmart.com/...?off=<código da oferta de membro>`, rodar `gate-pt-hotmart.py` saindo 0). **Todas as demais ofertas (França, Itália, Espanha, Reino Unido, etc.) = o checkout que ELAS usam, hoje o Trackeador** (`cg links <produto> --json`, slug publicado com o sufixo que o gateway devolveu). Oferta nova em outro gateway: usar o gateway dela. Nunca misturar os dois numa mesma área.
+6. **Duas contas de teste entregues** (Completo e Essencial, seção acima) e a **prova** colada no `STATUS.md`: com a conta Essencial, abrir **cada** card bloqueado (desktop e 390 px), ver preço do card = preço do modal = preço do checkout, as 3 UTMs + `_tkid`, HTTP 200 no link, e sem nenhum `mailto:`/`wa.me`/`null`/`#`. Com a conta Completa, nada bloqueado e nenhuma oferta de membro.
+7. **Auditoria que reprova** (rodar antes de dizer pronto): `grep -nE "mailto:|wa\.me|href=\"#\"|null" painel/index*.html` nas regiões de oferta, e `grep -c utmMembro` igual em `index.html` e `index.template.html`.
 
 ## Conta de teste padrão — TUDO liberado (regra, 29/09/2026)
 Todo /painel nasce com a conta **teste-demo@teste.com** (mesmo e-mail em TODO
@@ -225,7 +276,7 @@ webhook.
 ## Camada de monetização da área — barra fixa + banner (regra de 16/10/2026)
 
 Aprendido na prática do Oferta Exemplo (desenho completo em
-`OFERTAS/oferta-exemplot/produto/CAMADA-MONETIZACAO-AREA-MEMBROS.md`).
+`OFERTAS/oferta-exemplo/produto/CAMADA-MONETIZACAO-AREA-MEMBROS.md`).
 
 - **Onde a peça aparece:** **banner fora das views** → home **E** tela dos módulos, mas **NÃO no
   leitor** (o leitor não tem `main.wrap`). Pra vender enquanto o cliente lê, é a **barra fixa
@@ -407,7 +458,7 @@ CSS mínimo (topo do `main.wrap`, antes do primeiro `.section-title`):
 `:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}`.
 
 Referência no ar: `{{DOMINIO}}/painel` (banner no topo).
-Arquivos-fonte em `OFERTAS/oferta-exemplo/site/painel/assets/banner/`.
+Arquivos-fonte em `OFERTAS/mapas-visuais-nicho-h/site/painel/assets/banner/`.
 
 ## Preço de venda na área de membros — SEMPRE mais barato que o checkout (regra de 10/10/2026)
 
@@ -435,10 +486,7 @@ custa mídia: é lucro puro. Tabela **BR** da casa (fonte: `low-ticket/reference
 - **Três coisas têm que concordar no item bloqueado:** (a) o preço que o card mostra,
   (b) o nome da oferta no checkout, (c) o valor que o checkout cobra. Divergência entre
   eles faz o comprador **fechar a aba** (regra do nome sem preço, skill `wiven-checkout`).
-- Card com `null` **não pode cair em link de WhatsApp** — em 10/10/2026 os 4 bumps da
-  Mapas nicho-h estavam sem checkout e a cliente acabou pedindo no WhatsApp
-  (compradora já existe, não se perde a venda: ela só sai do funil). Link de WhatsApp
-  é o **último** recurso (emergência, serviço manual), nunca o padrão.
+- Checkout ou entrega pendente impede publicar o item como oferta de compra. Veja «Checkout desde o início» nesta skill.
 - Conferir no ar: abrir o painel logado, clicar no botão e **ver o checkout abrindo com o
   preço certo**. Preço do card = preço que o checkout cobra. Vale para **cada** card
   bloqueado, um a um — não basta provar um só.
@@ -464,12 +512,12 @@ o que está sendo ofertado na Wiven como oferta de membro. Mudou o preço da ofe
 // PREÇO DA ÁREA DE MEMBROS = FONTE ÚNICA
 const PRECOS_AREA = {
   'principal': 17.90,
-  'ob-seguranca': 5.90, 'ob-medicao': 5.90, 'ob-extra': 5.90,
+  'ob-seguranca': 5.90, 'ob-medicao': 5.90, 'ob-comandos': 5.90,
   'ob-combo': 9.90,
 };
 function brl(v){ return v == null ? '' : 'R$ ' + v.toFixed(2).replace('.', ','); }
 // no card:
-{ sku:'ob-extra', price:brl(PRECOS_AREA['ob-extra']), /* … */ }
+{ sku:'ob-comandos', price:brl(PRECOS_AREA['ob-comandos']), /* … */ }
 ```
 
 Gate: **zero** ocorrência de `price:'R$` no painel. Tudo passa por `PRECOS_AREA`.
@@ -501,8 +549,8 @@ tela — hub E leitor**. O leitor é onde o cliente passa mais tempo e onde hoje
 const OFERTAS_BARRA = [
   { id:'nicho', ctx:['nicho'], peso:3,            // só aparece no contexto nicho
     titulo:'Mapa do nicho nicho', sub:'O segundo oráculo, do mesmo jeito',
-    url:()=>nicho_OFERTAS.entrada.url, valor:()=>nicho_OFERTAS.entrada.price,
-    need:(owned)=>!nichoAny(owned) },             // só pra quem AINDA não tem
+    url:()=>nicho.entrada.url, valor:()=>nicho.entrada.price,
+    need:(owned)=>!nicho(owned) },             // só pra quem AINDA não tem
   // … cada peça do funil com seu ctx / peso / need
 ];
 ```
@@ -538,7 +586,9 @@ motor **depois** dessa região.
 de PDF (`check-download-pdf.mjs`) + mobile 390px + print na conta de teste. Peça nova só entra
 na camada com **checkout real** (nunca WhatsApp nem esconder preço).
 
-## Segunda chance do upsell na área (Stripe) — teste 2 dias + banner discreto (padrão, 20/11/2026)
+## Segunda chance no painel — banner, teste e oferta com preço visível
+
+Nos trechos de integração Stripe abaixo, leia os exemplos como referência das ofertas legadas dessa gateway. Em checkout Trackeador, confira e use o link da oferta de membro com a mesma modalidade de pagamento e o mesmo preço apresentado.
 
 > **Regra fixa (20/11/2026), genérica para qualquer oferta que tenha upsell:** a área
 > não pode depender de um banner grande nem de o cliente lembrar de comprar depois. Todo
@@ -565,12 +615,13 @@ na camada com **checkout real** (nunca WhatsApp nem esconder preço).
 >    gratuit, puis <preço com desconto> au lieu de <preço cheio>»). Fechar/recusar = não repete
 >    (1× por pessoa, localStorage + servidor). Mostrar **depois** do pop-up de parabéns — nunca
 >    dois modais ao mesmo tempo.
-> 5. **Pagamento da segunda chance = Stripe** (nunca o gateway da oferta principal para essa
->    peça). O config por oferta lista os upsells com `upsellId`, `nome`, `sku`,
+> 5. **Pagamento da segunda chance:** use o checkout configurado para a oferta e a modalidade de cobrança.
+>    Quando a oferta de compra única usa o Trackeador, o botão deve abrir sua oferta dedicada no Trackeador.
+>    Os exemplos legados de Stripe abaixo preservam o formato das ofertas que ainda cobram por lá.
+>    O config por oferta lista os upsells com `upsellId`, `nome`, `sku`,
 >    `precoOriginal`, `precoSegundaChance` (default = metade, arredondada a 2 casas), `moeda`,
 >    `periodicite` (opcional), `trialDays`, `stripeLink` e, quando existir, `stripeLinkTest`.
->    Enquanto o link não existe, deixar **placeholder explícito** (`PLACEHOLDER_...`) e o CTA
->    desabilitado com aviso — nunca inventar URL nem preço. Com `APP_TEST_MODE=1` (debug
+>    Use placeholder somente em prévia. Checkout, preço e entrega confirmados são condição para publicar o CTA. Com `APP_TEST_MODE=1` (debug
 >    local) o motor usa `stripeLinkTest`; em produção usa o live, para nunca cobrar de
 >    verdade no debug. Quem entrega o produto/preço/Payment Link é a skill
 >    `stripe-checkout`; a área só consome o link.

@@ -6,8 +6,8 @@
 > pede ao GPT", leia como **o pedido que o agente cumpre ele mesmo**. GPT = só gerar imagem, com o
 > texto já pronto dentro do pedido.
 
-> Fonte: Mentor mentor, transcrições em
-> `MINERACAO/referencia-Mentormentor/metodo-mentor-EUROPA-139-SAGA-COMPLETA.md`.
+> Fonte: Mentor, transcrições em
+> `MINERACAO/referencia-MentorMentor/METODO-Mentor-EUROPA-139-SAGA-COMPLETA.md`.
 > Isto é a camada que faltava entre ESTRATÉGIA (`criativo` Gate 0, qual dor/ângulo)
 > e EDIÇÃO (`criativo/references/EDICAO-PADRAO.md`, como montar o corpo). Sem ela, o
 > roteiro sai raso — gancho copiado do plano, sem desenvolvimento, sem CTA escrito
@@ -116,7 +116,7 @@ nunca pede "escreve um roteiro" solto.
 
 ### ⛔ UGC e expert = PESSOA SEGURANDO O MATERIAL E FALANDO (regra de 27/10/2026)
 
-Erro real (Oferta Exemplo I, 24-25/10): a pessoa aparecia só no gancho (ex.: Pessoa A no carro, Pessoa B tela
+Erro real (Oferta Exemplo I, 24-25/10): a pessoa aparecia só no gancho (ex.: Persona A no carro, Persona B tela
 cheia) e depois o vídeo virava demonstrativo com voz off — e na leva seguinte UGC/expert foram
 convertidos em demonstrativo puro. Isso não é UGC nem expert.
 

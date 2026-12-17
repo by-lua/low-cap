@@ -150,7 +150,7 @@ def main():
     if falhas or proibidos or sem_termo:
         print('\nBLOQUEADO — reescrever: corpo repetido = mesma peça; bônus/módulo/contagem na fala = proibido; '
               'fala sem termo obrigatório do produto = genérica demais '
-              '((referencia-nao-inclusa) · texto-anuncio-por-angulo.md · ROTEIRO-POR-FORMATO.md)')
+              '((referência não incluída no pacote público) · texto-anuncio-por-angulo.md · ROTEIRO-POR-FORMATO.md)')
     else:
         print('\nLIBERADO')
     sys.exit(1 if (falhas or proibidos or sem_termo) else 0)

@@ -3,7 +3,15 @@ name: low-checkout
 description: Etapa E8 do sistema LOW-TICKET — cadastra a oferta e as peças do funil no gateway, com banner, capa, PDF de entrega, webhooks nos 2 destinos e registro do código. Use para "cria o checkout", "cadastra na Wiven/Mundpay", "banner do checkout", "webhook", "link de checkout", "checkout no Trackeador", "Checkout Global".
 ---
 
+<!-- gate-anti-vazamento -->
+> **🔒 GATE ANTI-VAZAMENTO (obrigatório, vale antes de qualquer passo desta skill).** Esta skill é **modelo** reutilizável e compartilhável: nada de oferta real entra nela nem sai dela para um pacote público. Isso inclui **imagem** (capa, mockup, story, print de página ou de checkout, foto de produto, depoimento, rosto de pessoa real, print de anúncio ou de vídeo de terceiros), **nome** (oferta, produto, marca, expert, mentor, concorrente, cliente), **preço, copy, domínio, conta e ID**. Em exemplo, use `Oferta Exemplo`, `nicho`, `Mentor`.
+> **Onde esta skill pedir uma imagem de REFERÊNCIA:** use só (1) a que a **pessoa anexar nesta sessão** (fica na pasta da oferta dela, nunca em `skills/`), (2) uma **imagem gerada nova**, sem marca, sem nome e sem rosto real, ou (3) a **descrição escrita** em `low-ticket/references/REFERENCIAS-VISUAIS.md`: descreva à pessoa o que ela precisa trazer e **pergunte**, em vez de inventar ou de buscar em outra oferta. Se um passo citar um arquivo de imagem que não existe aqui, ele pertence a uma oferta real e foi retirado de propósito.
+> Regra completa e checklist de saída: `low-ticket/references/GATE-ANTI-VAZAMENTO.md`.
+
 # low-checkout — E8, checkout
+
+> **Vocabulário e plataforma (regra de 10/12/2026):** pop-up/saída com «Completo mais barato» = **upgrade**, não upsell/downsell; App = bump, nunca upsell; checkout redirecionado (ex.: Hotmart) exige o MESMO funil nos dois lados, e os botões da área de membros seguem o checkout do mercado (Portugal = Hotmart; outros = Trackeador; trocou o checkout, troca os links). Fonte: `low-ticket/references/GLOSSARIO-FUNIL-E-PLATAFORMAS.md`.
+
 
 **Entrada:** página (E3) · `FUNIL.md` (E7) · `OFERTA.md` (preços, mercado).
 **Saída:** produto + ofertas no gateway · link de checkout nos botões · linha em `_memoria/contas-e-codigos.md`.
@@ -16,7 +24,7 @@ description: Etapa E8 do sistema LOW-TICKET — cadastra a oferta e as peças do
   degraus ,90, membro 1 degrau abaixo do menor preço do item no funil, nunca sobe se já existe). Não inventar degrau nem piso.
 - **Fatos:** `_memoria/contas-e-codigos.md` (gateway, conta, código, perfil de browser). Nunca de cabeça.
 - **Gateway pelo mercado:** **Portugal → híbrido (nosso checkout + Hotmart), ver «Caso: checkout próprio + Hotmart»** · BR → `wiven-checkout` (conta em `_memoria/contas-e-codigos.md`) ·
-  EUR/USD → `mundpay` · global → `cooud-checkout` · LATAM → `zenith-gateway` · oferta-exemplo-f → `ggcheckout-produto` ·
+  EUR/USD → `mundpay` · global → `cooud-checkout` · LATAM → `zenith-gateway` · 250 Atividades → `ggcheckout-produto` ·
   Mercado Pago (Argentina/LATAM pelo nosso `checkout-premium`) → `mercadopago-checkout` · Leona Pay (MB WAY/Portugal, OXXO/SPEI, PSE/Nequi, pagamento local LATAM) → `leonapay-checkout` ·
   Hotmart (quando a pessoa escolher) → `hotmart-produto-playwright`, seção "Rastreamento com o AdsTrackeador" obrigatória.
 - **Checkout é o do Trackeador (Checkout Global, `trackeador cg …`)?** Siga a seção «Caso: checkout próprio no Trackeador» abaixo. O CLI muda rápido: rode `trackeador update` antes de concluir que uma opção «não existe» (o pop-up de saída e a conexão Stripe de teste só apareceram em versões novas).
@@ -29,6 +37,15 @@ description: Etapa E8 do sistema LOW-TICKET — cadastra a oferta e as peças do
   Trackeador → corrigir o preset (skill `trackeador`, § "Antes de ligar gateway/checkout"), nunca remendar só a oferta.
 - **Uma oferta = um dashboard + uma conexão + um CADASTRO de pixel próprios.** Não aponte a oferta para o cadastro de pixel de outra oferta. O dataset do Meta só é o mesmo de outra oferta quando a pessoa decidir assim (ex.: mesmo produto em outro idioma); aí vale um cadastro por dashboard, e o script da página leva o `?pixel=<uuid>` do cadastro DESTE dashboard (`low-gates-no-ar` › Gate 0c).
 - **Um perfil de browser por pane**, sempre headed.
+
+## 🔒 Cadastro de oferta no Trackeador = TUDO LIGADO antes de vender (Lua, 14/12/2026)
+Toda oferta cadastrada no Trackeador sai com os 5 itens abaixo LIGADOS e conferidos por comando; «configurado» sem a prova não vale. A pessoa mandou: «sempre no cadastro do Trackeador isso aí tudo tem que ser ligado» (caso: Oferta Exemplo B ES nasceu com e-mail de compra e recuperação por e-mail DESLIGADOS; o WhatsApp e o webhook estavam ligados).
+1. **Webhook de saída de entrega** ativo cobrindo TODOS os produtos da oferta (`trackeador webhooks list`; `cg produtos status <slug> --entrega webhook` = «Compra aprovada… sim»; gate `low-checkout/scripts/gate-pt-hotmart.py` sem «webhook de entrega cobre o produto» faltando).
+2. **E-mail de compra realizada:** `trackeador email compra "<oferta>" on` (confere com `trackeador email --dashboard "<oferta>"` → «Compra realizada: ligado»).
+3. **Recuperação por e-mail (3 passos):** antes, `trackeador email saida "<oferta>" --checkout <link da saída> --de <preço> --por <preço> --moeda <moeda>` e `trackeador email recuperacao oferta --url <link da saída> --de … --por … --dashboard "<oferta>"`; depois `trackeador email teste --idioma <idioma> --dashboard "<oferta>" --tipo compra`, `trackeador email recuperacao testar --idioma <idioma> --dashboard "<oferta>"` e `trackeador email recuperacao "<oferta>" on` (confere: «ligado (passos 1+2+3) · testado · oferta de saída ok»). `trackeador email status "<oferta>"` tem de listar tudo ✓.
+4. **WhatsApp de recuperação** ligado na oferta (`trackeador whatsapp status --dashboard "<oferta>"`: 3 mensagens, modelos aprovados no idioma da oferta; enviar o teste `trackeador whatsapp teste "<oferta>" carrinho_abandonado`).
+5. **WhatsApp de compra / acesso liberado** (`trackeador whatsapp acesso status`: a oferta aparece com o idioma «aprovado»).
+Prova (saída dos comandos) vai colada no `STATUS.md` da oferta; os 5 itens entram no gate da oferta (`low-gates-no-ar`) e no passo 12 (E8) da skill `low-ticket`. Quem liga é o agente quando a pessoa manda; sem ordem, o agente prepara tudo e pede o «liga».
 
 ## Caso: checkout próprio + Hotmart ao mesmo tempo (híbrido, pessoa, 30/11/2026)
 > **★ PADRÃO PARA PRODUTO NOVO DE PORTUGAL e casos iguais (regra de 30/11/2026):** não perguntar se é híbrido; todo
@@ -94,7 +111,7 @@ Vale para toda oferta PT em modo híbrido. A Hotmart serve só de destino do MB 
 9. **Automação (lições):** dropdowns da Hotmart só respondem a clique de mouse real (`agent-browser mouse move/down/up` em coordenada lida
    do DOM) ou a `click @ref` seguido de clique no `hot-select-option`; formulário «Novo preço» demora até ~20 s para renderizar; a tabela de
    ofertas pagina de 10 em 10 (ler todas as páginas antes de contar); cerca de 30 s por oferta. Script de referência:
-   `LOW-<ORGANIZAÇÃO>-NOVA/oferta-exemplo-e-pt/trabalho/gerar-combos-hotmart-pt.py` (gera) e `trabalho/hotmart-tmp/criar-precos.py` (cria pela UI, pula as que já existem).
+   `LOW-<ORGANIZAÇÃO>-NOVA/Oferta Exemplo E/trabalho/gerar-combos-hotmart-pt.py` (gera) e `trabalho/hotmart-tmp/criar-precos.py` (cria pela UI, pula as que já existem).
 
 ### Oferta PT híbrida: criar TUDO de uma vez, na ordem (regra de 06/12/2026: «quando criar as ofertas, cria logo tudo; não pode faltar»)
 Falhou no Oferta Exemplo E: Hotmart e Trackeador foram montados em momentos diferentes e sobraram lacunas (bumps do Completo com
@@ -118,6 +135,13 @@ um agente só fecha estas etapas **na mesma sessão** (ou delega todas juntas), 
    `cg hotmart-combos definir <slug> --oferta <código> --bumps <n,n> --url …` (**CLI 1.73: o subcomando vem ANTES do produto**; o `--help` mostra errado).
    Script: `trackeador-hotmart-combos.py` da oferta PT de referência. Conferir `cg hotmart-combos <slug>` = **0 combinações «FALTA»** em todos os produtos e
    o valor «oferta na Hotmart» igual ao da tabela-mãe.
+   **Saída automática e pop-up também (12/12/2026, buraco do PT):** TODA oferta que o comprador pode alcançar (front, `saida-upgrade`, `sortie`, upgrade) precisa
+   do link base e de **um combo por combinação de bumps**; o preço do bump é do PRODUTO (Completo pode ter bump mais caro que o Essencial), então cada produto tem a sua tabela.
+   **A oferta oculta `saida-auto` NÃO aceita combos** (`cg hotmart-combos definir` responde «oferta não está ativa neste produto») e a escada de saída/voltar cai nela quando existe.
+   Receita: criar a `sortie` VISÍVEL (4,90, `--papel upgrade`, `--de <preço da oferta de cima>`) em cada produto, gravar os combos nela, `cg ofertas <produto> remover saida-auto --yes`
+   (a escada passa a usar a `sortie`) e gravar o link base de saída com `cg hotmart-externo --checkout <slug> --oferta saida-auto --url <link do 4,90>` (é a chave que `cg saida … ver` lê).
+   Cada oferta Hotmart nova entra também em `site/server/offers.mjs` (Saída = plano Básico + bumps) antes de publicar o painel. Caso real: PT, carrinho de 19,60 € sem oferta na Hotmart.
+   **Valor mudou na página/Trackeador ⇒ muda na Hotmart** (e vice-versa): a oferta da Hotmart tem de cobrar EXATAMENTE oferta + bumps do Trackeador; o gate abaixo prova.
 6. **E-mail e recuperação** (a pessoa liga; o agente deixa pronto): idioma pt-PT (`email idioma pt-PT --dashboard`), modelo de compra em PT-PT
    (`email modelos editar pt-PT`, tratamento por «tu» como o PDF), entrega (`email entrega <dashboard> --url <painel>`), oferta de saída
    (`email saida` e `email recuperacao oferta` com o link da oferta de saída, preço «de/por»). `email status <dashboard>` sem pendência exceto o teste.
@@ -127,6 +151,20 @@ um agente só fecha estas etapas **na mesma sessão** (ou delega todas juntas), 
 9. **Prova de fechamento (obrigatória no STATUS):** `cg produtos status` de cada produto, `cg hotmart-combos` de cada produto (0 FALTA), `cg bumps
    <produto> listar` com os preços da tabela-mãe, `email status` e a contagem Hotmart = contagem da tabela-mãe. Qualquer «falta/depois» vira
    pendência escrita com dono e motivo, nunca omitida.
+   **🔒 UPSELL/DOWNSELL = UM FUNIL POR GATEWAY, CADA UM COM A SUA PÁGINA E O SEU CÓDIGO (regra de 12/12/2026).** Checkout híbrido (ex.: Portugal = Trackeador + Hotmart MB WAY/Multibanco) tem DOIS caminhos de compra e cada um precisa do seu funil completo: (1) quem paga no **Trackeador** (cartão, débito, Google Pay, Apple Pay, PayPal) segue o funil do Trackeador (`cg funil <slug> ligar --upsell <id> --downsell <id>`, itens da Biblioteca, códigos/ofertas do Trackeador); (2) quem é mandado para a **Hotmart** segue o funil da Hotmart: PÁGINA de upsell/downsell própria no site (modelo `site/offre-app/` da FR: `court.html`, `court-derniere.html`, `journal*.html`, `guide-nicho*.html`…), com o CÓDIGO da oferta da Hotmart dentro, oferta de upsell e de downsell criadas na Hotmart, Funil de Vendas da Hotmart (entrada → upsell → downsell → Obrigado `/painel`) ATIVO, e os códigos novos no `offers.mjs`/webhook do painel. Uma oferta nunca depende do funil do outro gateway. Cada upsell que existe num lado tem o equivalente no outro, com o mesmo conteúdo e o preço da escada. Ao construir a oferta, a ficha lista os upsells/downsells e, para CADA gateway em uso, o par «página + código + passo do funil»; sem isso o funil não está pronto. A oferta espelho (ex.: FR com 3 upsells + downsell) define a quantidade: cobrir todos ou registrar a decisão da pessoa.
+   **Paridade do funil com a oferta espelho (12/12/2026):** `cg funil <slug> ver` de cada produto com os upsell/downsell LIGADOS como na oferta de
+   origem (ou equivalente decidido pela pessoa). «sem upsell ativo» em oferta que a origem tem upsell = pendência aberta, não «depois». Item de
+   Biblioteca solto (upsell sem produto ligado) também é buraco. Comparar lado a lado com a origem: `cg funil`, `cg bumps`, `cg saida produto … ver`
+   (preços de bump por produto, upsell, downsell, saída) e `cg checkout eventos <conexão>` (webhook de medição com todos os eventos).
+   **GATE DE PORTUGAL (regra de 12/12/2026) — obrigatório em TODA oferta PT híbrida (Hotmart + Trackeador), antes de ligar, antes de tráfego e a cada mudança de preço, bump ou oferta:**
+   `python3 _skills/low-checkout/scripts/gate-pt-hotmart.py --org <org> --produtos <slug1,slug2,…> --hotmart-tsv <códigos.tsv> --offers <site/server/offers.mjs> --pagina <site/index.html> [--ao-vivo --hotmart-produto <id> --sessao hotmart-<SÓCIO>]`.
+   Falha (exit 1) se: combo «FALTA» · link sem `off=` · escada de saída/voltar levando a oferta sem combos · saída sem oferta na Hotmart · **valor da Hotmart ≠ oferta + bumps do Trackeador** (ou sem prova de valor) · código fora do `offers.mjs` · preço do Trackeador ausente da página · funil sem upsell/downsell.
+   **🔒 PRODUTO NOVO, CLONADO OU DE TESTE DE PREÇO (`cg produtos clonar`, `t790`, `-teste`, página `/offre`…) NASCE FORA DOS FILTROS DOS WEBHOOKS (regra de 12/12/2026). Os webhooks de SAÍDA do Trackeador (entrega/painel e medição) filtram por produto (`product_ids` = `checkout.id` de `cg links <slug> --json`); clone não entra sozinho, vende e NÃO libera acesso (caso FR `/offre`, produtos `cal-mag-fr-t790-*`: vendia sem entregar e sem upsell). No MESMO ato de criar/clonar: (1) `trackeador webhooks editar <id> --produtos <ids antigos + novos>` em TODOS os webhooks de entrega e de medição da oferta; (2) `cg funil <slug> ligar --upsell … --downsell …` igual ao produto de origem; (3) conferir `cg produtos status <slug> --entrega webhook` = «Compra aprovada… sim» + linha «Webhooks:»; (4) rodar `_skills/low-checkout/scripts/gate-pt-hotmart.py` (G8 = entrega, G6 = funil; `--sem-hotmart` para oferta só no Trackeador, ex. FR). Produto sem esses 4 itens não pode receber tráfego nem link de página.**
+   **FUNIL DA HOTMART SE MONTA POR SCRIPT, NÃO À MÃO (12/12/2026).** Cada oferta de entrada tem o seu funil (Início → Upsell → Downsell → Obrigado, aceitar e recusar do downsell vão ao Obrigado). Receita: criar as ofertas de upsell/downsell no produto (`criar-precos.py`), gerar as páginas com o widget oficial (`<div id="hotmart-sales-funnel">` + `checkout.hotmart.com/lib/hotmart-checkout-elements.js`, link de checkout só como reserva), publicar, e rodar `_skills/low-checkout/scripts/hotmart-funil-upsell.py` (API da própria tela via `agent-browser eval`; idempotente; `--pular-bump <produto>` não cria funil para quem já levou o produto do upsell no bump). O `eval` do CDP morre em ~30 s: rodar em blocos de 3 ofertas (`--so a,b,c`). Funil nasce INATIVO; ligar só com o OK da pessoa, depois do gate G9 (`gate-pt-hotmart.py --funis-hotmart "<prefixo>" --combos-json <json>`, `--exigir-funil-ativo` no dia do tráfego). **Ativar (depois do OK da pessoa):** `--ativar` no mesmo script, ou `PUT https://api-vlc.hotmart.com/funnel/rest/v1/funnel/activate/<id>` (endpoint que a tela usa; sem corpo). Conferir com `--exigir-funil-ativo` = 0 falhas e `GET funnel/<id>` com `active:true`; checar também 4 etapas, página do upsell no site do checkout e formas do funil (cartão/PayPal/Apple Pay ligados, Pix/boleto desligados).
+   **SIGLA DO CHECKOUT NO FIM DO NOME DE TODO UPSELL E DOWNSELL (regra de 12/12/2026).** Nome de upsell/downsell termina em ` - <SIGLA>` do checkout onde ele vive: **Hotmart = `HOT`**, **Cakto = `CKT`**, **Trackeador = `TRACK`** (demais: 3 letras do gateway, registrar aqui). Ex.: `Upsell App 5,90 - HOT`, `Downsell App 3,90 - HOT`, `App Oferta Exemplo E — última chance - TRACK`. Vale para: item da Biblioteca do Trackeador, oferta/etapa/funil na Hotmart (etapa do funil, nome da oferta), oferta na Cakto, arquivo de página (`oferta-app-hot/`) e linha de tabela de funil. Serve para nunca confundir o mesmo upsell em dois checkouts (Portugal tem Trackeador + Hotmart). Peça nova nasce com a sigla; peça antiga ganha a sigla quando for mexida.
+   **MAPA DO CHECKOUT VIVO EM TODA OFERTA COM CHECKOUT (regra de 12/12/2026).** A oferta tem `MAPA-CHECKOUT.md` na raiz com: o link final de cada plano e de cada gateway (com a sigla), os valores de plano, bump, upsell e downsell, os SKUs e o que cada um libera, a organização (org, dashboard, produtos, conexão, webhooks, pixel), as páginas de funil com o código de cada checkout, as contas e o e-mail, os scripts/automações em uso (`roadbugs`) e as pendências. Regerado depois de qualquer mudança de preço, oferta, bump, funil, link, página ou webhook; nunca um mapa solto escrito à mão. O gate é a prova; o mapa é o retrato que evita buraco e confusão entre gateways. Modelo gerado por script: `trabalho/mapa-<data>/gerar-mapa.py` (lê Trackeador `--json`, combos, TSV, `offers.mjs`, páginas).
+   **Produto novo/clonado (`t790`, teste de preço, `cg produtos clonar`) entra no filtro dos webhooks de ENTREGA e de medição no mesmo dia** (`trackeador webhooks editar <id> --produtos <ids dos checkouts>`; o id vem de `cg links <slug> --json` → `checkout.id`): o filtro é por produto, clone nasce fora e vende sem liberar acesso. O gate confere (G8).
+   Saída 0 = pode ligar. Colar o resultado no `STATUS.md`. Preço mudou na página? Mude no Trackeador, mude a oferta na Hotmart, regrave o TSV/`--ao-vivo` e rode o gate de novo.
 
 ## Caso: checkout próprio no Trackeador (Checkout Global) — procedimento (30/11/2026)
 Vale quando o checkout da oferta é o `pay.adstrackeador.com/<produto>/<oferta>` (ou domínio próprio). Skill do produto:
@@ -181,10 +219,11 @@ Vale quando o checkout da oferta é o `pay.adstrackeador.com/<produto>/<oferta>`
    **Toda peça nasce com a oferta de membro SEPARADA no mesmo ato** (nunca a oferta do funil como « membro »),
    preço pela `ESCADA-DE-PRECO.md` §5, nome `<item> - Área de Membros`, redirect `/painel`. Registrar a tabela
    `peça | produto | oferta funil | oferta membro | checkout | preço` num arquivo da oferta (passo 4 do checklist).
+   **REGRA FIXA (14/12/2026): imagem de order bump NUNCA com fundo preto** — creme claro (`251,244,232`); se vier preto, `banner-checkout-gpt/scripts/fundo-creme-bump.py` antes de subir.
    **REGRA FIXA (14/11/2026): todo order bump sai SEMPRE com imagem do produto** (capa ou mockup que já
    existe na pasta da oferta; sem ele, gerar no GPT no visual do produto e no idioma do mercado).
    Nunca bump só de texto — sem imagem ele some na lista do checkout.
-2. **Banner** desktop + mobile e **imagem do produto** (mockup 3D do entregável): `banner-checkout-gpt`.
+2. **Banner** desktop + mobile e **imagem do produto** (mockup 3D do entregável): `banner-checkout-gpt`. **Capa de bônus/bump e mockup do kit completo = padrão PREMIUM (regra de 13/12/2026): receita em `banner-checkout-gpt/references/CAPA-PRODUTO-UPGRADE-COMBO.md` § «CAPA DE BÔNUS / BUMP e MOCKUP DO KIT COMPLETO».**
    Leves: banner ≤ ~400 KB, foto ≤ ~250 KB (redimensionar + JPEG).
 3. **PDF de entrega** (Wiven: Entregas → Arquivos, só no principal): nome = nome do produto, tudo clicável
    (botão + endereço + e-mail) — gerador em `MODELOS/PDF-DE-ENTREGA/`.
@@ -243,3 +282,6 @@ A saída da página de vendas (roleta + `retour.html`, skill `low-pagina`) é um
 - Org certa: `trackeador --org <ORGANIZAÇÃO> …` (a ativa pode ser outra).
 - Entrega: o item precisa cair num SKU do receptor da oferta (ex.: FR reconhece «App … accès à vie» → `app`). Sem isso o cliente paga e não recebe.
 - Limite: o Trackeador não tem assinatura com teste grátis; downsell recorrente da Hotmart (2 dias grátis → mensal) não tem equivalente — registrar a diferença na `STATUS.md`.
+
+## Imagens do produto no idioma dele (regra de 11/12/2026)
+Todo produto novo no checkout do Trackeador leva **banner desktop 1600×900, banner celular 1080×1350, capa 600×600 e imagem de cada bump/upsell no idioma do produto**. Nunca reaproveitar arte de outro idioma, nem quando o produto vem de `cg produtos clonar` (o clone copia as imagens da origem: trocar as 4 peças antes de ligar). Regra completa em `low-ticket` › «Produto no nosso checkout = imagens NO IDIOMA do produto».

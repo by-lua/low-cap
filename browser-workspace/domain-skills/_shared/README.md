@@ -8,7 +8,7 @@ sozinho quando `BH_DOMAIN_SKILLS=1`; o agent-browser depende de voce ler.
       _shared/RECEITA-TEMPLATE.md   <- copie isso pra criar receita nova
       _shared/README.md             <- este arquivo
       chatgpt.com/
-      (servico-de-tts)
+      TTS/
       ggcheckout.app/
 
 ## Protocolo — LER

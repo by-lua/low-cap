@@ -51,7 +51,7 @@ Ler inteiro antes do primeiro `ffmpeg`/`remotion`. Cada linha já custou uma ver
 - **A fala não promete o que a cena não mostra** (regra B, Oferta Exemplo D CRIATIVO-15): se a voz diz "olha as
   combinações", a tela está nas combinações naquele segundo.
 - **Gravação de tela limpa:** sem barra do navegador/status, sem URL, sem selo "EM BREVE"/"EM ATUALIZAÇÃO"/
-  "In update"/"18 of 100 published", sem "MVP" (casos nicho 04/10, Geri US 16/10). Tem selo? A pessoa regrava, não usa.
+  "In update"/"18 of 100 published", sem "MVP" (casos Jiu 04/10, Geri US 16/10). Tem selo? A pessoa regrava, não usa.
 
 > Obsoleto: "≥6 s por cena" (tabela de números, 07/09) — era de outro formato; não vale mais.
 
@@ -82,7 +82,7 @@ de status/URL antes de compor. Imagem parada com Ken Burns nunca é cena de prod
 - **Ferramenta real (13/11/2026, o texto abaixo apontava para arquivos que NÃO existem):** `~/Developer/legenda-karaoke/align.py` (ctc-forced-aligner, venv `.venv`); o Karaokê é o `src/Criativo.tsx` da pasta `MONTAGEM/` da oferta em produção (ex.: `<slug-da-oferta>/criativos/MONTAGEM`). Copiar de lá, não reescrever. Legenda = só karaokê: **sem blur, sem tarja, sem efeito extra** em gravação de tela. O contador do PDF aparecendo é normal e não pede zoom nem blur (regra de 29/11/2026; substitui o zoom de 5% de 13/11).
 - Tempo (referência antiga): **`scripts/legenda_align.py`** (alinhamento forçado roteiro+áudio; venv `~/Developer/legenda-karaoke/.venv`
   — conferir que existe antes de instalar outra). **Nunca whisper/proporcional/distribuir por duração.**
-- Render: **Remotion KaraokeV2 do projeto aprovado** `OFERTAS/oferta-exemplot/criativos/BR/CRIATIVO-1/intermediarios/remotion-cap`
+- Render: **Remotion KaraokeV2 do projeto aprovado** `OFERTAS/oferta-exemplo/criativos/BR/CRIATIVO-1/intermediarios/remotion-cap`
   (copiar o projeto; nunca reimplementar de cabeça, nunca ffmpeg/ASS se existe Remotion).
 - Spec (só pra CONFERIR, a fonte é o `.jsx`): Montserrat 900 caixa alta, 60 px, branco com a palavra falada `#FFD400`,
   contorno de text-shadow preto, centro em **70% da altura** (**62–64% no split**), blocos curtos de 1–3 palavras
@@ -108,7 +108,7 @@ de status/URL antes de compor. Imagem parada com Ken Burns nunca é cena de prod
 - Voz final sempre a NOSSA, uma voz só no vídeo. Clipe do Flow com fala da personagem: clonar essa voz no KikiVoice (`VOZ-CLONAGEM.md`) e narrar o resto com ela (ou regravar a fala com a voz da leva).
 - **Trilha instrumental contínua -18 a -22 dB**, do 1º frame até o fim da fala do CTA (não troca no meio);
   **para com fade de ~0,3 s quando o card entra — card é em silêncio** (§7, pessoa 27/10/2026).
-  Banco: `OFERTAS/oferta-exemplot/criativos/BR/_ASSETS/trilhas/`.
+  Banco: `OFERTAS/oferta-exemplo/criativos/BR/_ASSETS/trilhas/`.
 - Medir, não ouvir: `volumedetect` voz sozinha × trilha sozinha; master ~-16 LUFS, true peak ≤ -2 dBTP.
 - B-roll sempre mudo (`-an` / `muted` no Remotion).
 - Detalhe de limpeza (high-pass, denoise leve, normalização por trecho): `acabamento-natural-audio-cortes.md`.
